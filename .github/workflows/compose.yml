@@ -1,0 +1,65 @@
+name: honey-adele-compose
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: render run id
+        required: true
+      eps:
+        description: episodes json
+        default: '[1,2,3,4,5]'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        ep: ${{ fromJson(inputs.eps) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-nanum fonts-nanum-extra fonts-dejavu libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 >/dev/null
+          pip install -q bpy==5.3.1 numpy scipy soundfile
+          sudo mkdir -p /home/user && sudo ln -s "$GITHUB_WORKSPACE" /home/user/dejalal
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ep${{ matrix.ep }}-s*
+          merge-multiple: true
+          path: build/ep${{ matrix.ep }}/cuts
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: compose
+        working-directory: /home/user/dejalal/blender/honey_adele
+        run: |
+          find /home/user/dejalal/build/ep${{ matrix.ep }}/cuts -name '*.png' | wc -l
+          python engine.py -- ep=${{ matrix.ep }} timeline_only=1
+          python ep_post.py ${{ matrix.ep }}
+          ls -la /home/user/dejalal/build/ep${{ matrix.ep }}/*.mp4
+      - name: shrink + sheet
+        run: |
+          E=${{ matrix.ep }}; B=build/ep$E; mkdir -p out
+          SRC=$(ls -S $B/ep$E.mp4 $B/*.mp4 2>/dev/null | head -1)
+          for crf in 23 26 29 32; do
+            ffmpeg -y -loglevel error -i "$SRC" -c:v libx264 -preset slow -crf $crf -c:a aac -b:a 160k -movflags +faststart out/ep$E.mp4
+            [ $(stat -c %s out/ep$E.mp4) -lt 95000000 ] && break
+          done
+          ffmpeg -y -loglevel error -i out/ep$E.mp4 -vf "fps=1/8,scale=180:-1,tile=8x4" -frames:v 1 out/ep${E}_sheet.png || true
+          ls -la out
+      - name: push
+        run: |
+          E=${{ matrix.ep }}
+          git config user.name "render-bot"; git config user.email "render-bot@users.noreply.github.com"
+          git checkout --orphan out-ep$E
+          git rm -rq --cached . 
+          git add -f out/ep$E.mp4 out/ep${E}_sheet.png
+          git commit -qm "ep$E"
+          git push -f origin out-ep$E

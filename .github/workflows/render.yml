@@ -1,7 +1,5 @@
 name: honey-adele-render
 on:
-  push:
-    branches: [honey-adele-render]
   workflow_dispatch:
 jobs:
   render:
