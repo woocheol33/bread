@@ -1,0 +1,40 @@
+name: honey-adele-render
+on:
+  push:
+    branches: [honey-adele-render]
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        ep: [1, 2, 3, 4, 5]
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-nanum fonts-nanum-extra fonts-dejavu libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 >/dev/null
+          pip install -q bpy==5.3.1 numpy scipy soundfile
+      - name: place
+        run: |
+          sudo mkdir -p /home/user && sudo ln -s "$GITHUB_WORKSPACE" /home/user/dejalal
+      - name: render
+        working-directory: /home/user/dejalal/blender/honey_adele
+        run: |
+          python engine.py -- ep=${{ matrix.ep }} pct=33 samples=10 fur=0.4 step=2 nshard=4 shard=${{ matrix.shard }} 2>&1 | grep -E "^\[|Error|Traceback|error" || true
+          ls /home/user/dejalal/build/ep${{ matrix.ep }}/cuts | head
+          find /home/user/dejalal/build/ep${{ matrix.ep }}/cuts -name '*.png' | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep${{ matrix.ep }}-s${{ matrix.shard }}
+          path: build/ep${{ matrix.ep }}/cuts
+          retention-days: 5
+          compression-level: 0

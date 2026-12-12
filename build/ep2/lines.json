@@ -1,0 +1,405 @@
+[
+ {
+  "id": "e2l001",
+  "speaker": "adele",
+  "text": "세 번째야. 세 번째!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e2l002",
+  "speaker": "honey",
+  "text": "뭐가.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e2l003",
+  "speaker": "adele",
+  "text": "내 택배! 남극산 프리미엄 조약돌!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e2l004",
+  "speaker": "honey",
+  "text": "브루클린에서 남극 돌을 사?",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e2l005",
+  "speaker": "adele",
+  "text": "여기 돌은 다 시멘트 맛이야!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e2l006",
+  "speaker": "adele",
+  "text": "기사님 사진! 계단 위에 멀쩡히!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e2l007",
+  "speaker": "adele",
+  "text": "…그거 내 돌이야?",
+  "emotion": "sad"
+ },
+ {
+  "id": "e2l008",
+  "speaker": "honey",
+  "text": "땅콩.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e2l009",
+  "speaker": "adele",
+  "text": "오늘 밤, 잠복한다!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e2l010",
+  "speaker": "honey",
+  "text": "난 잔다.",
+  "emotion": "sleepy"
+ },
+ {
+  "id": "e2l011",
+  "speaker": "adele",
+  "text": "꽈아아악!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e2l012",
+  "speaker": "adele",
+  "text": "현관문 있잖아!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e2l013",
+  "speaker": "honey",
+  "text": "문은 너무 쉬워.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e2l014",
+  "speaker": "adele",
+  "text": "그것도 문이잖아! 찬장 문!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e2l015",
+  "speaker": "honey",
+  "text": "지하실부터 거실까지 파는 중.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e2l016",
+  "speaker": "adele",
+  "text": "어디로 파는지는 알고?!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e2l017",
+  "speaker": "honey",
+  "text": "몰라. 파면 나와.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e2l018",
+  "speaker": "larry",
+  "text": "하이, 룸메이트들! 쇼핑 시간!",
+  "emotion": "happy"
+ },
+ {
+  "id": "e2l019",
+  "speaker": "adele",
+  "text": "제4조! 래리는 노크할 것!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e2l020",
+  "speaker": "larry",
+  "text": "노크하면 박수를 못 받잖아.",
+  "emotion": "sly"
+ },
+ {
+  "id": "e2l021",
+  "speaker": "adele",
+  "text": "너지? 택배 도둑.",
+  "emotion": "angry"
+ },
+ {
+  "id": "e2l022",
+  "speaker": "larry",
+  "text": "모욕이야. 택배는 너무 깨끗해.",
+  "emotion": "sad"
+ },
+ {
+  "id": "e2l023",
+  "speaker": "larry",
+  "text": "나도 털렸어! 고스트페퍼 핫소스!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e2l024",
+  "speaker": "adele",
+  "text": "자작극이야!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e2l025",
+  "speaker": "larry",
+  "text": "그래서 팝니다. 초인종 카메라.",
+  "emotion": "happy"
+ },
+ {
+  "id": "e2l026",
+  "speaker": "adele",
+  "text": "살게. 두 번째로 예쁜 돌.",
+  "emotion": null
+ },
+ {
+  "id": "e2l027",
+  "speaker": "larry",
+  "text": "…이거 내가 너한테 판 돌인데.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e2l028",
+  "speaker": "adele",
+  "text": "그러니까 정품이지.",
+  "emotion": "sly"
+ },
+ {
+  "id": "e2l029",
+  "speaker": "larry",
+  "text": "…거래.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e2l030",
+  "speaker": "adele",
+  "text": "아무도 없잖아.",
+  "emotion": "angry"
+ },
+ {
+  "id": "e2l031",
+  "speaker": "honey",
+  "text": "돌이 움직였어.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e2l032",
+  "speaker": "adele",
+  "text": "…그거 내 돌이야?",
+  "emotion": "sad"
+ },
+ {
+  "id": "e2l033",
+  "speaker": "adele",
+  "text": "…꽈악.",
+  "emotion": "sad"
+ },
+ {
+  "id": "e2l034",
+  "speaker": "adele",
+  "text": "오늘은 내가 미끼다.",
+  "emotion": "angry"
+ },
+ {
+  "id": "e2l035",
+  "speaker": "honey",
+  "text": "펭귄이 상자에?",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e2l036",
+  "speaker": "adele",
+  "text": "펭귄은 원래 포장돼 나와.",
+  "emotion": "sly"
+ },
+ {
+  "id": "e2l037",
+  "speaker": "sarko",
+  "text": "Hey! 계단에 상자 치워!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e2l038",
+  "speaker": "adele",
+  "text": "상자 아니에요. 펭귄이에요.",
+  "emotion": null
+ },
+ {
+  "id": "e2l039",
+  "speaker": "sarko",
+  "text": "…펭귄 치워!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e2l040",
+  "speaker": "adele",
+  "text": "허니? 어디야?",
+  "emotion": "scared"
+ },
+ {
+  "id": "e2l041",
+  "speaker": "honey",
+  "text": "몰라. 파면 나와.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e2l042",
+  "speaker": "adele",
+  "text": "덤벼! 꽈아아악!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e2l043",
+  "speaker": "larry",
+  "text": "아야! 나야! 상자 주우러 왔어!",
+  "emotion": "scared"
+ },
+ {
+  "id": "e2l044",
+  "speaker": "adele",
+  "text": "나를?!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e2l045",
+  "speaker": "larry",
+  "text": "…펭귄은 중고가 얼마야?",
+  "emotion": "sly"
+ },
+ {
+  "id": "e2l046",
+  "speaker": "honey",
+  "text": "…나왔네.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e2l047",
+  "speaker": "adele",
+  "text": "내 돌에… 머리가 났어.",
+  "emotion": "scared"
+ },
+ {
+  "id": "e2l048",
+  "speaker": "narrator",
+  "text": "동부상자거북. 겨울이면 땅을 파고 잠든다.",
+  "emotion": null
+ },
+ {
+  "id": "e2l049",
+  "speaker": "narrator",
+  "text": "단열재는… 당일 배송이다.",
+  "emotion": null
+ },
+ {
+  "id": "e2l050",
+  "speaker": "larry",
+  "text": "내 핫소스!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e2l051",
+  "speaker": "adele",
+  "text": "내 돌!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e2l052",
+  "speaker": "sarko",
+  "text": "Hey! 소음! 뭐야!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e2l053",
+  "speaker": "adele",
+  "text": "범인 잡았어요! 증거가 산더미예요!",
+  "emotion": "happy"
+ },
+ {
+  "id": "e2l054",
+  "speaker": "adele",
+  "text": "보세요, 여기 증거가—",
+  "emotion": "happy"
+ },
+ {
+  "id": "e2l055",
+  "speaker": "adele",
+  "text": "잠깐만요!",
+  "emotion": "scared"
+ },
+ {
+  "id": "e2l056",
+  "speaker": "honey",
+  "text": "먹으면 돼.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e2l057",
+  "speaker": "adele",
+  "text": "허니! 죽었어!",
+  "emotion": "scared"
+ },
+ {
+  "id": "e2l058",
+  "speaker": "larry",
+  "text": "…반품은 안 되겠지?",
+  "emotion": "sad"
+ },
+ {
+  "id": "e2l059",
+  "speaker": "honey",
+  "text": "습관이야. 한 박스 더 있어?",
+  "emotion": "sleepy"
+ },
+ {
+  "id": "e2l060",
+  "speaker": "sarko",
+  "text": "증거는?!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e2l061",
+  "speaker": "adele",
+  "text": "…허니 배 속에요.",
+  "emotion": "sad"
+ },
+ {
+  "id": "e2l062",
+  "speaker": "sarko",
+  "text": "…가서 자라!",
+  "emotion": "sad"
+ },
+ {
+  "id": "e2l063",
+  "speaker": "adele",
+  "text": "무리가 셋이 됐어.",
+  "emotion": "happy"
+ },
+ {
+  "id": "e2l064",
+  "speaker": "honey",
+  "text": "상관없어.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e2l065",
+  "speaker": "dorothy",
+  "text": "택배요~!",
+  "emotion": "happy",
+  "character": "delivery"
+ },
+ {
+  "id": "e2l066",
+  "speaker": "honey",
+  "text": "잠복할까?",
+  "emotion": null
+ },
+ {
+  "id": "e2l067",
+  "speaker": "adele",
+  "text": "…난 잔다.",
+  "emotion": "sleepy"
+ }
+]

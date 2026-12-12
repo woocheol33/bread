@@ -1,0 +1,374 @@
+[
+ {
+  "id": "e4l001",
+  "speaker": "adele",
+  "text": "버텨. 넌 내 유일한 친구야.",
+  "emotion": "sad"
+ },
+ {
+  "id": "e4l002",
+  "speaker": "adele",
+  "text": "……친구야?",
+  "emotion": "sad"
+ },
+ {
+  "id": "e4l003",
+  "speaker": "adele",
+  "text": "하나! 둘! 셋! 숨 쉬어!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e4l004",
+  "speaker": "adele",
+  "text": "에어컨이 죽었어!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e4l005",
+  "speaker": "honey",
+  "text": "방금 죽였어.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4l006",
+  "speaker": "adele",
+  "text": "왜?!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e4l007",
+  "speaker": "honey",
+  "text": "문보다 가까워.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4l008",
+  "speaker": "honey",
+  "text": "101도.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4l009",
+  "speaker": "adele",
+  "text": "101도?! 나 끓는 거야?!",
+  "emotion": "scared"
+ },
+ {
+  "id": "e4l010",
+  "speaker": "honey",
+  "text": "화씨야.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4l011",
+  "speaker": "adele",
+  "text": "화씨가 누군데! 데려와! 꽈아아악!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e4l012",
+  "speaker": "sarko",
+  "text": "Hey! 소음! …에어컨? 월요일!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e4l013",
+  "speaker": "adele",
+  "text": "오늘 금요일이에요!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e4l014",
+  "speaker": "sarko",
+  "text": "그러니까 월요일!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e4l015",
+  "speaker": "adele",
+  "text": "펭귄은 월요일까지 못 살아요!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e4l016",
+  "speaker": "sarko",
+  "text": "그럼 화요일!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e4l017",
+  "speaker": "sarko",
+  "text": "아~ 시원하다.",
+  "emotion": "sleepy"
+ },
+ {
+  "id": "e4l018",
+  "speaker": "adele",
+  "text": "넌 안 더워?!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e4l019",
+  "speaker": "honey",
+  "text": "칼라하리 출신이야.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4l020",
+  "speaker": "adele",
+  "text": "거기 더워?",
+  "emotion": ""
+ },
+ {
+  "id": "e4l021",
+  "speaker": "honey",
+  "text": "사자가 나한테 그늘 양보해.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4l022",
+  "speaker": "adele",
+  "text": "……그거 내 돌이야?",
+  "emotion": "sleepy"
+ },
+ {
+  "id": "e4l023",
+  "speaker": "adele",
+  "text": "내 돌이… 울고 있어.",
+  "emotion": "sad"
+ },
+ {
+  "id": "e4l024",
+  "speaker": "adele",
+  "text": "여긴 이제 내 둥지야.",
+  "emotion": "angry"
+ },
+ {
+  "id": "e4l025",
+  "speaker": "adele",
+  "text": "꿀은 인질이다. 사르코 데려와!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e4l026",
+  "speaker": "honey",
+  "text": "……상관없어.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4l027",
+  "speaker": "larry",
+  "text": "하이! 무더위 특가 왔어!",
+  "emotion": "happy"
+ },
+ {
+  "id": "e4l028",
+  "speaker": "larry",
+  "text": "남극산 얼음! 진짜 남극산.",
+  "emotion": "happy"
+ },
+ {
+  "id": "e4l029",
+  "speaker": "adele",
+  "text": "남극 어디?",
+  "emotion": "angry"
+ },
+ {
+  "id": "e4l030",
+  "speaker": "larry",
+  "text": "……남극 브루클린점.",
+  "emotion": "sly"
+ },
+ {
+  "id": "e4l031",
+  "speaker": "larry",
+  "text": "……이것도 내가 판 거네.",
+  "emotion": "sad"
+ },
+ {
+  "id": "e4l032",
+  "speaker": "larry",
+  "text": "넌? 선풍기? 삽?",
+  "emotion": "happy"
+ },
+ {
+  "id": "e4l033",
+  "speaker": "larry",
+  "text": "……삽은 할인해 줄게.",
+  "emotion": "scared"
+ },
+ {
+  "id": "e4l034",
+  "speaker": "narrator",
+  "text": "벌꿀오소리는 한낮 더위를 굴 속에서 피한다.",
+  "emotion": ""
+ },
+ {
+  "id": "e4l035",
+  "speaker": "larry",
+  "text": "남의 거실에서?",
+  "emotion": "sly"
+ },
+ {
+  "id": "e4l036",
+  "speaker": "adele",
+  "text": "외로워서 아니야. 인질이라서야.",
+  "emotion": "angry"
+ },
+ {
+  "id": "e4l037",
+  "speaker": "honey",
+  "text": "꿀 가지러 왔어.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4l038",
+  "speaker": "adele",
+  "text": "뒤로 들어오지 마!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e4l039",
+  "speaker": "adele",
+  "text": "닫아! 남극 샌다고!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e4l040",
+  "speaker": "honey",
+  "text": "먹으면 돼.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4l041",
+  "speaker": "adele",
+  "text": "냉장고도 죽였어!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e4l042",
+  "speaker": "honey",
+  "text": "이건 진짜 내가 아니야.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4l043",
+  "speaker": "adele",
+  "text": "……여기가 남극이었어.",
+  "emotion": "sleepy"
+ },
+ {
+  "id": "e4l044",
+  "speaker": "sarko",
+  "text": "Hey! 문 앞에 눕지 마!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e4l045",
+  "speaker": "adele",
+  "text": "열어! 덤벼! 꽈아아악!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e4l046",
+  "speaker": "sarko",
+  "text": "월요일!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e4l047",
+  "speaker": "sarko",
+  "text": "뭐야, 바닥이… 으악! 오소리!!",
+  "emotion": "scared"
+ },
+ {
+  "id": "e4l048",
+  "speaker": "adele",
+  "text": "그거 어디서 났어?!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e4l049",
+  "speaker": "honey",
+  "text": "밑에 있었어.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4l050",
+  "speaker": "sarko",
+  "text": "Hey!! 내 에어컨!!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e4l051",
+  "speaker": "honey",
+  "text": "월요일.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4l052",
+  "speaker": "sarko",
+  "text": "됐지?! 이제 내 거 내놔!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e4l053",
+  "speaker": "sarko",
+  "text": "Hey!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e4l054",
+  "speaker": "adele",
+  "text": "새 친구야.",
+  "emotion": "sad"
+ },
+ {
+  "id": "e4l055",
+  "speaker": "adele",
+  "text": "내 돌이 안 울어!",
+  "emotion": "happy"
+ },
+ {
+  "id": "e4l056",
+  "speaker": "adele",
+  "text": "춥지? 춥다고 해 봐.",
+  "emotion": "sly"
+ },
+ {
+  "id": "e4l057",
+  "speaker": "honey",
+  "text": "……상관있어.",
+  "emotion": "sad"
+ },
+ {
+  "id": "e4l058",
+  "speaker": "larry",
+  "text": "하이! 혹한 특가! 히터 있어!",
+  "emotion": "happy"
+ },
+ {
+  "id": "e4l059",
+  "speaker": "honey",
+  "text": "……새 친구야.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4l060",
+  "speaker": "adele",
+  "text": "그거 어디서 났어?",
+  "emotion": "angry"
+ },
+ {
+  "id": "e4l061",
+  "speaker": "larry",
+  "text": "밑에 있었어.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4l062",
+  "speaker": "sarko",
+  "text": "Hey!!",
+  "emotion": "shout"
+ }
+]

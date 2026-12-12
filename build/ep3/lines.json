@@ -1,0 +1,422 @@
+[
+ {
+  "id": "e3l001",
+  "speaker": "adele",
+  "text": "추수감사절. 칠면조 조심.",
+  "emotion": ""
+ },
+ {
+  "id": "e3l002",
+  "speaker": "adele",
+  "text": "\"화재경보 울리면 퇴거.\" — 사르코",
+  "emotion": ""
+ },
+ {
+  "id": "e3l003",
+  "speaker": "adele",
+  "text": "칠면조? 그게 뭔데.",
+  "emotion": "sly"
+ },
+ {
+  "id": "e3l004",
+  "speaker": "adele",
+  "text": "문 안 잠겼는데!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e3l005",
+  "speaker": "honey",
+  "text": "알아.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e3l006",
+  "speaker": "adele",
+  "text": "……그거 내 돌이야?",
+  "emotion": "sad"
+ },
+ {
+  "id": "e3l007",
+  "speaker": "honey",
+  "text": "밤이야.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e3l008",
+  "speaker": "larry",
+  "text": "해피 땡스기빙! 칠면조 왔어!",
+  "emotion": "happy"
+ },
+ {
+  "id": "e3l009",
+  "speaker": "adele",
+  "text": "칠면조가… 뭔데?",
+  "emotion": ""
+ },
+ {
+  "id": "e3l010",
+  "speaker": "larry",
+  "text": "굽는 새.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e3l011",
+  "speaker": "adele",
+  "text": "꽈아아악?!",
+  "emotion": "scared"
+ },
+ {
+  "id": "e3l012",
+  "speaker": "adele",
+  "text": "새를?! 굽는다고?!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e3l013",
+  "speaker": "larry",
+  "text": "네 시간.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e3l014",
+  "speaker": "adele",
+  "text": "네 시간?!",
+  "emotion": "scared"
+ },
+ {
+  "id": "e3l015",
+  "speaker": "larry",
+  "text": "350도.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e3l016",
+  "speaker": "honey",
+  "text": "상관없어.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e3l017",
+  "speaker": "larry",
+  "text": "감사한 거 세 개 써.",
+  "emotion": "happy"
+ },
+ {
+  "id": "e3l018",
+  "speaker": "honey",
+  "text": "꿀.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e3l019",
+  "speaker": "larry",
+  "text": "두 개 더.",
+  "emotion": ""
+ },
+ {
+  "id": "e3l020",
+  "speaker": "honey",
+  "text": "꿀. 꿀.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e3l021",
+  "speaker": "larry",
+  "text": "꿀 말고!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e3l022",
+  "speaker": "honey",
+  "text": "……그럼 없어.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e3l023",
+  "speaker": "larry",
+  "text": "윗집 비둘기 열두 건. 선불 받았어.",
+  "emotion": "sly"
+ },
+ {
+  "id": "e3l024",
+  "speaker": "adele",
+  "text": "이 새는 내가 지킨다!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e3l025",
+  "speaker": "larry",
+  "text": "걔 이미 깃털도 없어.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e3l026",
+  "speaker": "adele",
+  "text": "……차가워. 너무 좋아.",
+  "emotion": "happy"
+ },
+ {
+  "id": "e3l027",
+  "speaker": "adele",
+  "text": "넌 이제 제럴드야.",
+  "emotion": "sad"
+ },
+ {
+  "id": "e3l028",
+  "speaker": "honey",
+  "text": "먹을 거에 이름 붙이지 마.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e3l029",
+  "speaker": "adele",
+  "text": "체인이다! 못 열지?",
+  "emotion": "shout"
+ },
+ {
+  "id": "e3l030",
+  "speaker": "adele",
+  "text": "봐! 자물쇠는 멀쩡해!",
+  "emotion": "happy"
+ },
+ {
+  "id": "e3l031",
+  "speaker": "honey",
+  "text": "응.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e3l032",
+  "speaker": "honey",
+  "text": "……녹으면 돼.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e3l033",
+  "speaker": "adele",
+  "text": "새는 원래 돌을 삼켜. 소화용!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e3l034",
+  "speaker": "adele",
+  "text": "돌 든 새는 아무도 못 먹어.",
+  "emotion": "sly"
+ },
+ {
+  "id": "e3l035",
+  "speaker": "larry",
+  "text": "오, 속 재료. 맛있겠다.",
+  "emotion": "happy"
+ },
+ {
+  "id": "e3l036",
+  "speaker": "adele",
+  "text": "……이 나라 미쳤어.",
+  "emotion": "sad"
+ },
+ {
+  "id": "e3l037",
+  "speaker": "adele",
+  "text": "이제 얘도 아델리펭귄이다.",
+  "emotion": "sly"
+ },
+ {
+  "id": "e3l038",
+  "speaker": "larry",
+  "text": "펭귄은 몇 도에 구워?",
+  "emotion": ""
+ },
+ {
+  "id": "e3l039",
+  "speaker": "adele",
+  "text": "덤벼!!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e3l040",
+  "speaker": "adele",
+  "text": "꽈아아악!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e3l041",
+  "speaker": "larry",
+  "text": "경보 울리면 퇴거야!",
+  "emotion": "scared"
+ },
+ {
+  "id": "e3l042",
+  "speaker": "honey",
+  "text": "안 울려.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e3l043",
+  "speaker": "sarko",
+  "text": "Hey! 이 냄새 뭐야!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e3l044",
+  "speaker": "adele",
+  "text": "제럴드, 도망쳐!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e3l045",
+  "speaker": "adele",
+  "text": "여기 춥지? 남극 같지?",
+  "emotion": "happy"
+ },
+ {
+  "id": "e3l046",
+  "speaker": "adele",
+  "text": "펭귄은 원래 붙어서 자.",
+  "emotion": "happy"
+ },
+ {
+  "id": "e3l047",
+  "speaker": "larry",
+  "text": "제럴드 내놔! 선불 받았다고!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e3l048",
+  "speaker": "adele",
+  "text": "덤벼!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e3l049",
+  "speaker": "adele",
+  "text": "계단 있잖아!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e3l050",
+  "speaker": "honey",
+  "text": "계단은 느려.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e3l051",
+  "speaker": "adele",
+  "text": "제럴드!!!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e3l052",
+  "speaker": "adele",
+  "text": "……그거 내 돌이야?",
+  "emotion": "sad"
+ },
+ {
+  "id": "e3l053",
+  "speaker": "honey",
+  "text": "속 재료야.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e3l054",
+  "speaker": "honey",
+  "text": "……이건 두부고.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e3l055",
+  "speaker": "larry",
+  "text": "\"100% 식물성 칠면조\"…?",
+  "emotion": ""
+ },
+ {
+  "id": "e3l056",
+  "speaker": "adele",
+  "text": "새가… 아니야?",
+  "emotion": "sad"
+ },
+ {
+  "id": "e3l057",
+  "speaker": "larry",
+  "text": "……여기 브루클린이잖아.",
+  "emotion": "sad"
+ },
+ {
+  "id": "e3l058",
+  "speaker": "adele",
+  "text": "넌 처음부터 콩이었구나.",
+  "emotion": "sad"
+ },
+ {
+  "id": "e3l059",
+  "speaker": "larry",
+  "text": "자, 감사한 거 하나씩.",
+  "emotion": "happy"
+ },
+ {
+  "id": "e3l060",
+  "speaker": "adele",
+  "text": "제럴드가 새가 아닌 거.",
+  "emotion": "happy"
+ },
+ {
+  "id": "e3l061",
+  "speaker": "larry",
+  "text": "비둘기들이 맛 구분 못 하는 거.",
+  "emotion": "happy"
+ },
+ {
+  "id": "e3l062",
+  "speaker": "adele",
+  "text": "……'시끄러운 거'?",
+  "emotion": "sad"
+ },
+ {
+  "id": "e3l063",
+  "speaker": "honey",
+  "text": "……꿀이야.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e3l064",
+  "speaker": "adele",
+  "text": "허니? 또 뱀이야?",
+  "emotion": "scared"
+ },
+ {
+  "id": "e3l065",
+  "speaker": "larry",
+  "text": "칠면조 먹으면 원래 졸려.",
+  "emotion": ""
+ },
+ {
+  "id": "e3l066",
+  "speaker": "adele",
+  "text": "두부였잖아!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e3l067",
+  "speaker": "honey",
+  "text": "습관이야. 한 마리 더 있어?",
+  "emotion": "sleepy"
+ },
+ {
+  "id": "e3l068",
+  "speaker": "dorothy",
+  "text": "여기 두부 파티 맞죠?",
+  "emotion": "happy"
+ },
+ {
+  "id": "e3l069",
+  "speaker": "honey",
+  "text": "먹으면 돼.",
+  "emotion": "sleepy"
+ },
+ {
+  "id": "e3l070",
+  "speaker": "adele",
+  "text": "꽈아아악! 이번 건 진짜 새야!",
+  "emotion": "scared"
+ }
+]

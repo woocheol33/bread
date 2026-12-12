@@ -1,0 +1,374 @@
+[
+ {
+  "id": "e5l001",
+  "speaker": "adele",
+  "text": "숨 쉬는 거 봐… 천재야.",
+  "emotion": "sad"
+ },
+ {
+  "id": "e5l002",
+  "speaker": "adele",
+  "text": "그거 내 돌이야? ……상관없어.",
+  "emotion": null
+ },
+ {
+  "id": "e5l003",
+  "speaker": "honey",
+  "text": "그거 내 대사야.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e5l004",
+  "speaker": "honey",
+  "text": "펭귄이네.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e5l005",
+  "speaker": "adele",
+  "text": "도로시야. 턱끈펭귄.",
+  "emotion": "happy"
+ },
+ {
+  "id": "e5l006",
+  "speaker": "adele",
+  "text": "턱끈 봐. 안전 의식까지 완벽해.",
+  "emotion": null
+ },
+ {
+  "id": "e5l007",
+  "speaker": "adele",
+  "text": "아델리펭귄 고백법은 딱 하나야.",
+  "emotion": "angry"
+ },
+ {
+  "id": "e5l008",
+  "speaker": "adele",
+  "text": "완벽한 돌을 바치는 거!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e5l009",
+  "speaker": "honey",
+  "text": "아무거나 줘.",
+  "emotion": "sleepy"
+ },
+ {
+  "id": "e5l010",
+  "speaker": "adele",
+  "text": "아무거나?! 돌은 집이야!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e5l011",
+  "speaker": "adele",
+  "text": "반지야! 계약금이야!!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e5l012",
+  "speaker": "adele",
+  "text": "너무 둥글어. 집착남 같아.",
+  "emotion": "angry"
+ },
+ {
+  "id": "e5l013",
+  "speaker": "adele",
+  "text": "너무 각졌어. 시비 거는 거야?",
+  "emotion": "angry"
+ },
+ {
+  "id": "e5l014",
+  "speaker": "adele",
+  "text": "그건 래리한테 산 거야.",
+  "emotion": null
+ },
+ {
+  "id": "e5l015",
+  "speaker": "honey",
+  "text": "중고는 안 먹어.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e5l016",
+  "speaker": "larry",
+  "text": "완벽한 돌 찾는다며?",
+  "emotion": "sly"
+ },
+ {
+  "id": "e5l017",
+  "speaker": "larry",
+  "text": "프리미엄 라인 들고 왔지.",
+  "emotion": "happy"
+ },
+ {
+  "id": "e5l018",
+  "speaker": "larry",
+  "text": "브루클린산 화강암.",
+  "emotion": "sly"
+ },
+ {
+  "id": "e5l019",
+  "speaker": "adele",
+  "text": "미트볼이잖아!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e5l020",
+  "speaker": "larry",
+  "text": "반값에 줄게. 반 먹었거든.",
+  "emotion": "happy"
+ },
+ {
+  "id": "e5l021",
+  "speaker": "adele",
+  "text": "근데 어떻게 줘. 동물원 안인데.",
+  "emotion": null
+ },
+ {
+  "id": "e5l022",
+  "speaker": "honey",
+  "text": "가져다주면 돼.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e5l023",
+  "speaker": "adele",
+  "text": "넌 못 들어가!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e5l024",
+  "speaker": "honey",
+  "text": "……들어가는 건 안 해 봤어.",
+  "emotion": "sleepy"
+ },
+ {
+  "id": "e5l025",
+  "speaker": "larry",
+  "text": "얘 브롱크스 동물원 탈출만 세 번이야.",
+  "emotion": "happy"
+ },
+ {
+  "id": "e5l026",
+  "speaker": "honey",
+  "text": "사진이 별로야.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e5l027",
+  "speaker": "larry",
+  "text": "동물원 지도. 10달러.",
+  "emotion": "sly"
+ },
+ {
+  "id": "e5l028",
+  "speaker": "adele",
+  "text": "어린이 메뉴판이잖아!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e5l029",
+  "speaker": "larry",
+  "text": "뒷면에 미로도 있어.",
+  "emotion": "sly"
+ },
+ {
+  "id": "e5l030",
+  "speaker": "adele",
+  "text": "여긴 브루클린이야! 강이 있다고!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e5l031",
+  "speaker": "honey",
+  "text": "강 밑으로.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e5l032",
+  "speaker": "sarko",
+  "text": "Hey! 바닥에서 무슨 소리야!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e5l033",
+  "speaker": "adele",
+  "text": "돌은 굴릴수록 반짝해지거든.",
+  "emotion": null
+ },
+ {
+  "id": "e5l034",
+  "speaker": "adele",
+  "text": "덥다… 사랑은 덥다.",
+  "emotion": "sad"
+ },
+ {
+  "id": "e5l035",
+  "speaker": "owner",
+  "text": "Hey! 건조기에 돌 넣지 마!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e5l036",
+  "speaker": "adele",
+  "text": "돌 아니에요! 청혼반지예요!!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e5l037",
+  "speaker": "honey",
+  "text": "펭귄 있네. 도착.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e5l038",
+  "speaker": "adele",
+  "text": "빨래방이야!! 그리고 나야!!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e5l039",
+  "speaker": "adele",
+  "text": "완벽해.",
+  "emotion": "sad"
+ },
+ {
+  "id": "e5l040",
+  "speaker": "honey",
+  "text": "어디?",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e5l041",
+  "speaker": "adele",
+  "text": "……여기.",
+  "emotion": null
+ },
+ {
+  "id": "e5l042",
+  "speaker": "adele",
+  "text": "가죽에 넣어. 헐렁하잖아.",
+  "emotion": null
+ },
+ {
+  "id": "e5l043",
+  "speaker": "honey",
+  "text": "자리 많아.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e5l044",
+  "speaker": "adele",
+  "text": "잃어버리면 죽는다!!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e5l045",
+  "speaker": "adele",
+  "text": "들어갔다!! 들어갔어!!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e5l046",
+  "speaker": "adele",
+  "text": "왼쪽! 더 왼쪽!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e5l047",
+  "speaker": "adele",
+  "text": "거긴 엉덩이야!!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e5l048",
+  "speaker": "adele",
+  "text": "아니야! 반대야!! 반대라고!!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e5l049",
+  "speaker": "adele",
+  "text": "손 치워! 덤벼!!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e5l050",
+  "speaker": "adele",
+  "text": "그건 걔 돌이잖아….",
+  "emotion": "sad"
+ },
+ {
+  "id": "e5l051",
+  "speaker": "adele",
+  "text": "……그거 내 돌이야?",
+  "emotion": null
+ },
+ {
+  "id": "e5l052",
+  "speaker": "honey",
+  "text": "응. 못 줬어.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e5l053",
+  "speaker": "adele",
+  "text": "강 밑을 팠잖아. 나 때문에.",
+  "emotion": "sad"
+ },
+ {
+  "id": "e5l054",
+  "speaker": "honey",
+  "text": "흙 맛있었어.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e5l055",
+  "speaker": "adele",
+  "text": "너 가져. ……남는 거야.",
+  "emotion": "sad"
+ },
+ {
+  "id": "e5l056",
+  "speaker": "honey",
+  "text": "자리 많아.",
+  "emotion": "sleepy"
+ },
+ {
+  "id": "e5l057",
+  "speaker": "narrator",
+  "text": "벌꿀오소리가 무언가를",
+  "emotion": null
+ },
+ {
+  "id": "e5l058",
+  "speaker": "narrator",
+  "text": "먹지 않고 간직한 것은 기록상 처음이다.",
+  "emotion": null
+ },
+ {
+  "id": "e5l059",
+  "speaker": "adele",
+  "text": "저 사람 아직 있어?!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e5l060",
+  "speaker": "larry",
+  "text": "……누가 노크를 해?",
+  "emotion": "scared"
+ },
+ {
+  "id": "e5l061",
+  "speaker": "dorothy",
+  "text": "내 돌 받았지? 책임져.",
+  "emotion": null
+ },
+ {
+  "id": "e5l062",
+  "speaker": "adele",
+  "text": "꽈아아악?!",
+  "emotion": "shout"
+ }
+]
