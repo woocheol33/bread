@@ -1,0 +1,59 @@
+name: honey-adele-webtoon
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: render run id
+        required: true
+      eps:
+        description: episodes json
+        default: '[1,2,3,4,5]'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  webtoon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        ep: ${{ fromJson(inputs.eps) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-nanum fonts-nanum-extra fonts-dejavu libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 >/dev/null
+          pip install -q bpy==5.3.1 numpy scipy soundfile pillow
+          sudo mkdir -p /home/user && sudo ln -s "$GITHUB_WORKSPACE" /home/user/dejalal
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ep${{ matrix.ep }}-s*
+          merge-multiple: true
+          path: build/ep${{ matrix.ep }}/cuts
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: webtoon
+        working-directory: /home/user/dejalal/blender/honey_adele
+        run: |
+          E=${{ matrix.ep }}
+          find /home/user/dejalal/build/ep$E/cuts -name '*.png' | wc -l
+          python engine.py -- ep=$E timeline_only=1
+          W=$RUNNER_TEMP/webtoon/ep$E
+          python webtoon.py --ep $E --src frames --frames-dir /home/user/dejalal/build/ep$E/cuts \
+            --stage plan,probe,frames,compose --python "$(which python)" --threads 4 --work $W \
+            || { tail -40 $W/probe_cands.log; exit 1; }
+          ls -la /home/user/dejalal/out/webtoon/ep$E | head
+      - name: push
+        run: |
+          E=${{ matrix.ep }}
+          git config user.name "render-bot"; git config user.email "render-bot@users.noreply.github.com"
+          git checkout --orphan webtoon-ep$E
+          git rm -rq --cached .
+          git add -f out/webtoon/ep$E
+          git commit -qm "webtoon ep$E"
+          git push -f origin webtoon-ep$E
