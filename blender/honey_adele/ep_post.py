@@ -35,9 +35,10 @@ def whoo(dur=1.6, seed=4):
     for i in range(8):
         a = r.uniform(0, dur * 0.4); L = min(n, int(SR * r.uniform(0.5, 0.9)))
         tt = np.arange(L) / SR; f = r.uniform(260, 420) * (1 + 0.35 * np.minimum(1, tt / 0.25))
-        v = (np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.2 * r.standard_normal(L)) * np.sin(np.pi * tt / tt[-1]) ** 0.7
+        v = (np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.2 * r.standard_normal(L)) * np.clip(np.sin(np.pi * tt / tt[-1]), 0, 1) ** 0.7
         v = bp(v, 250, 1200); i0 = int(a * SR); m = min(L, n - i0)
         out[i0:i0 + m] += v[:m] * 0.15
+    out = np.nan_to_num(out)
     return out / (np.max(np.abs(out)) + 1e-9) * 0.45
 
 
