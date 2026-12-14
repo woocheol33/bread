@@ -31,7 +31,8 @@ def aww(dur=1.6, seed=3):
 def whoo(dur=1.6, seed=4):
     r = np.random.default_rng(seed + 91)
     n = int(dur * SR); t = np.arange(n) / SR
-    out = applause(dur, 0.7, seed) * 0.8
+    out = applause(max(dur, 1.6), 0.7, seed)[:n] * 0.8
+    if len(out) < n: out = np.pad(out, (0, n - len(out)))
     for i in range(8):
         a = r.uniform(0, dur * 0.4); L = min(n, int(SR * r.uniform(0.5, 0.9)))
         tt = np.arange(L) / SR; f = r.uniform(260, 420) * (1 + 0.35 * np.minimum(1, tt / 0.25))
