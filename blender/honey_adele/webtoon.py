@@ -384,7 +384,8 @@ def has_glyph(path, ch):
         try:
             from fontTools.ttLib import TTFont
             _CMAP[path] = set(TTFont(path, lazy=True).getBestCmap())
-        except Exception:
+        except Exception as e:     # fontTools 없으면 글리프 폴백이 꺼져 두부(□)가 나온다
+            print(f"WARN has_glyph: {path}: {e}", file=sys.stderr)
             _CMAP[path] = None
     cm = _CMAP[path]
     return True if cm is None else (ord(ch) in cm or ch in " \n")
