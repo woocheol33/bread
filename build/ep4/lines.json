@@ -1,374 +1,698 @@
 [
  {
-  "id": "e4l001",
+  "id": "e4n001",
   "speaker": "adele",
-  "text": "버텨. 넌 내 유일한 친구야.",
-  "emotion": "sad"
+  "text": "넌 내 인생 최고의 바람이야.",
+  "emotion": "sleepy"
  },
  {
-  "id": "e4l002",
+  "id": "e4n002",
   "speaker": "adele",
-  "text": "……친구야?",
-  "emotion": "sad"
+  "text": "……자기야? 자기야아!! 할부 남았잖아!",
+  "emotion": "scared"
  },
  {
-  "id": "e4l003",
+  "id": "e4n003",
   "speaker": "adele",
-  "text": "하나! 둘! 셋! 숨 쉬어!",
+  "text": "하나! 둘! 셋!",
   "emotion": "shout"
  },
  {
-  "id": "e4l004",
+  "id": "e4n004",
   "speaker": "adele",
-  "text": "에어컨이 죽었어!",
+  "text": "……자기가 나 안았어.",
+  "emotion": "sad"
+ },
+ {
+  "id": "e4n005",
+  "speaker": "adele",
+  "text": "할부는 누가 내!",
   "emotion": "shout"
  },
  {
-  "id": "e4l005",
+  "id": "e4n006",
   "speaker": "honey",
-  "text": "방금 죽였어.",
+  "text": "너.",
   "emotion": "deadpan"
  },
  {
-  "id": "e4l006",
+  "id": "e4n088",
   "speaker": "adele",
-  "text": "왜?!",
+  "text": "버터가 무릎 꿇었어! 다음은 나야!",
+  "emotion": "scared"
+ },
+ {
+  "id": "e4n089",
+  "speaker": "honey",
+  "text": "넌 무릎 없잖아.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4n090",
+  "speaker": "adele",
+  "text": "있거든! 안에 숨어 있거든!",
   "emotion": "angry"
  },
  {
-  "id": "e4l007",
-  "speaker": "honey",
-  "text": "문보다 가까워.",
-  "emotion": "deadpan"
- },
- {
-  "id": "e4l008",
-  "speaker": "honey",
-  "text": "101도.",
-  "emotion": "deadpan"
- },
- {
-  "id": "e4l009",
+  "id": "e4n007",
   "speaker": "adele",
   "text": "101도?! 나 끓는 거야?!",
   "emotion": "scared"
  },
  {
-  "id": "e4l010",
+  "id": "e4n008",
   "speaker": "honey",
   "text": "화씨야.",
   "emotion": "deadpan"
  },
  {
-  "id": "e4l011",
+  "id": "e4n009",
   "speaker": "adele",
-  "text": "화씨가 누군데! 데려와! 꽈아아악!",
+  "text": "화씨가 누군데! 데려와!",
   "emotion": "shout"
  },
  {
-  "id": "e4l012",
-  "speaker": "sarko",
-  "text": "Hey! 소음! …에어컨? 월요일!",
-  "emotion": "angry"
- },
- {
-  "id": "e4l013",
-  "speaker": "adele",
-  "text": "오늘 금요일이에요!",
-  "emotion": "shout"
- },
- {
-  "id": "e4l014",
-  "speaker": "sarko",
-  "text": "그러니까 월요일!",
-  "emotion": "angry"
- },
- {
-  "id": "e4l015",
-  "speaker": "adele",
-  "text": "펭귄은 월요일까지 못 살아요!",
-  "emotion": "angry"
- },
- {
-  "id": "e4l016",
-  "speaker": "sarko",
-  "text": "그럼 화요일!",
-  "emotion": "angry"
- },
- {
-  "id": "e4l017",
-  "speaker": "sarko",
-  "text": "아~ 시원하다.",
-  "emotion": "sleepy"
- },
- {
-  "id": "e4l018",
-  "speaker": "adele",
-  "text": "넌 안 더워?!",
-  "emotion": "angry"
- },
- {
-  "id": "e4l019",
+  "id": "e4n010",
   "speaker": "honey",
-  "text": "칼라하리 출신이야.",
+  "text": "독일 아저씨. 300년 전에 죽었어.",
   "emotion": "deadpan"
  },
  {
-  "id": "e4l020",
+  "id": "e4n011",
   "speaker": "adele",
-  "text": "거기 더워?",
-  "emotion": ""
- },
- {
-  "id": "e4l021",
-  "speaker": "honey",
-  "text": "사자가 나한테 그늘 양보해.",
-  "emotion": "deadpan"
- },
- {
-  "id": "e4l022",
-  "speaker": "adele",
-  "text": "……그거 내 돌이야?",
-  "emotion": "sleepy"
- },
- {
-  "id": "e4l023",
-  "speaker": "adele",
-  "text": "내 돌이… 울고 있어.",
+  "text": "……더위 먹고?",
   "emotion": "sad"
  },
  {
-  "id": "e4l024",
-  "speaker": "adele",
-  "text": "여긴 이제 내 둥지야.",
-  "emotion": "angry"
- },
- {
-  "id": "e4l025",
-  "speaker": "adele",
-  "text": "꿀은 인질이다. 사르코 데려와!",
-  "emotion": "shout"
- },
- {
-  "id": "e4l026",
-  "speaker": "honey",
-  "text": "……상관없어.",
-  "emotion": "deadpan"
- },
- {
-  "id": "e4l027",
+  "id": "e4n012",
   "speaker": "larry",
-  "text": "하이! 무더위 특가 왔어!",
+  "text": "이 방송은 래리 특가가 함께합니다.",
   "emotion": "happy"
  },
  {
-  "id": "e4l028",
+  "id": "e4n013",
   "speaker": "larry",
-  "text": "남극산 얼음! 진짜 남극산.",
-  "emotion": "happy"
- },
- {
-  "id": "e4l029",
-  "speaker": "adele",
-  "text": "남극 어디?",
-  "emotion": "angry"
- },
- {
-  "id": "e4l030",
-  "speaker": "larry",
-  "text": "……남극 브루클린점.",
+  "text": "반품 안 돼.",
   "emotion": "sly"
  },
  {
-  "id": "e4l031",
+  "id": "e4n091",
   "speaker": "larry",
-  "text": "……이것도 내가 판 거네.",
-  "emotion": "sad"
- },
- {
-  "id": "e4l032",
-  "speaker": "larry",
-  "text": "넌? 선풍기? 삽?",
-  "emotion": "happy"
- },
- {
-  "id": "e4l033",
-  "speaker": "larry",
-  "text": "……삽은 할인해 줄게.",
-  "emotion": "scared"
- },
- {
-  "id": "e4l034",
-  "speaker": "narrator",
-  "text": "벌꿀오소리는 한낮 더위를 굴 속에서 피한다.",
-  "emotion": ""
- },
- {
-  "id": "e4l035",
-  "speaker": "larry",
-  "text": "남의 거실에서?",
+  "text": "……영수증도 없어.",
   "emotion": "sly"
  },
  {
-  "id": "e4l036",
-  "speaker": "adele",
-  "text": "외로워서 아니야. 인질이라서야.",
-  "emotion": "angry"
- },
- {
-  "id": "e4l037",
-  "speaker": "honey",
-  "text": "꿀 가지러 왔어.",
-  "emotion": "deadpan"
- },
- {
-  "id": "e4l038",
-  "speaker": "adele",
-  "text": "뒤로 들어오지 마!",
-  "emotion": "shout"
- },
- {
-  "id": "e4l039",
-  "speaker": "adele",
-  "text": "닫아! 남극 샌다고!",
-  "emotion": "shout"
- },
- {
-  "id": "e4l040",
-  "speaker": "honey",
-  "text": "먹으면 돼.",
-  "emotion": "deadpan"
- },
- {
-  "id": "e4l041",
-  "speaker": "adele",
-  "text": "냉장고도 죽였어!",
-  "emotion": "shout"
- },
- {
-  "id": "e4l042",
-  "speaker": "honey",
-  "text": "이건 진짜 내가 아니야.",
-  "emotion": "deadpan"
- },
- {
-  "id": "e4l043",
-  "speaker": "adele",
-  "text": "……여기가 남극이었어.",
-  "emotion": "sleepy"
- },
- {
-  "id": "e4l044",
+  "id": "e4n014",
   "speaker": "sarko",
-  "text": "Hey! 문 앞에 눕지 마!",
+  "text": "Hey! 소음!",
   "emotion": "angry"
  },
  {
-  "id": "e4l045",
+  "id": "e4n015",
   "speaker": "adele",
-  "text": "열어! 덤벼! 꽈아아악!",
+  "text": "에어컨 죽었어요!",
   "emotion": "shout"
  },
  {
-  "id": "e4l046",
+  "id": "e4n016",
   "speaker": "sarko",
   "text": "월요일!",
   "emotion": "angry"
  },
  {
-  "id": "e4l047",
+  "id": "e4n017",
+  "speaker": "adele",
+  "text": "오늘 금요일인데요!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e4n018",
+  "speaker": "sarko",
+  "text": "그러니까 월요일!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e4n019",
+  "speaker": "adele",
+  "text": "펭귄은 월요일까지 못 살아요!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e4n020",
+  "speaker": "sarko",
+  "text": "그럼 화요일!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e4n092",
+  "speaker": "adele",
+  "text": "화요일이 더 멀잖아요!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e4n093",
+  "speaker": "sarko",
+  "text": "따지면 하루씩 밀려!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e4n094",
+  "speaker": "adele",
+  "text": "……월, 화… 펭귄은 셋까지밖에 못 세는데.",
+  "emotion": "sad"
+ },
+ {
+  "id": "e4n021",
+  "speaker": "sarko",
+  "text": "아~ 시원하다.",
+  "emotion": "sleepy"
+ },
+ {
+  "id": "e4n022",
+  "speaker": "adele",
+  "text": "방금 에어컨 소리죠?!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e4n023",
+  "speaker": "sarko",
+  "text": "……냉장고야.",
+  "emotion": "sly"
+ },
+ {
+  "id": "e4n024",
+  "speaker": "sarko",
+  "text": "수요일!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e4n095",
+  "speaker": "adele",
+  "text": "내 그림자도 날 버리고 그늘로 갔어!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e4n096",
+  "speaker": "honey",
+  "text": "똑똑한 애네.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4n025",
+  "speaker": "adele",
+  "text": "펭귄 녹으면 뭐 되는지 알아?!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e4n026",
+  "speaker": "honey",
+  "text": "……치킨.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4n027",
+  "speaker": "adele",
+  "text": "꽈아악! 나 치킨 아니야!!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e4n028",
+  "speaker": "honey",
+  "text": "……반반.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4n029",
+  "speaker": "adele",
+  "text": "넌 왜 멀쩡해?!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e4n030",
+  "speaker": "honey",
+  "text": "사자도 나한테 그늘 양보해.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4n031",
+  "speaker": "adele",
+  "text": "왜?!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e4n032",
+  "speaker": "honey",
+  "text": "한 번 물어봤거든.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4n033",
+  "speaker": "adele",
+  "text": "뭐라고?",
+  "emotion": "angry"
+ },
+ {
+  "id": "e4n034",
+  "speaker": "honey",
+  "text": "아니. 이빨로.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4n035",
+  "speaker": "adele",
+  "text": "……그거 내 돌이야?",
+  "emotion": "sleepy"
+ },
+ {
+  "id": "e4n036",
+  "speaker": "adele",
+  "text": "꿀은 인질이다! 에어컨! 얼음!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e4n037",
+  "speaker": "adele",
+  "text": "……그리고 펭귄 한 마리만 더.",
+  "emotion": "sad"
+ },
+ {
+  "id": "e4n097",
+  "speaker": "honey",
+  "text": "……꿀 목소리 들려 줘.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4n098",
+  "speaker": "adele",
+  "text": "……허니야, 나 괜찮아. 여기 시원해.",
+  "emotion": "scared"
+ },
+ {
+  "id": "e4n038",
+  "speaker": "honey",
+  "text": "……상관없어.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4n039",
+  "speaker": "larry",
+  "text": "하이! 무더위 특가! 남극산 얼음!",
+  "emotion": "happy"
+ },
+ {
+  "id": "e4n040",
+  "speaker": "adele",
+  "text": "남극 어디?",
+  "emotion": "angry"
+ },
+ {
+  "id": "e4n041",
+  "speaker": "larry",
+  "text": "……남극 브루클린점.",
+  "emotion": "sly"
+ },
+ {
+  "id": "e4n099",
+  "speaker": "adele",
+  "text": "근데 왜 출렁거려?",
+  "emotion": "angry"
+ },
+ {
+  "id": "e4n100",
+  "speaker": "larry",
+  "text": "얼음 사면 물은 덤!",
+  "emotion": "happy"
+ },
+ {
+  "id": "e4n042",
+  "speaker": "larry",
+  "text": "……이거 내가 판 돌인데?",
+  "emotion": "sly"
+ },
+ {
+  "id": "e4n043",
+  "speaker": "adele",
+  "text": "그러니까 반품이야.",
+  "emotion": "sly"
+ },
+ {
+  "id": "e4n101",
+  "speaker": "larry",
+  "text": "반품 접수! 환불은 월요일.",
+  "emotion": "happy"
+ },
+ {
+  "id": "e4n102",
+  "speaker": "adele",
+  "text": "왜 다들 월요일이야!!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e4n044",
+  "speaker": "honey",
+  "text": "……시원한 소리.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4n045",
+  "speaker": "narrator",
+  "text": "벌꿀오소리는 한낮 더위를 굴 속에서 피한다.",
+  "emotion": ""
+ },
+ {
+  "id": "e4n046",
+  "speaker": "larry",
+  "text": "남의 집 거실에서?",
+  "emotion": "angry"
+ },
+ {
+  "id": "e4n047",
+  "speaker": "narrator",
+  "text": "……벌꿀오소리는 상관하지 않는다.",
+  "emotion": ""
+ },
+ {
+  "id": "e4n048",
+  "speaker": "sarko",
+  "text": "아~ 시원하다.",
+  "emotion": "sleepy"
+ },
+ {
+  "id": "e4n103",
+  "speaker": "adele",
+  "text": "아! 아! ……냉장고도 녹아! 뼈가 빠져!",
+  "emotion": "scared"
+ },
+ {
+  "id": "e4n050",
+  "speaker": "adele",
+  "text": "뒤로 들어오지 마!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e4n051",
+  "speaker": "honey",
+  "text": "앞문은 뻔하잖아.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4n104",
+  "speaker": "honey",
+  "text": "꿀 내놔.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4n105",
+  "speaker": "adele",
+  "text": "인질범이랑은 협상을 해야지!",
+  "emotion": "angry"
+ },
+ {
+  "id": "e4n106",
+  "speaker": "honey",
+  "text": "협상. 꿀 내놔.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4n052",
+  "speaker": "adele",
+  "text": "냉장고는 누가 죽였어!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e4n053",
+  "speaker": "honey",
+  "text": "……화씨.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4n054",
+  "speaker": "larry",
+  "text": "아니, 나야. 플러그 팔아. 5달러.",
+  "emotion": "happy"
+ },
+ {
+  "id": "e4n107",
+  "speaker": "adele",
+  "text": "우리 플러그를 우리한테 판다고?!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e4n108",
+  "speaker": "larry",
+  "text": "꽂는 건 10달러 따로.",
+  "emotion": "sly"
+ },
+ {
+  "id": "e4n055",
+  "speaker": "adele",
+  "text": "지하 가서 사르코 에어컨 뺏는다!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e4n056",
+  "speaker": "honey",
+  "text": "난 밑으로.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4n057",
+  "speaker": "adele",
+  "text": "지하가 밑이야!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e4n058",
+  "speaker": "honey",
+  "text": "더 밑으로.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4n059",
+  "speaker": "adele",
+  "text": "비켜어! 펭귄 내려간다아아—",
+  "emotion": "shout"
+ },
+ {
+  "id": "e4n060",
+  "speaker": "adele",
+  "text": "……여기가 남극이었어.",
+  "emotion": "sleepy"
+ },
+ {
+  "id": "e4n061",
+  "speaker": "adele",
+  "text": "에어컨 소리 다 들려요!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e4n062",
+  "speaker": "sarko",
+  "text": "……내 목소리야. 위이이잉.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4n063",
+  "speaker": "adele",
+  "text": "……성의 표시예요.",
+  "emotion": "sly"
+ },
+ {
+  "id": "e4n064",
+  "speaker": "sarko",
+  "text": "목요일.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4n065",
+  "speaker": "adele",
+  "text": "……두 개 줬어. 좋은 분이야.",
+  "emotion": "happy"
+ },
+ {
+  "id": "e4n109",
+  "speaker": "adele",
+  "text": "목요일 몇 시요?!",
+  "emotion": "happy"
+ },
+ {
+  "id": "e4n110",
+  "speaker": "sarko",
+  "text": "다음 주 목요일.",
+  "emotion": "angry"
+ },
+ {
+  "id": "e4n066",
   "speaker": "sarko",
   "text": "뭐야, 바닥이… 으악! 오소리!!",
   "emotion": "scared"
  },
  {
-  "id": "e4l048",
+  "id": "e4n067",
   "speaker": "adele",
   "text": "그거 어디서 났어?!",
   "emotion": "shout"
  },
  {
-  "id": "e4l049",
+  "id": "e4n068",
   "speaker": "honey",
   "text": "밑에 있었어.",
   "emotion": "deadpan"
  },
  {
-  "id": "e4l050",
+  "id": "e4n069",
   "speaker": "sarko",
   "text": "Hey!! 내 에어컨!!",
   "emotion": "shout"
  },
  {
-  "id": "e4l051",
+  "id": "e4n070",
   "speaker": "honey",
   "text": "월요일.",
   "emotion": "deadpan"
  },
  {
-  "id": "e4l052",
-  "speaker": "sarko",
-  "text": "됐지?! 이제 내 거 내놔!",
-  "emotion": "shout"
- },
- {
-  "id": "e4l053",
-  "speaker": "sarko",
-  "text": "Hey!",
-  "emotion": "angry"
- },
- {
-  "id": "e4l054",
+  "id": "e4n071",
   "speaker": "adele",
-  "text": "새 친구야.",
+  "text": "자기야… 돌아왔구나.",
   "emotion": "sad"
  },
  {
-  "id": "e4l055",
+  "id": "e4n072",
+  "speaker": "honey",
+  "text": "다른 애야.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4n073",
+  "speaker": "adele",
+  "text": "……상관없어.",
+  "emotion": "happy"
+ },
+ {
+  "id": "e4n074",
+  "speaker": "larry",
+  "text": "……이 집만 겨울이야?",
+  "emotion": "sad"
+ },
+ {
+  "id": "e4n075",
   "speaker": "adele",
   "text": "내 돌이 안 울어!",
   "emotion": "happy"
  },
  {
-  "id": "e4l056",
+  "id": "e4n111",
+  "speaker": "adele",
+  "text": "숨 쉬면 연기 나와! 나 용 됐어!",
+  "emotion": "happy"
+ },
+ {
+  "id": "e4n076",
+  "speaker": "adele",
+  "text": "……이것도 내 돌이야?",
+  "emotion": "sleepy"
+ },
+ {
+  "id": "e4n077",
+  "speaker": "honey",
+  "text": "나야.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4n112",
+  "speaker": "honey",
+  "text": "……안 추워.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4n113",
+  "speaker": "adele",
+  "text": "콧수염에 고드름 달렸는데?",
+  "emotion": "sly"
+ },
+ {
+  "id": "e4n114",
+  "speaker": "honey",
+  "text": "……장식이야.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4n078",
   "speaker": "adele",
   "text": "춥지? 춥다고 해 봐.",
   "emotion": "sly"
  },
  {
-  "id": "e4l057",
+  "id": "e4n079",
   "speaker": "honey",
   "text": "……상관있어.",
-  "emotion": "sad"
- },
- {
-  "id": "e4l058",
-  "speaker": "larry",
-  "text": "하이! 혹한 특가! 히터 있어!",
-  "emotion": "happy"
- },
- {
-  "id": "e4l059",
-  "speaker": "honey",
-  "text": "……새 친구야.",
   "emotion": "deadpan"
  },
  {
-  "id": "e4l060",
+  "id": "e4n080",
+  "speaker": "larry",
+  "text": "하이! 혹한 특가!",
+  "emotion": "happy"
+ },
+ {
+  "id": "e4n081",
+  "speaker": "honey",
+  "text": "……자기야.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4n115",
+  "speaker": "larry",
+  "text": "할부 돼요!",
+  "emotion": "happy"
+ },
+ {
+  "id": "e4n116",
+  "speaker": "adele",
+  "text": "할부는 누가 내?",
+  "emotion": "angry"
+ },
+ {
+  "id": "e4n117",
+  "speaker": "honey",
+  "text": "너.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4n082",
   "speaker": "adele",
   "text": "그거 어디서 났어?",
   "emotion": "angry"
  },
  {
-  "id": "e4l061",
+  "id": "e4n083",
   "speaker": "larry",
   "text": "밑에 있었어.",
   "emotion": "deadpan"
  },
  {
-  "id": "e4l062",
+  "id": "e4n084",
   "speaker": "sarko",
-  "text": "Hey!!",
+  "text": "Hey!! 내 히터!!",
   "emotion": "shout"
+ },
+ {
+  "id": "e4n085",
+  "speaker": "honey",
+  "text": "월요일.",
+  "emotion": "deadpan"
+ },
+ {
+  "id": "e4n086",
+  "speaker": "sarko",
+  "text": "오늘이 월요일이야!!",
+  "emotion": "shout"
+ },
+ {
+  "id": "e4n087",
+  "speaker": "honey",
+  "text": "……그럼 화요일.",
+  "emotion": "deadpan"
  }
 ]

@@ -16,6 +16,31 @@ rng = np.random.default_rng(5)
 FPS = 24
 
 
+def aww(dur=1.6, seed=3):
+    r = np.random.default_rng(seed + 77)
+    n = int(dur * SR); out = np.zeros(n); t = np.arange(n) / SR
+    for i in range(40):
+        f0 = r.uniform(170, 300) * (1.12 - 0.3 * t / dur)
+        src = np.sign(np.sin(2 * np.pi * np.cumsum(f0) / SR)) + 0.3 * r.standard_normal(n)
+        out += bp(src, 650, 1000) + 0.6 * bp(src, 1100, 1500)
+    out *= np.minimum(1, t / 0.15) * np.clip(1 - t / dur, 0, 1) ** 0.8
+    out = room(out, 0.4)
+    return out / (np.max(np.abs(out)) + 1e-9) * 0.33
+
+
+def whoo(dur=1.6, seed=4):
+    r = np.random.default_rng(seed + 91)
+    n = int(dur * SR); t = np.arange(n) / SR
+    out = applause(dur, 0.7, seed) * 0.8
+    for i in range(8):
+        a = r.uniform(0, dur * 0.4); L = min(n, int(SR * r.uniform(0.5, 0.9)))
+        tt = np.arange(L) / SR; f = r.uniform(260, 420) * (1 + 0.35 * np.minimum(1, tt / 0.25))
+        v = (np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.2 * r.standard_normal(L)) * np.sin(np.pi * tt / tt[-1]) ** 0.7
+        v = bp(v, 250, 1200); i0 = int(a * SR); m = min(L, n - i0)
+        out[i0:i0 + m] += v[:m] * 0.15
+    return out / (np.max(np.abs(out)) + 1e-9) * 0.45
+
+
 def N(n):
     return rng.standard_normal(int(n))
 
@@ -312,6 +337,8 @@ def main():
         elif kind == "chuckle": x = laugh(max(1.2, d), 0.6, 30, seed)
         elif kind == "ooh": x = ooh(max(1.2, d), seed)
         elif kind == "applause": x = applause(max(1.5, d), 1.0, seed)
+        elif kind == "aww": x = aww(max(1.2, d), seed)
+        elif kind == "whoo": x = whoo(max(1.2, d), seed)
         else: continue
         a = int(t * SR); L = min(len(x), n - a)
         if L > 0: aud[a:a + L] += x[:L]

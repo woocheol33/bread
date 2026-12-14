@@ -15,15 +15,16 @@ SR = 48000
 
 # speaker: TTS 속도, 피치(반음), 포먼트 유지 여부, 후처리
 VOICES = {
-    "honey":    dict(speed=0.82, pitch=-6.0, keep_formant=False, gravel=0.35, lp=5200, hp=70, gain=1.0),
-    "adele":    dict(speed=1.18, pitch=+4.0, keep_formant=False, gravel=0.55, lp=9000, hp=180, gain=1.05),
-    "larry":    dict(speed=1.08, pitch=+1.5, keep_formant=True, gravel=0.1, lp=6500, hp=250, nasal=True, gain=1.0),
-    "narrator": dict(speed=0.9, pitch=-8.0, keep_formant=False, gravel=0.0, lp=8000, hp=60, reverb=0.25, gain=0.95),
-    "sarko":    dict(speed=1.0, pitch=-5.0, keep_formant=False, gravel=0.3, lp=3200, hp=300, reverb=0.45, gain=0.8),
-    "dorothy":  dict(speed=1.0, pitch=+2.0, keep_formant=True, gravel=0.0, lp=10000, hp=120, gain=1.0),
+    "honey":    dict(speed=0.98, pitch=-6.0, keep_formant=False, gravel=0.35, lp=5200, hp=70, gain=1.0),
+    "adele":    dict(speed=1.32, pitch=+4.0, keep_formant=False, gravel=0.55, lp=9000, hp=180, gain=1.05),
+    "larry":    dict(speed=1.22, pitch=+1.5, keep_formant=True, gravel=0.1, lp=6500, hp=250, nasal=True, gain=1.0),
+    "narrator": dict(speed=1.02, pitch=-8.0, keep_formant=False, gravel=0.0, lp=8000, hp=60, reverb=0.25, gain=0.95),
+    "sarko":    dict(speed=1.12, pitch=-5.0, keep_formant=False, gravel=0.3, lp=3200, hp=300, reverb=0.45, gain=0.8),
+    "dorothy":  dict(speed=1.12, pitch=+2.0, keep_formant=True, gravel=0.0, lp=10000, hp=120, gain=1.0),
 }
 EMO = {"shout": (1.12, 1.5), "angry": (1.08, 1.0), "sleepy": (0.85, -1.0), "deadpan": (0.95, -0.5),
        "sly": (1.0, 0.5), "scared": (1.15, 2.0), "sad": (0.88, -1.0), "happy": (1.05, 1.0)}
+EMO.update(scream=EMO["shout"], shock=EMO["scared"], smug=EMO["sly"], whisper=EMO["sad"], wide=(1.1, 1.5))
 
 _tts = None
 
@@ -84,7 +85,12 @@ def synth(text, speaker="honey", emotion=None):
         x = _reverb(x, v["reverb"])
     # 짧은 무대 잔향 + 정규화 (-1 dBFS)
     x = _reverb(x, 0.06)
-    pad = np.zeros(int(SR * 0.05))
+    # 앞뒤 무음 잘라내기 (시트콤 템포: 대사 사이 빈틈 최소화)
+    env_ = np.convolve(np.abs(x), np.ones(441) / 441, mode="same")
+    on = np.where(env_ > 0.02 * env_.max())[0]
+    if len(on):
+        x = x[max(0, on[0] - int(SR * 0.02)): on[-1] + int(SR * 0.12)]
+    pad = np.zeros(int(SR * 0.03))
     x = np.concatenate([pad, x, pad])
     x = x / (np.max(np.abs(x)) + 1e-9) * 0.89 * v["gain"]
     return np.clip(x, -0.99, 0.99).astype(np.float32)

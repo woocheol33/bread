@@ -1,401 +1,874 @@
 [
  {
-  "id": "l001",
+  "id": "e1n001",
   "speaker": "adele",
-  "text": "브루클린! 내 새 둥지다!",
+  "text": "안녕, 브루클린!",
+  "emotion": "wide",
+  "direction": "두 날개 활짝",
+  "start": 0.0
+ },
+ {
+  "id": "e1n002",
+  "speaker": "adele",
+  "text": "어, 어, 어어어—!",
+  "emotion": "scream",
+  "direction": "넘어가며",
+  "start": 1.2
+ },
+ {
+  "id": "e1n003",
+  "speaker": "adele",
+  "text": "괜찮아! 계획된 거야!",
   "emotion": "angry",
-  "direction": ""
+  "direction": "뒤집힌 채 발 버둥, 연설 톤 유지",
+  "start": 2.4
  },
  {
-  "id": "l002",
+  "id": "e1n004",
   "speaker": "adele",
-  "text": "그거 내 돌이야?",
-  "emotion": null,
-  "direction": ""
+  "text": "……그거 내 돌이야? 역대급이야.",
+  "emotion": "whisper",
+  "direction": "넋 나간 황홀, 부리로 톡톡 쪼며",
+  "start": 4.1
  },
  {
-  "id": "l003",
-  "speaker": "adele",
-  "text": "……그거 내 돌이야?",
-  "emotion": null,
-  "direction": "눈 반짝"
- },
- {
-  "id": "l004",
-  "speaker": "adele",
-  "text": "꽈아아악! 덤벼!",
-  "emotion": "shout",
-  "direction": "날개 퍼덕"
- },
- {
-  "id": "l005",
+  "id": "e1n005",
   "speaker": "honey",
-  "text": "……새 룸메이트?",
+  "text": "노크는 그렇게 하는 거 아니야.",
   "emotion": "deadpan",
-  "direction": "우물우물"
+  "direction": "우물우물",
+  "start": 6.4
  },
  {
-  "id": "l006",
+  "id": "e1n006",
   "speaker": "adele",
-  "text": "문 있잖아! 문으로 와!",
-  "emotion": "angry",
-  "direction": ""
+  "text": "꽈아아악! 넌 뭐야?!",
+  "emotion": "scream",
+  "direction": "깃털 곤두, 날개 퍼덕",
+  "start": 9.9
  },
  {
-  "id": "l007",
+  "id": "e1n007",
+  "speaker": "honey",
+  "text": "룸메이트.",
+  "emotion": "deadpan",
+  "direction": "",
+  "start": 11.2
+ },
+ {
+  "id": "e1n008",
+  "speaker": "adele",
+  "text": "문으로 와!",
+  "emotion": "angry",
+  "direction": "삿대질",
+  "start": 12.3
+ },
+ {
+  "id": "e1n009",
   "speaker": "honey",
   "text": "문은 느려.",
   "emotion": "deadpan",
-  "direction": ""
+  "direction": "",
+  "start": 13.2
  },
  {
-  "id": "l008",
+  "id": "e1n010",
   "speaker": "adele",
-  "text": "룸메이트 계약서! 제1조!",
-  "emotion": "angry",
-  "direction": ""
+  "text": "\"바닥 튼튼. 이웃 조용—\"",
+  "emotion": "neutral",
+  "direction": "배낭에서 부동산 전단을 꺼내 소리 내 읽는다",
+  "start": 14.4
  },
  {
-  "id": "l009",
-  "speaker": "adele",
-  "text": "이 집 돌은 전부 내 거!",
-  "emotion": "angry",
-  "direction": ""
- },
- {
-  "id": "l010",
-  "speaker": "honey",
-  "text": "상관없어.",
-  "emotion": "deadpan",
-  "direction": ""
- },
- {
-  "id": "l011",
-  "speaker": "adele",
-  "text": "제2조! 냉장고 위칸은 내 생선!",
-  "emotion": "angry",
-  "direction": ""
- },
- {
-  "id": "l012",
-  "speaker": "honey",
-  "text": "상관없어.",
-  "emotion": "deadpan",
-  "direction": ""
- },
- {
-  "id": "l013",
-  "speaker": "adele",
-  "text": "제3조. 집 안에서 꿀 금지.",
-  "emotion": null,
-  "direction": ""
- },
- {
-  "id": "l014",
-  "speaker": "honey",
-  "text": "없는 조항이야.",
-  "emotion": "deadpan",
-  "direction": "씹으며"
- },
- {
-  "id": "l015",
-  "speaker": "adele",
-  "text": "계약서를 먹어?!",
-  "emotion": "angry",
-  "direction": ""
- },
- {
-  "id": "l016",
-  "speaker": "honey",
-  "text": "피자 상자야.",
-  "emotion": "deadpan",
-  "direction": ""
- },
- {
-  "id": "l017",
-  "speaker": "larry",
-  "text": "안녕! 옆집 래리야.",
-  "emotion": "angry",
-  "direction": ""
- },
- {
-  "id": "l018",
-  "speaker": "larry",
-  "text": "계약엔 공증이 필수지. 5달러.",
-  "emotion": "sly",
-  "direction": ""
- },
- {
-  "id": "l019",
-  "speaker": "larry",
-  "text": "프로스펙트 공원산 수제 자갈.",
-  "emotion": "sly",
-  "direction": ""
- },
- {
-  "id": "l020",
-  "speaker": "larry",
-  "text": "세척 포함, 생선 한 마리.",
-  "emotion": "sly",
-  "direction": ""
- },
- {
-  "id": "l021",
-  "speaker": "adele",
-  "text": "……그거 내 돌이야?",
-  "emotion": null,
-  "direction": ""
- },
- {
-  "id": "l022",
-  "speaker": "larry",
-  "text": "이제 아니지.",
-  "emotion": "sly",
-  "direction": ""
- },
- {
-  "id": "l023",
-  "speaker": "adele",
-  "text": "계약 위반 방지 장치!",
-  "emotion": "angry",
-  "direction": ""
- },
- {
-  "id": "l024",
-  "speaker": "honey",
-  "text": "열렸어.",
-  "emotion": "deadpan",
-  "direction": "숟가락을 꺼내며"
- },
- {
-  "id": "l025",
-  "speaker": "adele",
-  "text": "닿아 봐라, 다리 짧은 놈!",
-  "emotion": "angry",
-  "direction": ""
- },
- {
-  "id": "l026",
-  "speaker": "adele",
-  "text": "그거 내 돌이야!!",
-  "emotion": "shout",
-  "direction": ""
- },
- {
-  "id": "l027",
-  "speaker": "honey",
-  "text": "계단이야.",
-  "emotion": "deadpan",
-  "direction": ""
- },
- {
-  "id": "l028",
-  "speaker": "adele",
-  "text": "뱀이다! 무섭지?!",
-  "emotion": "angry",
-  "direction": ""
- },
- {
-  "id": "l029",
-  "speaker": "adele",
-  "text": "허니?! 첫날부터 죽지 마!",
-  "emotion": "angry",
-  "direction": ""
- },
- {
-  "id": "l030",
-  "speaker": "adele",
-  "text": "펭귄은 혼자 못 잔단 말이야!",
-  "emotion": "angry",
-  "direction": ""
- },
- {
-  "id": "l031",
-  "speaker": "honey",
-  "text": "잤어.",
-  "emotion": "deadpan",
-  "direction": "눈 번쩍"
- },
- {
-  "id": "l032",
-  "speaker": "adele",
-  "text": "고무뱀이잖아!",
-  "emotion": "angry",
-  "direction": ""
- },
- {
-  "id": "l033",
-  "speaker": "honey",
-  "text": "습관이야.",
-  "emotion": "deadpan",
-  "direction": ""
- },
- {
-  "id": "l034",
-  "speaker": "adele",
-  "text": "돌 취소.",
-  "emotion": null,
-  "direction": ""
- },
- {
-  "id": "l035",
-  "speaker": "adele",
-  "text": "돌 속에 숨기면 아무도 못 찾지.",
-  "emotion": null,
-  "direction": ""
- },
- {
-  "id": "l036",
-  "speaker": "honey",
-  "text": "꿀 어디 갔어?",
-  "emotion": "deadpan",
-  "direction": ""
- },
- {
-  "id": "l037",
-  "speaker": "adele",
-  "text": "내 돌 절반은 어디 갔어?!",
-  "emotion": "angry",
-  "direction": ""
- },
- {
-  "id": "l038",
-  "speaker": "adele",
-  "text": "너 먹었지!",
-  "emotion": "angry",
-  "direction": ""
- },
- {
-  "id": "l039",
-  "speaker": "honey",
-  "text": "돌은 안 먹어. ……아직.",
-  "emotion": "deadpan",
-  "direction": ""
- },
- {
-  "id": "l040",
-  "speaker": "adele",
-  "text": "창문 바로 옆이잖아!",
-  "emotion": "angry",
-  "direction": ""
- },
- {
-  "id": "l041",
-  "speaker": "honey",
-  "text": "창문은 느려.",
-  "emotion": "deadpan",
-  "direction": ""
- },
- {
-  "id": "l042",
+  "id": "e1n011",
   "speaker": "sarko",
   "text": "Hey! 소음!",
   "emotion": "angry",
-  "direction": "복도, 목소리만"
+  "direction": "",
+  "start": 15.9
  },
  {
-  "id": "l043",
+  "id": "e1n012",
+  "speaker": "adele",
+  "text": "……부동산 사기야.",
+  "emotion": "deadpan",
+  "direction": "세상 다 산 목소리",
+  "start": 17.2
+ },
+ {
+  "id": "e1n013",
+  "speaker": "honey",
+  "text": "룸메이트 계약서.",
+  "emotion": "deadpan",
+  "direction": "V.O., 제목을 무표정하게 읽는다",
+  "start": 21.0
+ },
+ {
+  "id": "e1n014",
+  "speaker": "adele",
+  "text": "내가 읽을 거였는데!",
+  "emotion": "angry",
+  "direction": "O.S.",
+  "start": 22.7
+ },
+ {
+  "id": "e1n015",
+  "speaker": "adele",
+  "text": "제1조! 이 집 돌은 전부 내 거!",
+  "emotion": "angry",
+  "direction": "법정 낭독 톤",
+  "start": 24.7
+ },
+ {
+  "id": "e1n016",
+  "speaker": "honey",
+  "text": "상관없어.",
+  "emotion": "deadpan",
+  "direction": "",
+  "start": 26.7
+ },
+ {
+  "id": "e1n017",
+  "speaker": "adele",
+  "text": "제2조! 냉장고 위칸은 내 생선!",
+  "emotion": "angry",
+  "direction": "",
+  "start": 27.8
+ },
+ {
+  "id": "e1n018",
+  "speaker": "honey",
+  "text": "상관없어.",
+  "emotion": "deadpan",
+  "direction": "앞 대사와 똑같은 파형",
+  "start": 29.9
+ },
+ {
+  "id": "e1n019",
+  "speaker": "adele",
+  "text": "제3조. 집 안에서…… 꿀 금지.",
+  "emotion": "neutral",
+  "direction": "낮게, 또박또박, 선전포고",
+  "start": 31.0
+ },
+ {
+  "id": "e1n020",
+  "speaker": "honey",
+  "text": "없는 조항이야.",
+  "emotion": "deadpan",
+  "direction": "씹으며",
+  "start": 33.3
+ },
+ {
+  "id": "e1n021",
+  "speaker": "adele",
+  "text": "계약서를 먹어?!",
+  "emotion": "scream",
+  "direction": "깃털이 전부 곤두서 몸이 두 배로 부푼다",
+  "start": 35.0
+ },
+ {
+  "id": "e1n022",
+  "speaker": "honey",
+  "text": "피자 상자야.",
+  "emotion": "deadpan",
+  "direction": "",
+  "start": 36.1
+ },
+ {
+  "id": "e1n023",
+  "speaker": "adele",
+  "text": "그게 원본이야!",
+  "emotion": "angry",
+  "direction": "민원 창구 분노",
+  "start": 37.5
+ },
+ {
+  "id": "e1n024",
+  "speaker": "honey",
+  "text": "사본도 줘.",
+  "emotion": "deadpan",
+  "direction": "빈 앞발을 내민다",
+  "start": 38.7
+ },
+ {
+  "id": "e1n025",
+  "speaker": "larry",
+  "text": "좋은 물건 들어왔어요~!",
+  "emotion": "smug",
+  "direction": "두 팔 활짝, 시장 호객 톤 — 캐치프레이즈",
+  "start": 40.5
+ },
+ {
+  "id": "e1n026",
+  "speaker": "adele",
+  "text": "누구야?! 노크는?!",
+  "emotion": "angry",
+  "direction": "",
+  "start": 43.1
+ },
+ {
+  "id": "e1n027",
+  "speaker": "larry",
+  "text": "옆집 래리. 노크는 유료야.",
+  "emotion": "smug",
+  "direction": "",
+  "start": 44.2
+ },
+ {
+  "id": "e1n028",
+  "speaker": "larry",
+  "text": "오늘의 특가! 수제 자갈, 세척 완료.",
+  "emotion": "smug",
+  "direction": "홈쇼핑 톤",
+  "start": 46.6
+ },
+ {
+  "id": "e1n029",
+  "speaker": "adele",
+  "text": "……그거 내 돌이야?",
+  "emotion": "whisper",
+  "direction": "",
+  "start": 49.2
+ },
+ {
+  "id": "e1n030",
+  "speaker": "larry",
+  "text": "지금은 매물이야.",
+  "emotion": "smug",
+  "direction": "중고 앱 판매자처럼 상냥하게",
+  "start": 50.7
+ },
+ {
+  "id": "e1n031",
+  "speaker": "adele",
+  "text": "방금 내 가방에서 꺼냈잖아!",
+  "emotion": "angry",
+  "direction": "",
+  "start": 52.4
+ },
+ {
+  "id": "e1n032",
+  "speaker": "larry",
+  "text": "그러니까 직거래지.",
+  "emotion": "smug",
+  "direction": "",
+  "start": 54.4
+ },
+ {
+  "id": "e1n033",
+  "speaker": "adele",
+  "text": "……얼마야?",
+  "emotion": "neutral",
+  "direction": "부들부들",
+  "start": 56.3
+ },
+ {
+  "id": "e1n034",
+  "speaker": "larry",
+  "text": "생선 한 마리. 네고 사절.",
+  "emotion": "smug",
+  "direction": "",
+  "start": 57.3
+ },
+ {
+  "id": "e1n035",
+  "speaker": "adele",
+  "text": "……쿨거래.",
+  "emotion": "neutral",
+  "direction": "패배 인정, 작게",
+  "start": 59.2
+ },
+ {
+  "id": "e1n036",
+  "speaker": "honey",
+  "text": "두 개 더 가져갔어.",
+  "emotion": "deadpan",
+  "direction": "보지도 않고",
+  "start": 60.4
+ },
+ {
+  "id": "e1n037",
+  "speaker": "adele",
+  "text": "그거 내 돌이야!!",
+  "emotion": "scream",
+  "direction": "",
+  "start": 62.0
+ },
+ {
+  "id": "e1n038",
+  "speaker": "adele",
+  "text": "보안 1단계!",
+  "emotion": "angry",
+  "direction": "범퍼 프리랩",
+  "start": 63.5
+ },
+ {
+  "id": "e1n039",
+  "speaker": "adele",
+  "text": "자물쇠 세 개! 비번 열두 자리!",
+  "emotion": "angry",
+  "direction": "숫자마다 악센트, 1.3x 속사포",
+  "start": 64.8
+ },
+ {
+  "id": "e1n040",
+  "speaker": "honey",
+  "text": "열렸어.",
+  "emotion": "deadpan",
+  "direction": "숟가락을 꺼내며",
+  "start": 66.9
+ },
+ {
+  "id": "e1n041",
+  "speaker": "adele",
+  "text": "어떻게?!",
+  "emotion": "shock",
+  "direction": "",
+  "start": 67.8
+ },
+ {
+  "id": "e1n042",
+  "speaker": "honey",
+  "text": "포스트잇.",
+  "emotion": "deadpan",
+  "direction": "",
+  "start": 68.5
+ },
+ {
+  "id": "e1n043",
+  "speaker": "adele",
+  "text": "그건 미래의 나한테 쓴 거야!",
+  "emotion": "angry",
+  "direction": "",
+  "start": 70.4
+ },
+ {
+  "id": "e1n044",
+  "speaker": "honey",
+  "text": "나도 읽었어.",
+  "emotion": "deadpan",
+  "direction": "",
+  "start": 72.4
+ },
+ {
+  "id": "e1n045",
+  "speaker": "adele",
+  "text": "보안 2단계! 닿아 봐라!",
+  "emotion": "angry",
+  "direction": "꿀단지를 높은 선반 꼭대기에 올리며",
+  "start": 73.8
+ },
+ {
+  "id": "e1n046",
+  "speaker": "adele",
+  "text": "그거 내 돌이야!!",
+  "emotion": "scream",
+  "direction": "",
+  "start": 75.5
+ },
+ {
+  "id": "e1n047",
+  "speaker": "honey",
+  "text": "계단이야.",
+  "emotion": "deadpan",
+  "direction": "한 칸씩 오르며",
+  "start": 76.6
+ },
+ {
+  "id": "e1n048",
+  "speaker": "adele",
+  "text": "계단 철거!",
+  "emotion": "angry",
+  "direction": "맨 아래 돌을 홱 뽑는다",
+  "start": 77.9
+ },
+ {
+  "id": "e1n049",
+  "speaker": "adele",
+  "text": "……왜 안 떨어져?!",
+  "emotion": "shock",
+  "direction": "",
+  "start": 78.7
+ },
+ {
+  "id": "e1n050",
+  "speaker": "honey",
+  "text": "다 먹고 떨어질게.",
+  "emotion": "deadpan",
+  "direction": "입 가득",
+  "start": 80.1
+ },
+ {
+  "id": "e1n051",
+  "speaker": "adele",
+  "text": "빨리 먹어! 빨리!",
+  "emotion": "scream",
+  "direction": "",
+  "start": 81.9
+ },
+ {
+  "id": "e1n052",
+  "speaker": "honey",
+  "text": "……계획된 거야.",
+  "emotion": "deadpan",
+  "direction": "바닥에 얼굴 박은 채 — 콜드 오픈 아델 대사 콜백",
+  "start": 83.0
+ },
+ {
+  "id": "e1n053",
+  "speaker": "adele",
+  "text": "보안 3단계! 뱀이다!",
+  "emotion": "angry",
+  "direction": "고무뱀을 흔들며",
+  "start": 84.7
+ },
+ {
+  "id": "e1n054",
+  "speaker": "honey",
+  "text": "맛없어.",
+  "emotion": "deadpan",
+  "direction": "진지한 시식평",
+  "start": 86.3
+ },
+ {
+  "id": "e1n055",
+  "speaker": "adele",
+  "text": "허니?! 첫날에 죽지 마!",
+  "emotion": "scream",
+  "direction": "가슴 위로 뛰어올라",
+  "start": 87.4
+ },
+ {
+  "id": "e1n056",
+  "speaker": "adele",
+  "text": "월세 반은?! 관리비는?! 와이파이 비번은?!",
+  "emotion": "scream",
+  "direction": "한 호흡에 점점 높게",
+  "start": 88.9
+ },
+ {
+  "id": "e1n057",
+  "speaker": "adele",
+  "text": "……펭귄은 혼자 못 잔단 말이야.",
+  "emotion": "whisper",
+  "direction": "목이 메며 작아진다",
+  "start": 91.7
+ },
+ {
+  "id": "e1n058",
+  "speaker": "honey",
+  "text": "드르렁.",
+  "emotion": "sleepy",
+  "direction": "코골이 SFX 대신 또박또박 읽는다",
+  "start": 94.3
+ },
+ {
+  "id": "e1n059",
+  "speaker": "honey",
+  "text": "잤어.",
+  "emotion": "sleepy",
+  "direction": "눈 번쩍",
+  "start": 95.3
+ },
+ {
+  "id": "e1n060",
+  "speaker": "adele",
+  "text": "고무뱀이잖아!",
+  "emotion": "angry",
+  "direction": "",
+  "start": 95.9
+ },
+ {
+  "id": "e1n061",
+  "speaker": "honey",
+  "text": "습관이야.",
+  "emotion": "sleepy",
+  "direction": "",
+  "start": 97.1
+ },
+ {
+  "id": "e1n062",
+  "speaker": "adele",
+  "text": "돌 취소.",
+  "emotion": "deadpan",
+  "direction": "가슴 위 돌을 홱 회수, 건조하게",
+  "start": 98.1
+ },
+ {
+  "id": "e1n063",
+  "speaker": "adele",
+  "text": "최종 단계! 돌 속에 꿀!",
+  "emotion": "smug",
+  "direction": "득의양양",
+  "start": 99.1
+ },
+ {
+  "id": "e1n064",
+  "speaker": "adele",
+  "text": "완벽한 보안이야—",
+  "emotion": "smug",
+  "direction": "",
+  "start": 100.6
+ },
+ {
+  "id": "e1n065",
+  "speaker": "adele",
+  "text": "왜 우~ 해? 완벽하다니까?",
+  "emotion": "angry",
+  "direction": "관객석에 대고 억울하게 — 제4의 벽",
+  "start": 102.2
+ },
+ {
+  "id": "e1n066",
+  "speaker": "honey",
+  "text": "꿀 없어.",
+  "emotion": "deadpan",
+  "direction": "둥지에 코 박고 킁킁",
+  "start": 104.6
+ },
+ {
+  "id": "e1n067",
+  "speaker": "adele",
+  "text": "내 돌 절반도 없어!",
+  "emotion": "scream",
+  "direction": "",
+  "start": 105.5
+ },
+ {
+  "id": "e1n068",
+  "speaker": "adele",
+  "text": "너 먹었지!",
+  "emotion": "angry",
+  "direction": "",
+  "start": 106.8
+ },
+ {
+  "id": "e1n069",
+  "speaker": "honey",
+  "text": "돌은 안 먹어.",
+  "emotion": "deadpan",
+  "direction": "",
+  "start": 107.7
+ },
+ {
+  "id": "e1n070",
+  "speaker": "honey",
+  "text": "……아직.",
+  "emotion": "deadpan",
+  "direction": "더 낮게",
+  "start": 109.9
+ },
+ {
+  "id": "e1n071",
+  "speaker": "honey",
+  "text": "래리야.",
+  "emotion": "deadpan",
+  "direction": "창문 쪽으로 킁킁",
+  "start": 111.0
+ },
+ {
+  "id": "e1n072",
+  "speaker": "adele",
+  "text": "근데 왜 말 안 했어?!",
+  "emotion": "angry",
+  "direction": "",
+  "start": 111.9
+ },
+ {
+  "id": "e1n073",
+  "speaker": "honey",
+  "text": "상관없었어. ……꿀 전엔.",
+  "emotion": "deadpan",
+  "direction": "\"꿀 전엔\"은 더 느리고 낮게, 조용한 협박",
+  "start": 113.2
+ },
+ {
+  "id": "e1n074",
+  "speaker": "adele",
+  "text": "창문 바로 옆이잖아!",
+  "emotion": "angry",
+  "direction": "날아오는 벽돌을 피하며",
+  "start": 116.2
+ },
+ {
+  "id": "e1n075",
+  "speaker": "honey",
+  "text": "창문은 느려.",
+  "emotion": "deadpan",
+  "direction": "\"문은 느려.\"와 같은 파형",
+  "start": 117.7
+ },
+ {
+  "id": "e1n076",
+  "speaker": "sarko",
+  "text": "Hey! 소음! 그거 내력벽이야!",
+  "emotion": "scream",
+  "direction": "처음으로 진짜 공포",
+  "start": 119.0
+ },
+ {
+  "id": "e1n077",
   "speaker": "larry",
   "text": "……노크 좀 하시지?",
-  "emotion": "sly",
-  "direction": ""
+  "emotion": "smug",
+  "direction": "입가에 꿀, 뻔뻔하게",
+  "start": 121.3
  },
  {
-  "id": "l044",
+  "id": "e1n078",
+  "speaker": "honey",
+  "text": "벽에 했어.",
+  "emotion": "deadpan",
+  "direction": "억양 0, 바로",
+  "start": 123.0
+ },
+ {
+  "id": "e1n079",
+  "speaker": "adele",
+  "text": "그거 내 돌이야? 그것도 내 돌이야?",
+  "emotion": "angry",
+  "direction": "돌을 하나씩 가리키며",
+  "start": 124.8
+ },
+ {
+  "id": "e1n080",
+  "speaker": "adele",
+  "text": "……그건 허니 꿀이야!",
+  "emotion": "scream",
+  "direction": "한 박자 뒤, 의리의 톤으로 폭발",
+  "start": 127.2
+ },
+ {
+  "id": "e1n081",
   "speaker": "adele",
   "text": "덤벼!!",
-  "emotion": "shout",
-  "direction": ""
+  "emotion": "scream",
+  "direction": "날개 활짝",
+  "start": 129.0
  },
  {
-  "id": "l045",
-  "speaker": "larry",
-  "text": "……서비스야.",
-  "emotion": "sly",
-  "direction": "누운 채"
- },
- {
-  "id": "l046",
+  "id": "e1n082",
   "speaker": "adele",
-  "text": "제4조! 래리는 노크할 것!",
-  "emotion": "angry",
-  "direction": ""
+  "text": "멈춰, 멈춰, 안 멈춰져어어—!",
+  "emotion": "scream",
+  "direction": "도플러처럼 멀어지며",
+  "start": 129.6
  },
  {
-  "id": "l047",
+  "id": "e1n083",
+  "speaker": "larry",
+  "text": "오지 마, 오지 마—",
+  "emotion": "scream",
+  "direction": "바로 이어서, 다가오는 아델을 보며",
+  "start": 131.4
+ },
+ {
+  "id": "e1n084",
+  "speaker": "larry",
+  "text": "꿀 반 통 남았어. 3달러—",
+  "emotion": "smug",
+  "direction": "뻗은 채, 얼굴에 조약돌",
+  "start": 132.9
+ },
+ {
+  "id": "e1n085",
+  "speaker": "larry",
+  "text": "……무료 나눔이야.",
+  "emotion": "whisper",
+  "direction": "작게, 눌려서",
+  "start": 135.8
+ },
+ {
+  "id": "e1n086",
+  "speaker": "adele",
+  "text": "제4조!",
+  "emotion": "angry",
+  "direction": "범퍼 프리랩",
+  "start": 138.4
+ },
+ {
+  "id": "e1n087",
+  "speaker": "adele",
+  "text": "래리는 노크할 것!",
+  "emotion": "angry",
+  "direction": "",
+  "start": 139.8
+ },
+ {
+  "id": "e1n088",
   "speaker": "larry",
   "text": "노크가 뭔데?",
-  "emotion": "sly",
-  "direction": ""
+  "emotion": "neutral",
+  "direction": "도장 쾅, 진심으로 처음 듣는 단어",
+  "start": 141.1
  },
  {
-  "id": "l048",
+  "id": "e1n089",
+  "speaker": "adele",
+  "text": "……남는 돌이야.",
+  "emotion": "neutral",
+  "direction": "퉁명스럽게",
+  "start": 142.4
+ },
+ {
+  "id": "e1n090",
   "speaker": "honey",
-  "text": "이거 네 돌이야?",
+  "text": "네 돌이야?",
   "emotion": "deadpan",
-  "direction": ""
+  "direction": "시즌 중 가장 부드러운 한 줄",
+  "start": 143.8
  },
  {
-  "id": "l049",
+  "id": "e1n091",
   "speaker": "adele",
   "text": "……이제 아니지.",
-  "emotion": null,
-  "direction": ""
+  "emotion": "whisper",
+  "direction": "시선 회피, 이 화 유일한 고백",
+  "start": 144.9
  },
  {
-  "id": "l050",
-  "speaker": "narrator",
-  "text": "아델리펭귄이 돌을 건네는 것은 깊은 애정의 표시다.",
-  "emotion": null,
-  "direction": "진지한 성우 톤"
- },
- {
-  "id": "l051",
-  "speaker": "adele",
-  "text": "누구야 저거!",
-  "emotion": "angry",
-  "direction": "천장을 노려보며"
- },
- {
-  "id": "l052",
+  "id": "e1n092",
   "speaker": "adele",
   "text": "……먹었어?",
-  "emotion": null,
-  "direction": ""
+  "emotion": "shock",
+  "direction": "허탈",
+  "start": 146.4
  },
  {
-  "id": "l053",
+  "id": "e1n093",
   "speaker": "honey",
   "text": "선물이잖아.",
   "emotion": "deadpan",
-  "direction": ""
+  "direction": "선의 100%",
+  "start": 147.4
  },
  {
-  "id": "l054",
+  "id": "e1n094",
+  "speaker": "narrator",
+  "text": "벌꿀오소리가 선물을 먹는 것은, 깊은 애정의 표시다.",
+  "emotion": "neutral",
+  "direction": "경건하게, 현악 패드",
+  "start": 148.8
+ },
+ {
+  "id": "e1n095",
   "speaker": "adele",
-  "text": "허니… 자? 펭귄은 붙어 자거든.",
-  "emotion": null,
-  "direction": ""
+  "text": "누구야 저거! ……근데 진짜야?",
+  "emotion": "angry",
+  "direction": "폭발했다가 순식간에 녹아서 기대",
+  "start": 153.6
  },
  {
-  "id": "l055",
+  "id": "e1n096",
+  "speaker": "narrator",
+  "text": "아니.",
+  "emotion": "deadpan",
+  "direction": "패드 뚝, 허니 톤 그대로",
+  "start": 155.8
+ },
+ {
+  "id": "e1n097",
+  "speaker": "adele",
+  "text": "허니…… 자?",
+  "emotion": "whisper",
+  "direction": "범퍼 프리랩",
+  "start": 157.4
+ },
+ {
+  "id": "e1n098",
+  "speaker": "adele",
+  "text": "펭귄은 붙어 자거든.",
+  "emotion": "whisper",
+  "direction": "안락의자 둥지에서",
+  "start": 158.7
+ },
+ {
+  "id": "e1n099",
+  "speaker": "honey",
+  "text": "……와.",
+  "emotion": "sleepy",
+  "direction": "",
+  "start": 160.3
+ },
+ {
+  "id": "e1n100",
+  "speaker": "adele",
+  "text": "……따뜻해. ……점점 더?",
+  "emotion": "whisper",
+  "direction": "행복에서 의심으로",
+  "start": 161.3
+ },
+ {
+  "id": "e1n101",
+  "speaker": "adele",
+  "text": "……화분 죽었어.",
+  "emotion": "neutral",
+  "direction": "숨 참은 코맹맹이",
+  "start": 163.1
+ },
+ {
+  "id": "e1n102",
+  "speaker": "honey",
+  "text": "원래 시들했어.",
+  "emotion": "sleepy",
+  "direction": "눈 감은 채",
+  "start": 164.5
+ },
+ {
+  "id": "e1n103",
   "speaker": "adele",
   "text": "……혼자 잘게.",
-  "emotion": null,
-  "direction": ""
+  "emotion": "neutral",
+  "direction": "체념, 배로 쭈욱 미끄러져 화면 밖으로",
+  "start": 166.1
  },
  {
-  "id": "l056",
+  "id": "e1n104",
   "speaker": "larry",
-  "text": "방향제 있어. 3달러.",
-  "emotion": "sly",
-  "direction": ""
+  "text": "좋은 물건 들어왔어요~ 방향제 3달러!",
+  "emotion": "smug",
+  "direction": "캐치프레이즈 변주",
+  "start": 167.4
  },
  {
-  "id": "l057",
+  "id": "e1n105",
   "speaker": "larry",
-  "text": "……5달러.",
-  "emotion": "sly",
-  "direction": ""
+  "text": "……30달러.",
+  "emotion": "whisper",
+  "direction": "코맹맹이",
+  "start": 170.4
+ },
+ {
+  "id": "e1n106",
+  "speaker": "sarko",
+  "text": "Hey! 소음— 콜록, 냄새! ……두 개 줘!",
+  "emotion": "angry",
+  "direction": "기침에 캐치프레이즈가 꺾이고, 원수가 고객이 된다",
+  "start": 171.9
+ },
+ {
+  "id": "e1n107",
+  "speaker": "honey",
+  "text": "나도 하나.",
+  "emotion": "sleepy",
+  "direction": "눈 감은 채. 범인이 방향제를 산다",
+  "start": 174.5
+ },
+ {
+  "id": "e1n108",
+  "speaker": "larry",
+  "text": "넌 100달러.",
+  "emotion": "angry",
+  "direction": "코 막고 단호하게",
+  "start": 175.7
+ },
+ {
+  "id": "e1n109",
+  "speaker": "larry",
+  "text": "……공짜.",
+  "emotion": "sleepy",
+  "direction": "눈이 뒤로 넘어가며 피치가 아래로 꺼진다",
+  "start": 177.3
  }
 ]
