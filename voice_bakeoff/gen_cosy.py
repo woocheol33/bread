@@ -2,6 +2,7 @@
 Run from inside the CosyVoice checkout: python /path/gen_cosy.py <model_dir> <engine_name>"""
 import sys, os, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(1, os.getcwd())
 sys.path.append("third_party/Matcha-TTS")
 import torch, torchaudio
 from vb_common import LINES, Run, clean, make_refs

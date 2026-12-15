@@ -38,7 +38,7 @@ jobs:
       - name: xtts
         if: matrix.engine == 'xtts'
         run: |
-          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q torch==2.7.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cpu
           pip install -q "coqui-tts[ko]" six || pip install -q coqui-tts hangul-romanize six
           python gen_xtts.py
       - name: cosyvoice
@@ -60,7 +60,7 @@ jobs:
         run: |
           V=$PWD; F=$RUNNER_TEMP/fs
           git clone -q https://github.com/fishaudio/fish-speech.git $F
-          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q torch==2.7.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cpu
           pip install -q huggingface_hub ormsgpack
           cd $F
           dl() { python -c "from huggingface_hub import snapshot_download as s; s('$1', local_dir='checkpoints/m')"; }
@@ -73,7 +73,7 @@ jobs:
           fi
           sed -i 's/torch.half if half else torch.bfloat16/torch.float32/' tools/server/model_manager.py || true
           pip install -q -e . 2>&1 | tail -3
-          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q torch==2.7.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cpu
           nohup python -m tools.api_server --listen 127.0.0.1:8080 --llama-checkpoint-path checkpoints/m \
             --decoder-checkpoint-path $DEC --decoder-config-name $CFG --device cpu > $RUNNER_TEMP/fish.log 2>&1 &
           for i in $(seq 1 120); do curl -sf http://127.0.0.1:8080/v1/health && break; sleep 5; done
@@ -82,10 +82,10 @@ jobs:
       - name: zonos
         if: matrix.engine == 'zonos'
         run: |
-          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q torch==2.7.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cpu
           git clone -q --depth 1 https://github.com/Zyphra/Zonos.git $RUNNER_TEMP/zonos
           pip install -q -e $RUNNER_TEMP/zonos
-          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q torch==2.7.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cpu
           python gen_zonos.py
       - name: push + upload
         if: always()
@@ -125,7 +125,7 @@ jobs:
           pip install -q faster-whisper edge-tts soundfile numpy scipy
           mkdir -p out
           for e in edge xtts cosy3 cosy2 fish zonos; do
-            git fetch -q --depth 1 origin vb-$e 2>/dev/null && mkdir -p $RUNNER_TEMP/w && git archive FETCH_HEAD voice_bakeoff/out/$e | tar -x -C $RUNNER_TEMP/w && cp -r $RUNNER_TEMP/w/voice_bakeoff/out/$e out/ || echo "no $e"
+            git fetch -q --depth 1 origin vb-$e 2>/dev/null && mkdir -p $RUNNER_TEMP/w && git -C .. archive FETCH_HEAD voice_bakeoff/out/$e | tar -x -C $RUNNER_TEMP/w && cp -r $RUNNER_TEMP/w/voice_bakeoff/out/$e out/ || echo "no $e"
           done
           ls out out/*
           python qc.py
