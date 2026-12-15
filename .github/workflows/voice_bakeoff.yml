@@ -10,6 +10,7 @@ permissions:
   actions: read
 jobs:
   gen:
+    if: inputs.engines != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 55
     strategy:
@@ -47,7 +48,10 @@ jobs:
           pip install -q torch==2.3.1 torchaudio==2.3.1 --index-url https://download.pytorch.org/whl/cpu
           grep -v -E '^--|deepspeed|onnxruntime|tensorrt|^torch|gradio|fastapi|grpc|uvicorn' $RUNNER_TEMP/cv/requirements.txt > $RUNNER_TEMP/req.txt
           echo onnxruntime==1.18.0 >> $RUNNER_TEMP/req.txt
-          pip install -q -r $RUNNER_TEMP/req.txt huggingface_hub edge-tts
+          grep -v openai-whisper $RUNNER_TEMP/req.txt > $RUNNER_TEMP/req2.txt
+          pip install -q "setuptools<70" wheel
+          pip install -q --no-build-isolation openai-whisper==20231117
+          pip install -q -r $RUNNER_TEMP/req2.txt huggingface_hub edge-tts
           if [ "${{ matrix.engine }}" = cosy3 ]; then REPO=FunAudioLLM/Fun-CosyVoice3-0.5B-2512; M=Fun-CosyVoice3-0.5B; else REPO=FunAudioLLM/CosyVoice2-0.5B; M=CosyVoice2-0.5B; fi
           python -c "from huggingface_hub import snapshot_download as s; s('$REPO', local_dir='$RUNNER_TEMP/cv/pretrained_models/$M')"
           V=$PWD; cd $RUNNER_TEMP/cv && python $V/gen_cosy.py pretrained_models/$M ${{ matrix.engine }}
@@ -57,13 +61,14 @@ jobs:
           V=$PWD; F=$RUNNER_TEMP/fs
           git clone -q https://github.com/fishaudio/fish-speech.git $F
           pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q "huggingface_hub[cli]" ormsgpack
+          pip install -q huggingface_hub ormsgpack
           cd $F
-          if huggingface-cli download fishaudio/openaudio-s1-mini --local-dir checkpoints/m; then
+          dl() { python -c "from huggingface_hub import snapshot_download as s; s('$1', local_dir='checkpoints/m')"; }
+          if dl fishaudio/openaudio-s1-mini; then
             MODEL=openaudio-s1-mini; git checkout -q ec8bf2b; DEC=checkpoints/m/codec.pth; CFG=modded_dac_vq
           else
             echo "::warning::openaudio-s1-mini download failed (gated?) - falling back to fish-speech-1.5"
-            huggingface-cli download fishaudio/fish-speech-1.5 --local-dir checkpoints/m
+            dl fishaudio/fish-speech-1.5
             MODEL=fish-speech-1.5; git checkout -q v1.5.1; DEC=checkpoints/m/firefly-gan-vq-fsq-8x1024-21hz-generator.pth; CFG=firefly_gan_vq
           fi
           sed -i 's/torch.half if half else torch.bfloat16/torch.float32/' tools/server/model_manager.py || true
@@ -114,15 +119,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: vb-*
-          path: voice_bakeoff/dl
       - name: qc
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           pip install -q faster-whisper edge-tts soundfile numpy scipy
-          mkdir -p out; for d in dl/vb-*; do [ -d "$d" ] && mv "$d" out/${d#dl/vb-}; done; ls out
+          mkdir -p out
+          for e in edge xtts cosy3 cosy2 fish zonos; do
+            git fetch -q --depth 1 origin vb-$e 2>/dev/null && mkdir -p $RUNNER_TEMP/w && git archive FETCH_HEAD voice_bakeoff/out/$e | tar -x -C $RUNNER_TEMP/w && cp -r $RUNNER_TEMP/w/voice_bakeoff/out/$e out/ || echo "no $e"
+          done
+          ls out out/*
           python qc.py
       - name: push
         if: always()
