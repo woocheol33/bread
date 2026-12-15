@@ -5,7 +5,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(1, os.getcwd())
 sys.path.append("third_party/Matcha-TTS")
 import torch, torchaudio
-from vb_common import LINES, Run, clean, make_refs
+from vb_common import LINES, Run, clean, make_refs, patch_torchaudio
+patch_torchaudio()
 
 torch.set_num_threads(4)
 model_dir, name = sys.argv[1], sys.argv[2]

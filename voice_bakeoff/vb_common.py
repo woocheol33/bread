@@ -1,5 +1,17 @@
 """Shared bits for the voice bake-off (runs on GitHub Actions runners)."""
-import json, os, re, subprocess, time
+import json, os, re, subprocess, time, faulthandler
+faulthandler.enable()
+
+
+def patch_torchaudio():
+    """torchaudio's ffmpeg/sox backends segfault on the runner: force soundfile for load/save."""
+    import torchaudio
+    _load, _save = torchaudio.load, torchaudio.save
+    def load(*a, **k):
+        k.setdefault("backend", "soundfile"); return _load(*a, **k)
+    def save(*a, **k):
+        k.setdefault("backend", "soundfile"); return _save(*a, **k)
+    torchaudio.load, torchaudio.save = load, save
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LINES = json.load(open(os.path.join(HERE, "lines.json"), encoding="utf-8"))

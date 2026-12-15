@@ -1,7 +1,8 @@
 import os, time
 os.environ["COQUI_TOS_AGREED"] = "1"
 import torch
-from vb_common import LINES, Run, clean, make_refs
+from vb_common import LINES, Run, clean, make_refs, patch_torchaudio
+patch_torchaudio()
 
 torch.set_num_threads(4)
 refs = make_refs()
