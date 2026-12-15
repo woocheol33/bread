@@ -1,0 +1,153 @@
+{
+ "engine": "edge",
+ "settings": {
+  "voices": {
+   "adele": {
+    "voice": "ko-KR-SunHiNeural",
+    "rate": "+22%",
+    "pitch": "+35Hz",
+    "volume": "+0%"
+   },
+   "honey": {
+    "voice": "ko-KR-SunHiNeural",
+    "rate": "-14%",
+    "pitch": "-38Hz",
+    "volume": "+0%"
+   },
+   "larry": {
+    "voice": "ko-KR-InJoonNeural",
+    "rate": "+28%",
+    "pitch": "+12Hz",
+    "volume": "+0%"
+   },
+   "sarko": {
+    "voice": "ko-KR-InJoonNeural",
+    "rate": "+8%",
+    "pitch": "-22Hz",
+    "volume": "+30%"
+   },
+   "narrator": {
+    "voice": "ko-KR-HyunsuMultilingualNeural",
+    "rate": "-10%",
+    "pitch": "-8Hz",
+    "volume": "+0%"
+   },
+   "dorothy": {
+    "voice": "ko-KR-SunHiNeural",
+    "rate": "+5%",
+    "pitch": "+10Hz",
+    "volume": "+0%"
+   }
+  },
+  "emotion_tweaks": {
+   "scream": {
+    "rate": 10,
+    "pitch": 25,
+    "volume": 30
+   },
+   "wide": {
+    "rate": 5,
+    "pitch": 15,
+    "volume": 15
+   },
+   "angry": {
+    "rate": 6,
+    "pitch": 10,
+    "volume": 20
+   },
+   "whisper": {
+    "rate": -12,
+    "pitch": -10,
+    "volume": -25
+   }
+  },
+  "note": "Microsoft Edge read-aloud neural voices via edge-tts; prosody via rate/pitch/volume only"
+ },
+ "lines": {
+  "e1n001": {
+   "gen_s": 0.93,
+   "voice": "ko-KR-SunHiNeural",
+   "rate": "+27%",
+   "pitch": "+50Hz",
+   "volume": "+15%"
+  },
+  "e1n005": {
+   "gen_s": 0.74,
+   "voice": "ko-KR-SunHiNeural",
+   "rate": "-14%",
+   "pitch": "-38Hz",
+   "volume": "+0%"
+  },
+  "e1n006": {
+   "gen_s": 1.03,
+   "voice": "ko-KR-SunHiNeural",
+   "rate": "+32%",
+   "pitch": "+60Hz",
+   "volume": "+30%"
+  },
+  "e1n016": {
+   "gen_s": 0.63,
+   "voice": "ko-KR-SunHiNeural",
+   "rate": "-14%",
+   "pitch": "-38Hz",
+   "volume": "+0%"
+  },
+  "e1n027": {
+   "gen_s": 1.08,
+   "voice": "ko-KR-InJoonNeural",
+   "rate": "+28%",
+   "pitch": "+12Hz",
+   "volume": "+0%"
+  },
+  "e1n028": {
+   "gen_s": 1.92,
+   "voice": "ko-KR-InJoonNeural",
+   "rate": "+28%",
+   "pitch": "+12Hz",
+   "volume": "+0%"
+  },
+  "e1n043": {
+   "gen_s": 1.01,
+   "voice": "ko-KR-SunHiNeural",
+   "rate": "+28%",
+   "pitch": "+45Hz",
+   "volume": "+20%"
+  },
+  "e1n056": {
+   "gen_s": 0.87,
+   "voice": "ko-KR-SunHiNeural",
+   "rate": "+32%",
+   "pitch": "+60Hz",
+   "volume": "+30%"
+  },
+  "e1n057": {
+   "gen_s": 1.12,
+   "voice": "ko-KR-SunHiNeural",
+   "rate": "+10%",
+   "pitch": "+25Hz",
+   "volume": "-25%"
+  },
+  "e1n073": {
+   "gen_s": 0.86,
+   "voice": "ko-KR-SunHiNeural",
+   "rate": "-14%",
+   "pitch": "-38Hz",
+   "volume": "+0%"
+  },
+  "e1n076": {
+   "gen_s": 0.99,
+   "voice": "ko-KR-InJoonNeural",
+   "rate": "+18%",
+   "pitch": "+3Hz",
+   "volume": "+60%"
+  },
+  "e1n094": {
+   "gen_s": 2.14,
+   "voice": "ko-KR-HyunsuMultilingualNeural",
+   "rate": "-10%",
+   "pitch": "-8Hz",
+   "volume": "+0%"
+  }
+ },
+ "load_s": 0.0
+}

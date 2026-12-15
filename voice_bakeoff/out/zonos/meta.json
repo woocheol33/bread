@@ -1,0 +1,133 @@
+{
+ "engine": "zonos",
+ "settings": {
+  "model": "Zyphra/Zonos-v0.1-transformer",
+  "language": "ko (espeak phonemes)",
+  "emotion": {
+   "wide": [
+    1,
+    0.05,
+    0,
+    0.05,
+    0.6,
+    0,
+    0.1,
+    0.05
+   ],
+   "scream": [
+    0.1,
+    0,
+    0,
+    0.6,
+    0.9,
+    0.4,
+    0.1,
+    0
+   ],
+   "angry": [
+    0,
+    0.1,
+    0.2,
+    0,
+    0.1,
+    1,
+    0.1,
+    0.05
+   ],
+   "whisper": [
+    0.05,
+    0.7,
+    0,
+    0.1,
+    0,
+    0,
+    0.1,
+    0.4
+   ],
+   "deadpan": [
+    0.02,
+    0.05,
+    0.02,
+    0,
+    0,
+    0,
+    0.1,
+    1
+   ],
+   "smug": [
+    0.6,
+    0,
+    0.05,
+    0,
+    0.1,
+    0,
+    0.4,
+    0.2
+   ],
+   "neutral": [
+    0.05,
+    0.02,
+    0,
+    0,
+    0,
+    0,
+    0.05,
+    1
+   ]
+  },
+  "pitch_std": {
+   "adele": 130,
+   "honey": 18,
+   "larry": 70,
+   "sarko": 110,
+   "narrator": 35
+  },
+  "speaking_rate": {
+   "adele": 22,
+   "honey": 11,
+   "larry": 24,
+   "sarko": 18,
+   "narrator": 13
+  },
+  "clone_refs": "edge-tts synthetic per-character refs"
+ },
+ "lines": {
+  "e1n001": {
+   "gen_s": 39.59
+  },
+  "e1n005": {
+   "gen_s": 117.61
+  },
+  "e1n006": {
+   "gen_s": 64.23
+  },
+  "e1n016": {
+   "gen_s": 78.24
+  },
+  "e1n027": {
+   "gen_s": 67.57
+  },
+  "e1n028": {
+   "gen_s": 78.79
+  },
+  "e1n043": {
+   "gen_s": 62.98
+  },
+  "e1n056": {
+   "gen_s": 90.43
+  },
+  "e1n057": {
+   "gen_s": 81.03
+  },
+  "e1n073": {
+   "gen_s": 146.1
+  },
+  "e1n076": {
+   "gen_s": 96.78
+  },
+  "e1n094": {
+   "gen_s": 202.46
+  }
+ },
+ "load_s": 70.9
+}
