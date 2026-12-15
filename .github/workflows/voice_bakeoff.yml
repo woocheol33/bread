@@ -1,0 +1,136 @@
+name: honey-adele-voice-bakeoff
+on:
+  workflow_dispatch:
+    inputs:
+      engines:
+        description: engines json
+        default: '["edge","xtts","cosy3","cosy2","fish","zonos"]'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: ${{ fromJson(inputs.engines) }}
+    defaults:
+      run:
+        working-directory: voice_bakeoff
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ (matrix.engine == 'cosy3' || matrix.engine == 'cosy2') && '3.10' || '3.11' }}
+      - name: base deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng portaudio19-dev sox libsox-dev >/dev/null
+          if [ "${{ matrix.engine }}" != edge ]; then sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL & fi
+          pip install -q edge-tts soundfile numpy requests
+          df -h / | tail -1
+      - name: edge
+        if: matrix.engine == 'edge'
+        run: python gen_edge.py
+      - name: xtts
+        if: matrix.engine == 'xtts'
+        run: |
+          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "coqui-tts[ko]" || pip install -q coqui-tts hangul-romanize
+          python gen_xtts.py
+      - name: cosyvoice
+        if: matrix.engine == 'cosy3' || matrix.engine == 'cosy2'
+        run: |
+          git clone -q --depth 1 --recursive https://github.com/FunAudioLLM/CosyVoice.git $RUNNER_TEMP/cv
+          pip install -q torch==2.3.1 torchaudio==2.3.1 --index-url https://download.pytorch.org/whl/cpu
+          grep -v -E '^--|deepspeed|onnxruntime|tensorrt|^torch|gradio|fastapi|grpc|uvicorn' $RUNNER_TEMP/cv/requirements.txt > $RUNNER_TEMP/req.txt
+          echo onnxruntime==1.18.0 >> $RUNNER_TEMP/req.txt
+          pip install -q -r $RUNNER_TEMP/req.txt huggingface_hub edge-tts
+          if [ "${{ matrix.engine }}" = cosy3 ]; then REPO=FunAudioLLM/Fun-CosyVoice3-0.5B-2512; M=Fun-CosyVoice3-0.5B; else REPO=FunAudioLLM/CosyVoice2-0.5B; M=CosyVoice2-0.5B; fi
+          python -c "from huggingface_hub import snapshot_download as s; s('$REPO', local_dir='$RUNNER_TEMP/cv/pretrained_models/$M')"
+          V=$PWD; cd $RUNNER_TEMP/cv && python $V/gen_cosy.py pretrained_models/$M ${{ matrix.engine }}
+      - name: fish
+        if: matrix.engine == 'fish'
+        run: |
+          V=$PWD; F=$RUNNER_TEMP/fs
+          git clone -q https://github.com/fishaudio/fish-speech.git $F
+          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "huggingface_hub[cli]" ormsgpack
+          cd $F
+          if huggingface-cli download fishaudio/openaudio-s1-mini --local-dir checkpoints/m; then
+            MODEL=openaudio-s1-mini; git checkout -q ec8bf2b; DEC=checkpoints/m/codec.pth; CFG=modded_dac_vq
+          else
+            echo "::warning::openaudio-s1-mini download failed (gated?) - falling back to fish-speech-1.5"
+            huggingface-cli download fishaudio/fish-speech-1.5 --local-dir checkpoints/m
+            MODEL=fish-speech-1.5; git checkout -q v1.5.1; DEC=checkpoints/m/firefly-gan-vq-fsq-8x1024-21hz-generator.pth; CFG=firefly_gan_vq
+          fi
+          sed -i 's/torch.half if half else torch.bfloat16/torch.float32/' tools/server/model_manager.py || true
+          pip install -q -e . 2>&1 | tail -3
+          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          nohup python -m tools.api_server --listen 127.0.0.1:8080 --llama-checkpoint-path checkpoints/m \
+            --decoder-checkpoint-path $DEC --decoder-config-name $CFG --device cpu > $RUNNER_TEMP/fish.log 2>&1 &
+          for i in $(seq 1 120); do curl -sf http://127.0.0.1:8080/v1/health && break; sleep 5; done
+          tail -20 $RUNNER_TEMP/fish.log
+          python $V/gen_fish.py $MODEL || { tail -60 $RUNNER_TEMP/fish.log; exit 1; }
+      - name: zonos
+        if: matrix.engine == 'zonos'
+        run: |
+          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          git clone -q --depth 1 https://github.com/Zyphra/Zonos.git $RUNNER_TEMP/zonos
+          pip install -q -e $RUNNER_TEMP/zonos
+          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          python gen_zonos.py
+      - name: push + upload
+        if: always()
+        run: |
+          E=${{ matrix.engine }}
+          ls -la out/$E || exit 0
+          cp -r refs out/$E/_refs 2>/dev/null || true
+          cd ..
+          git config user.name "render-bot"; git config user.email "render-bot@users.noreply.github.com"
+          git checkout -q --orphan vb-$E
+          git rm -rq --cached .
+          git add -f voice_bakeoff/out/$E
+          git commit -qm "voice bakeoff $E"
+          for i in 1 2 3; do git push -f origin vb-$E && break; sleep 10; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vb-${{ matrix.engine }}
+          path: voice_bakeoff/out/${{ matrix.engine }}
+          if-no-files-found: ignore
+  qc:
+    needs: gen
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: voice_bakeoff
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: vb-*
+          path: voice_bakeoff/dl
+      - name: qc
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q faster-whisper edge-tts soundfile numpy scipy
+          mkdir -p out; for d in dl/vb-*; do [ -d "$d" ] && mv "$d" out/${d#dl/vb-}; done; ls out
+          python qc.py
+      - name: push
+        if: always()
+        run: |
+          cd ..
+          git config user.name "render-bot"; git config user.email "render-bot@users.noreply.github.com"
+          git checkout -q --orphan voice-bakeoff
+          git rm -rq --cached .
+          git add -f voice_bakeoff/out
+          git commit -qm "voice bakeoff qc"
+          for i in 1 2 3; do git push -f origin voice-bakeoff && break; sleep 10; done

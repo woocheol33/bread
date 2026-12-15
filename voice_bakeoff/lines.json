@@ -1,0 +1,98 @@
+[
+ {
+  "id": "e1n001",
+  "speaker": "adele",
+  "text": "안녕, 브루클린!",
+  "emotion": "wide",
+  "direction": "두 날개 활짝",
+  "cur_dur": 1.147
+ },
+ {
+  "id": "e1n005",
+  "speaker": "honey",
+  "text": "노크는 그렇게 하는 거 아니야.",
+  "emotion": "deadpan",
+  "direction": "우물우물",
+  "cur_dur": 1.889
+ },
+ {
+  "id": "e1n006",
+  "speaker": "adele",
+  "text": "꽈아아악! 넌 뭐야?!",
+  "emotion": "scream",
+  "direction": "깃털 곤두, 날개 퍼덕",
+  "cur_dur": 1.23
+ },
+ {
+  "id": "e1n016",
+  "speaker": "honey",
+  "text": "상관없어.",
+  "emotion": "deadpan",
+  "direction": "",
+  "cur_dur": 1.028
+ },
+ {
+  "id": "e1n027",
+  "speaker": "larry",
+  "text": "옆집 래리. 노크는 유료야.",
+  "emotion": "smug",
+  "direction": "",
+  "cur_dur": 1.857
+ },
+ {
+  "id": "e1n028",
+  "speaker": "larry",
+  "text": "오늘의 특가! 수제 자갈, 세척 완료.",
+  "emotion": "smug",
+  "direction": "홈쇼핑 톤",
+  "cur_dur": 2.292
+ },
+ {
+  "id": "e1n043",
+  "speaker": "adele",
+  "text": "그건 미래의 나한테 쓴 거야!",
+  "emotion": "angry",
+  "direction": "",
+  "cur_dur": 1.511
+ },
+ {
+  "id": "e1n056",
+  "speaker": "adele",
+  "text": "월세 반은?! 관리비는?! 와이파이 비번은?!",
+  "emotion": "scream",
+  "direction": "한 호흡에 점점 높게",
+  "cur_dur": 2.418
+ },
+ {
+  "id": "e1n057",
+  "speaker": "adele",
+  "text": "……펭귄은 혼자 못 잔단 말이야.",
+  "emotion": "whisper",
+  "direction": "목이 메며 작아진다",
+  "cur_dur": 1.808
+ },
+ {
+  "id": "e1n073",
+  "speaker": "honey",
+  "text": "상관없었어. ……꿀 전엔.",
+  "emotion": "deadpan",
+  "direction": "\"꿀 전엔\"은 더 느리고 낮게, 조용한 협박",
+  "cur_dur": 1.989
+ },
+ {
+  "id": "e1n076",
+  "speaker": "sarko",
+  "text": "Hey! 소음! 그거 내력벽이야!",
+  "emotion": "scream",
+  "direction": "처음으로 진짜 공포",
+  "cur_dur": 1.596
+ },
+ {
+  "id": "e1n094",
+  "speaker": "narrator",
+  "text": "벌꿀오소리가 선물을 먹는 것은, 깊은 애정의 표시다.",
+  "emotion": "neutral",
+  "direction": "경건하게, 현악 패드",
+  "cur_dur": 3.57
+ }
+]
