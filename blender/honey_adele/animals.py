@@ -377,22 +377,58 @@ EXPRESSIONS = {
     "honey": {
         "neutral": dict(lid=0.30, tilt=0, eye=1.0, ear=0.0, jaw=0.0),
         "deadpan": dict(lid=0.52, tilt=0, eye=1.0, ear=0.0, jaw=0.0),
-        "angry": dict(lid=0.40, tilt=22, eye=1.0, ear=1.0, jaw=0.08),
+        "angry": dict(lid=0.46, tilt=32, eye=1.0, ear=1.0, jaw=0.08),
         "shock": dict(lid=0.0, tilt=-4, eye=1.22, ear=-0.5, jaw=0.35),
         "smug": dict(lid=0.50, tilt=-12, eye=0.95, ear=0.0, jaw=0.0),
         "sleepy": dict(lid=0.74, tilt=-8, eye=1.0, ear=0.3, jaw=0.0),
         "wide": dict(lid=0.0, tilt=0, eye=1.3, ear=-0.3, jaw=0.0),
     },
     "adele": {
+        # 추가 키 — pupil: 눈동자(검은 눈알) 배율(작을수록 흰자 많이 = 놀람), ring_h: 흰 눈테 세로 배율(납작/길쭉),
+        # cheek: 아래에서 올라오는 볼(웃는 눈 ^^), look_x/look_z: 눈동자 방향(-1..1, +x = 아델의 오른쪽, +z = 위),
+        # body_w/body_h: 몸통 부풀림·늘임(엔진이 body 스케일에 곱함), eye 는 예전 호환(눈알 전체 배율)
         "neutral": dict(lid=0.0, tilt=0, eye=1.0, ring=1.0, brow=0.0, brow_tilt=0, crest=0.0, jaw=0.0),
-        "deadpan": dict(lid=0.48, tilt=0, eye=1.0, ring=1.0, brow=0.55, brow_tilt=0, crest=0.0, jaw=0.0),
-        "angry": dict(lid=0.22, tilt=24, eye=1.0, ring=1.05, brow=0.75, brow_tilt=30, crest=1.0, jaw=0.0),
-        "shock": dict(lid=0.0, tilt=0, eye=1.12, ring=1.3, brow=0.0, brow_tilt=0, crest=0.7, jaw=0.45),
-        "smug": dict(lid=0.42, tilt=-12, eye=0.95, ring=1.0, brow=0.45, brow_tilt=-18, crest=0.2, jaw=0.0),
-        "sleepy": dict(lid=0.72, tilt=-6, eye=1.0, ring=0.95, brow=0.2, brow_tilt=-10, crest=0.0, jaw=0.0),
-        "wide": dict(lid=0.0, tilt=0, eye=1.18, ring=1.3, brow=0.0, brow_tilt=0, crest=0.35, jaw=0.0),
+        "deadpan": dict(lid=0.5, tilt=0, eye=1.0, ring=1.0, brow=0.62, brow_tilt=0, crest=0.0, jaw=0.0, pupil=0.95,
+                        cheek=0.12),
+        "angry": dict(lid=0.12, tilt=30, eye=1.0, ring=1.22, brow=0.86, brow_tilt=40, crest=1.0, jaw=0.05, pupil=0.8,
+                      body_w=1.07, body_h=1.01),
+        "shout": dict(lid=0.08, tilt=28, eye=1.0, ring=1.3, brow=0.8, brow_tilt=36, crest=1.0, jaw=0.55, pupil=0.72,
+                      body_w=1.08, body_h=1.03),
+        "shock": dict(lid=0.0, tilt=0, eye=1.0, ring=1.62, brow=0.0, brow_tilt=0, crest=0.8, jaw=0.5, pupil=0.55,
+                      body_w=0.96, body_h=1.05, ring_h=1.08),
+        "scream": dict(lid=0.0, tilt=0, eye=1.0, ring=1.6, brow=0.0, brow_tilt=0, crest=1.0, jaw=1.1, pupil=0.5,
+                       body_w=0.95, body_h=1.08, ring_h=1.12),
+        "scared": dict(lid=0.0, tilt=-10, eye=1.0, ring=1.5, brow=0.3, brow_tilt=-30, crest=0.5, jaw=0.25, pupil=0.5,
+                       body_w=0.93, body_h=0.98, look_z=-0.15),
+        "smug": dict(lid=0.42, tilt=-10, eye=1.0, ring=1.08, brow=0.6, brow_tilt=-10, crest=0.2, jaw=0.0, pupil=0.9,
+                     cheek=0.4, look_x=0.0, body_w=1.03),
+        "sly": dict(lid=0.45, tilt=8, eye=1.0, ring=1.08, brow=0.66, brow_tilt=12, crest=0.1, jaw=0.0, pupil=0.85,
+                    cheek=0.42),
+        "sad": dict(lid=0.25, tilt=-26, eye=1.0, ring=1.05, brow=0.6, brow_tilt=-38, crest=0.0, jaw=0.0, pupil=1.05,
+                    look_z=-0.55, body_w=0.97, body_h=0.95),
+        "happy": dict(lid=0.0, tilt=0, eye=1.0, ring=1.25, brow=0.0, brow_tilt=0, crest=0.35, jaw=0.15, pupil=1.15,
+                      cheek=0.62, body_h=1.03),
+        "sleepy": dict(lid=0.72, tilt=-6, eye=1.0, ring=0.95, brow=0.35, brow_tilt=-12, crest=0.0, jaw=0.0, ring_h=0.9),
+        "wide": dict(lid=0.0, tilt=0, eye=1.0, ring=1.42, brow=0.0, brow_tilt=0, crest=0.35, jaw=0.0, pupil=1.2,
+                     body_h=1.03),
+        "whisper": dict(lid=0.3, tilt=0, eye=1.0, ring=1.0, brow=0.45, brow_tilt=8, crest=0.0, jaw=0.0, pupil=0.85,
+                        cheek=0.2, body_h=0.98),
     },
 }
+_ADELE_EXTRA = dict(pupil=1.0, ring_h=1.0, cheek=0.0, look_x=0.0, look_z=0.0, body_w=1.0, body_h=1.0)
+for _e in EXPRESSIONS["adele"].values():
+    for _k, _v in _ADELE_EXTRA.items():
+        _e.setdefault(_k, _v)
+# 허니: 다른 화의 감정 이름도 받게 별칭
+EXPRESSIONS["honey"].update(
+    sad=dict(lid=0.6, tilt=-14, eye=1.0, ear=0.6, jaw=0.0),
+    happy=dict(lid=0.36, tilt=-8, eye=1.05, ear=-0.2, jaw=0.05),
+    shout=dict(lid=0.3, tilt=24, eye=1.05, ear=1.0, jaw=0.3),
+    scream=dict(lid=0.0, tilt=-4, eye=1.22, ear=-0.5, jaw=0.5),
+    scared=dict(lid=0.0, tilt=-10, eye=1.2, ear=0.8, jaw=0.15),
+    sly=dict(lid=0.5, tilt=-12, eye=0.95, ear=0.0, jaw=0.0),
+    whisper=dict(lid=0.5, tilt=0, eye=1.0, ear=0.0, jaw=0.0),
+)
 
 LID_OPEN, LID_CLOSED = -98.0, 92.0   # 눈꺼풀 피벗 X 회전(도)
 
@@ -413,16 +449,26 @@ def _apply_face(rig):
     th = R(LID_OPEN + (LID_CLOSED - LID_OPEN) * c)
     for piv, side in rig.lids:
         piv.rotation_euler = (th, -side * R(f["tilt"]) * (1 - rig._blink), 0)
-    for ctl in rig.eye_ctls:
-        s = f["eye"]
+    homes = getattr(rig, "_eye_home", None)
+    for i, ctl in enumerate(rig.eye_ctls):
+        s = max(0.4, min(1.6, f["eye"] * f.get("pupil", 1.0)))
         ctl.scale = (s, s, s)
+        if homes:       # 아델: 눈동자 방향 — 눈알을 눈테 안에서 접선 방향으로 민다
+            hl, nrm, rad = homes[i]
+            lx = max(-1.0, min(1.0, f.get("look_x", 0.0))); lz = max(-1.0, min(1.0, f.get("look_z", 0.0)))
+            d = Vector((lx, 0.0, lz))
+            d = d - nrm * d.dot(nrm)
+            room = max(0.0, rad * f.get("ring", 1.0) - 0.0082 * s) * 0.9
+            ctl.location = hl + d * room
     for ring, base in rig.rings:
-        s = base * f.get("ring", 1.0)
-        ring.scale = (s, s, s)
+        s = base * max(0.6, min(1.7, f.get("ring", 1.0)))
+        ring.scale = (s, s, s * f.get("ring_h", 1.0))
     for brow, side in rig.brows:
         b = f.get("brow", 0.0)
         brow.location = (0, 0, 1.45 - 1.05 * b)
         brow.rotation_euler = (0, -side * R(f.get("brow_tilt", 0)), 0)
+    for ch in getattr(rig, "cheeks", ()):
+        ch.location = (0, 0, -1.3 + 1.8 * f.get("cheek", 0.0))
     for piv in rig.crest:
         cr = f.get("crest", 0.0)
         piv.rotation_euler = (R(-25) * cr, 0, 0)
@@ -783,6 +829,12 @@ def feather_material(name, mode="body", throat_z=0.47, rings=(), bump_strength=0
             L(t2.outputs["Object"], s2.inputs[0])
             cut = _maprange(nt, s2.outputs["Z"], 0.05, -0.05)
             r = _math(nt, "MULTIPLY", disk, cut)
+            cheek = next((c for c in ring.children if c.name.startswith("adele_cheek")), None)
+            if cheek is not None:       # 아래에서 올라오는 볼 (웃는 눈)
+                t3 = n("ShaderNodeTexCoord", object=cheek)
+                s3 = n("ShaderNodeSeparateXYZ")
+                L(t3.outputs["Object"], s3.inputs[0])
+                r = _math(nt, "MULTIPLY", r, _maprange(nt, s3.outputs["Z"], -0.05, 0.05))
             white = r if white is None else _math(nt, "MAXIMUM", white, r)
     # 깃털 결: 작은 비늘처럼 겹친 깃털(아래로 길쭉) + 아래로 흐르는 결 + 미세 노이즈
     mp = n("ShaderNodeMapping")
@@ -1035,6 +1087,11 @@ def build_adele(loc=(0, 0, 0), turn=0.0):
         base = eye_r * 2.05
         ring.scale = (base, base, base)
         brow = empty("adele_brow", (0, 0, 1.45), ring)
+        cheek = empty("adele_cheek", (0, 0, -1.45), ring)
+        if not hasattr(rig, "cheeks"):
+            rig.cheeks, rig._eye_home = [], []
+        rig.cheeks.append(cheek)
+        rig._eye_home.append((Vector(c), Vector(look), base))
         rig.rings.append((ring, base))
         rig.brows.append((brow, sx))
         rings.append((ring, brow))

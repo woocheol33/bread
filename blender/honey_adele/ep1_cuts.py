@@ -179,6 +179,12 @@ def cams(t, table, default=None):
     return c
 
 
+def push(c, k, dz=0.0):
+    """카메라를 타깃 쪽으로 k(0..1)만큼 밀어 넣기 (펀치라인 푸시인). dz: 타깃을 위/아래로."""
+    tg = (c.target[0], c.target[1], c.target[2] + dz)
+    return Cam(vlerp(c.loc, tg, k), tg, c.lens, c.fstop, c.focus)
+
+
 def reach_world(rig, side, p, amt=1.0, **kw):
     """월드 점으로 손 뻗기 (HB.reach 는 엉덩이 로컬)."""
     HB.reach(rig, side, tuple(HB._hips_local(rig, p)), amt=amt, **kw)
@@ -507,7 +513,8 @@ T01_FALL = T01_BOW + 0.3
 def c01_cam(S, t):
     x = lerp(-1.9, A_MARK[0] - 0.05, ease(lin(t, 0.15, T01_ARRIVE + 0.1)))
     push = ease(lin(t, T01_FALL - 0.1, T01_FALL + 0.6))
-    return Cam((x + 0.12, lerp(-0.92, -0.8, push), lerp(0.52, 0.46, push)), (x, 0.35, lerp(0.43, 0.3, push)), 32)
+    sh = 0.02 * math.sin(t * 60) * math.exp(-(t - T01_FALL - 0.3) * 8) * (t > T01_FALL + 0.3)      # 쿵 — 카메라 흔들
+    return Cam((x + 0.12, lerp(-0.92, -0.74, push), lerp(0.52, 0.44, push) + sh), (x, 0.35, lerp(0.43, 0.28, push) + sh), 32)
 
 
 def adele_fallen(S, a, fall, t, kick=0.0):
@@ -550,8 +557,19 @@ def c01_pose(S, t):
         S.adele_body(tilt=R(40) * bow)
         HB.adele_flip(a, "l", up=20 * bow, fwd=-30 * bow)
         HB.adele_flip(a, "r", up=20 * bow, fwd=-30 * bow)
-        fall = ease(lin(t, T01_FALL, T01_FALL + 0.3))
-        adele_fallen(S, a, fall, t, kick=HB.env(t, T01_FALL + 0.3, None, fade=0.15))
+        # 예비동작(앞으로 기우뚱, 날개 풍차) → 중력 가속으로 쿵 → 한 번 튀고 납작(스쿼시) → 출렁
+        fu = lin(t, T01_FALL, T01_FALL + 0.3)
+        dtl = t - (T01_FALL + 0.3)
+        fall = fu * fu if dtl < 0 else 1.0 - 0.1 * abs(math.sin(dtl * 11)) * math.exp(-dtl * 7)
+        teeter = HB.env(t, T01_FALL - 0.22, T01_FALL + 0.12, fade=0.08)
+        if teeter > 0:
+            wm = (t - T01_FALL) * 2 * math.pi * 5
+            HB.adele_flip(a, "l", up=95 + 50 * math.sin(wm), fwd=25 * math.cos(wm), amt=teeter)
+            HB.adele_flip(a, "r", up=95 - 50 * math.sin(wm), fwd=-25 * math.cos(wm), amt=teeter)
+        adele_fallen(S, a, fall, t, kick=HB.env(t, T01_FALL + 0.45, None, fade=0.15))
+        sq = hop(t, T01_FALL + 0.28, 0.22, 1.0) - 0.4 * hop(t, T01_FALL + 0.5, 0.2, 1.0)
+        st_ = math.sin(math.pi * fu) * (dtl < 0)
+        a.body.scale = (1 + 0.14 * sq - 0.05 * st_, 1 + 0.14 * sq - 0.05 * st_, 1 - 0.2 * sq + 0.08 * st_)
         S.expr(a, "shock" if t < B01.s("e1n003") else {"angry": 0.6, "wide": 0.4})
         if t > B01.s("e1n003"):    # 뒤집힌 채 연설 톤 — 고개를 카메라 쪽으로
             HB.look_at(a, c01_cam(S, t).loc, 0.6)
@@ -775,8 +793,11 @@ C06_END = B06.end(0.12)
 
 
 def c06_cam(S, t):
-    return cams(t, [(0.0, WIDE_MASTER), (B06.s("e1n016") - 0.05, MED_HONEY_SEAT), (B06.s("e1n017") - 0.05, MED_ADELE_TABLE),
-                    (B06.s("e1n018") - 0.05, MED_HONEY_SEAT)])
+    s16, s17, s18 = B06.s("e1n016"), B06.s("e1n017"), B06.s("e1n018")
+    return cams(t, [(0.0, push(WIDE_MASTER, 0.12 + 0.1 * ease(lin(t, 0.0, s16)))),
+                    (s16 - 0.05, push(MED_HONEY_SEAT, 0.22 * ease(lin(t, s16, s17)), 0.1)),       # 상관없어 — 푸시인
+                    (s17 - 0.05, push(MED_ADELE_TABLE, 0.1 + 0.2 * ease(lin(t, s17 + 0.6, s18)), 0.08)),
+                    (s18 - 0.05, push(MED_HONEY_SEAT, 0.2 + 0.25 * ease(lin(t, s18, s18 + 0.9)), 0.13))])  # 두 번째는 더 바짝
 
 
 def c06_pose(S, t):
@@ -810,6 +831,19 @@ def c06_pose(S, t):
     HB.adele_pose_point(a, "r", (1.9, -1.0, 0.9), beat(t, s17 + 0.7, e17 + 0.1))
     HB.adele_pose_hands_on_hips(a, HB.env(t, e17 + 0.1, None))
     S.expr(a, {"angry": 0.6, "wide": 0.4})
+    # 점점 커지는 퍼덕임: 제1조는 한 날개, 제2조는 폴짝 + 두 날개 + 깃털이 선다
+    fl2 = beat(t, s17 + 0.05, s17 + 0.7, fade=0.08)
+    HB.adele_flip(a, "l", up=140 + 25 * math.sin(t * 34), fwd=10, amt=fl2)
+    a.root.location.z += hop(t, s17, 0.28, 0.07) + hop(t, s17 + 0.3, 0.22, 0.04)
+    if t > s17:
+        S.expr(a, {"shout": 0.8, "wide": 0.2})
+    s18_, e18_ = B06.T["e1n018"]
+    if t > s18_ + 0.25:     # 두 번째 '상관없어'에 부르르 — 깃털 부풀고 날개 파닥
+        fz = ease(lin(t, s18_ + 0.25, s18_ + 0.6))
+        adele_puff(S, 0.22 * fz, 0.012 * math.sin(t * 2 * math.pi * 12) * fz)
+        HB.adele_flip(a, "l", up=70 + 35 * math.sin(t * 40), fwd=15, amt=fz)
+        HB.adele_flip(a, "r", up=70 - 35 * math.sin(t * 40), fwd=15, amt=fz)
+        S.expr(a, {"angry": 1.0})
     # 허니: 아델 쪽 한 번도 안 봄 — 꿀단지만. 상관없어 x2 (똑같은 작은 으쓱)
     HB.look_at(h, JAR_LOOK, 1.0)
     h.neck.rotation_euler.z += R(3) * math.sin(t * 0.7)
@@ -817,6 +851,12 @@ def c06_pose(S, t):
         s, e = B06.T[lid]
         HB.shrug(h, 0.35 * beat(t, s, e + 0.1), side="r")
     S.expr(h, {"deadpan": 1.0})
+    # 제2조 동안: 듣지도 않고 발가락에 묻은 꿀을 핥는다 (오른 앞발 → 입, 우물우물)
+    lick = HB.env(t, s17 + 0.15, s18_ - 0.12, fade=0.22)
+    HB.reach(h, "r", (0.03, -0.14, 0.37), pole=(1.0, 0.2, -0.8), amt=lick)
+    if lick > 0.6:
+        S.talk_override(h, chew(t, 2.6, 0.05, 0.3))
+        h.neck.rotation_euler.x += R(3) * math.sin(t * 2 * math.pi * 2.6)
 
 
 # c07 — 제3조. 집 안에서…… 꿀 금지. (OOH) → 허니 천천히 고개 → 발톱으로 북 → 씹으며 '없는 조항이야.' (LAUGH) →
@@ -838,14 +878,21 @@ C07_END = B07.end(0.3)
 
 A_COUCH = (-0.97, 1.5)      # c07: 소파 왼쪽 방석 위에 선 아델 (허니 바로 옆)
 A_COUCH_Z = COUCH_Z - 0.02
-TWO_C07 = Cam((-0.72, 0.28, 0.98), (-0.73, 1.45, 0.8), 28)        # 소파 위 아델 + 허니 투샷 (관객석 정면)
+TWO_C07 = Cam((-0.72, 0.34, 0.96), (-0.73, 1.45, 0.82), 28)        # 소파 위 아델 + 허니 투샷 (관객석 정면)
 SGL_A_C07 = Cam((-0.66, 0.36, 1.02), (A_COUCH[0] + 0.06, A_COUCH[1], 0.84), 30)
 SGL_H_C07 = Cam((-0.88, 0.62, 0.92), (HONEY_SEAT[0] + 0.02, HONEY_SEAT[1], 0.76), 38)
+SGL_H2_C07 = Cam((-0.4, 0.6, 0.9), (HONEY_SEAT[0] - 0.02, HONEY_SEAT[1] - 0.05, 0.8), 38)     # 계약서에 안 가리는 허니 싱글
 
 
 def c07_cam(S, t):
-    return cams(t, [(0.0, TWO_C07), (B07.s("e1n021") - 0.05, SGL_A_C07), (B07.s("e1n022") - 0.05, SGL_H_C07),
-                    (B07.s("e1n023") - 0.05, SGL_A_C07), (B07.s("e1n024") - 0.05, TWO_C07)])
+    s20, s21, s22, s23, s24 = (B07.s(k) for k in ("e1n020", "e1n021", "e1n022", "e1n023", "e1n024"))
+    return cams(t, [(0.0, push(TWO_C07, 0.1 * ease(lin(t, 0.3, T07_TURN[0])))),
+                    # 허니가 천천히 고개를 돌려 띠를 찢어 먹는다 — 허니 싱글, 씹는 동안 계속 밀고 들어감
+                    (T07_TURN[0], push(SGL_H_C07, 0.3 * ease(lin(t, T07_TURN[0], s21 - 0.1)), 0.04)),
+                    (s21 - 0.05, push(SGL_A_C07, 0.24 * back(lin(t, s21 - 0.05, s21 + 0.3)), 0.1)),   # 깃털 폭발 — 퀵 줌
+                    (s22 - 0.05, push(SGL_H2_C07, 0.08 + 0.14 * ease(lin(t, s22, s23)), 0.02)),
+                    (s23 - 0.05, push(SGL_A_C07, 0.3, 0.12)),
+                    (s24 - 0.05, push(TWO_C07, 0.1 + 0.16 * ease(lin(t, s24, s24 + 1.2))))])
 
 
 def c07_pose(S, t):
@@ -864,8 +911,11 @@ def c07_pose(S, t):
     s23, e23 = B07.T["e1n023"]
     shake = 0.015 * math.sin(t * 40) * beat(t, s23, e23)
     # 계약서: 아델 오른쪽(허니 쪽) 옆에 표지판처럼 — 글씨 면이 관객 쪽, 제3조 띠가 아래
-    S.show(k, (0.17 + shake, -0.16, 0.36 + 0.01 * math.sin(t * 3)), (R(90), 0, R(-8)), parent=a.body)
-    HB.adele_flip_dir(a, "r", (0.35, -0.7, 0.45))
+    # (가슴 아래로 낮춰 들어 아델 얼굴과 허니 얼굴이 가리지 않게; '꿀 금지'에서 허니 쪽으로 쑥 내민다)
+    shove = beat(t, e19 - 0.75, T07_RIP + 0.5, fade=0.2)
+    S.show(k, (0.0 + 0.12 * shove + shake, -0.17 - 0.02 * shove, 0.27 + 0.01 * math.sin(t * 3)),
+           (R(90), 0, R(-8 - 10 * shove)), parent=a.body, scale=0.75)
+    HB.adele_flip_dir(a, "r", (0.35, -0.7, 0.2))
     HB.adele_flip_dir(a, "l", (0.6, -0.75, 0.25), amt=1 - beat(t, s19 + 0.9, e19 + 0.1))
     # 꿀 금지 — 왼 날개로 허니의 꿀단지를 콕
     HB.adele_pose_point(a, "l", (HONEY_SEAT[0], HONEY_SEAT[1] - 0.2, 0.55), beat(t, e19 - 0.75, e19 + 0.15), look=False)
@@ -880,10 +930,14 @@ def c07_pose(S, t):
     puff = back(lin(t, s21 - 0.1, s21 + 0.15)) * (1 - ease(lin(t, e21 + 0.2, e21 + 0.9)) * 0.75)
     if t > s21 - 0.1:
         adele_puff(S, puff * 0.6, 0.02 * math.sin(t * 2 * math.pi * 13) * puff)
-        S.expr(a, {"angry": 0.7, "shock": 0.3})
+        S.expr(a, {"scream": 0.8, "angry": 0.3} if t < e21 + 0.15 else {"angry": 0.7, "shock": 0.3})
         HB.look_at(a, HONEY_HEAD_SEAT, 1.0)
+        a.root.location.z += hop(t, s21 - 0.1, 0.3, 0.08)
     if t > s23 - 0.05:
-        S.expr(a, {"angry": 1.0})
+        S.expr(a, {"shout": 1.0})
+        # 그게 원본이야! — 제자리에서 콩콩 뛰며 왼 날개로 계약서를 탁탁 침
+        a.root.location.z += 0.05 * abs(math.sin((t - s23) * math.pi * 3.2)) * beat(t, s23, e23 + 0.1)
+        HB.adele_flip(a, "l", up=75 + 45 * math.sin(t * 30), fwd=40, amt=beat(t, s23, e23 + 0.1, fade=0.08))
     if t > B07.s("e1n024") + 0.3:
         S.expr(a, {"shock": 0.6, "deadpan": 0.4})
     # ---- 허니: 오른팔로 꿀단지 안고. 제3조 동안 단지만 → 천천히 고개 → 왼발톱으로 띠를 북 → 입으로 → 씹음
@@ -914,7 +968,12 @@ def c07_pose(S, t):
     S.expr(h, {"deadpan": 1.0})
     chewing = T07_RIP + 0.3 < t < B07.s("e1n021") + 0.6
     if chewing and not (B07.s("e1n020") < t < B07.e("e1n020")):
-        S.talk_override(h, chew(t))
+        S.talk_override(h, chew(t, 2.6, 0.12, 0.5))
+    if chewing:      # 씹기: 턱만이 아니라 머리 전체가 우물우물 (볼 불룩)
+        cw = math.sin(t * 2 * math.pi * 2.6)
+        h.neck.rotation_euler.x += R(4) * cw
+        h.neck.rotation_euler.y += R(3) * math.sin(t * 2 * math.pi * 1.3)
+        h.neck.scale = (1 + 0.035 * abs(cw), 1, 1 - 0.02 * abs(cw))
     if abs(t - (B07.s("e1n021") + 0.6)) < 0.12:     # 꿀꺽
         h.neck.rotation_euler.x += R(10)
 

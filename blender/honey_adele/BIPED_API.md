@@ -68,7 +68,7 @@ LARRY
 - larry_upright(S, rig, x, y, turn=0). Places Larry standing on two legs (larry.larry_pose 'upright').
 - larry_walk_upright(S, rig, p0, p1, t0, t1, t, rate=2.2, turn_to=None, turn_from=None). Upright shuffle: bob, roll, arm and tail swing, alternating feet. No knee action (his legs are a single mesh).
 
-CONSTANTS: L_UP=0.105, L_LO=0.112 (Honey arm segment lengths), SHOULDER_X=0.132, SHOULDER_Z=0.215, EYE_SCALE=1.55, NECK_UP=7, KNEE_Z=0.078 (thigh length), REST_KNEE=5, DIG_THIGH=45 / DIG_SHIN=32, SIT_SLIDE=0.03, SIT_MAX_SHIFT=0.15.
+CONSTANTS: L_UP=0.105, L_LO=0.112 (Honey arm segment lengths), SHOULDER_X=0.132, SHOULDER_Z=0.215, EYE_SCALE=1.8, FACE_LIGHT_W=1.6, NECK_UP=7, KNEE_Z=0.078 (thigh length), REST_KNEE=5, DIG_THIGH=45 / DIG_SHIN=32, SIT_SLIDE=0.03, SIT_MAX_SHIFT=0.15.
 
 EXAMPLE pose(S, t):
   h, a = S.honey, S.adele
@@ -122,3 +122,24 @@ REMAINING ISSUES
 5. adele_sit_at and the Adele poses set rig._tilt/_lift/_roll directly; a later S.adele_body() call overrides them.
 6. look_at during dig (neck pitched) turns the head into more of a roll.
 7. In the couch cut, characters walking behind the coffee table are partly hidden; cut to the master for that walk.
+# Face update (readable faces, expressions)
+
+HONEY LOOK (honey_biped._face_look, applied in build_honey_biped; all episodes)
+- Eyes: EYE_SCALE 1.55 -> 1.8, re-aimed nearly forward/level; new material badger_eye_iris (amber iris, black pupil, thin warm sclera, slight self-emission) plus a small emissive catchlight sphere (eye_glint) per eye.
+- Eyelids (badger_lid) are now a lighter brown with sheen, so the half-closed deadpan lid reads against both the eye and the black fur.
+- Muzzle and eye surround: new vertex group 'muzzle' on the head, skin badger_skin_muzzle (head slot 4) + hair fur_muzzle (slot 5, dark brown, 2400*fur_density hairs); the jaw uses the same hair. The silver mantle is unchanged.
+- Face light: rig.face_light, a small area light parented to the neck and light-linked to the head objects only (collection honey_face_recv), so it never lights the set. Default FACE_LIGHT_W = 1.6 W.
+- face_light(rig, k=1.0, color=None): per-frame multiplier (0 = off, 2-3 for dark shots / close-ups). The engine resets it to 1 every frame.
+- Resting face: when a cut sets no expression, Honey rests at {'deadpan': 0.45} (engine.HONEY_REST).
+
+ADELE EXPRESSIONS (animals.EXPRESSIONS['adele'], animals._apply_face; all episodes)
+- Moods: neutral deadpan angry shout shock scream scared smug sly sad happy sleepy wide whisper.
+- New face keys: pupil (black eyeball scale; small = lots of white), ring_h (vertical squash of the white ring), cheek (lower lid rising from below = smiling eye; new shader cut driven by the adele_cheek empties), look_x / look_z (pupil direction -1..1; +x = Adele's right, +z = up; the eyeball slides inside the ring), body_w / body_h (feather puff / stretch; the engine multiplies them into body scale). ring is clamped to 0.6..1.7 and the eyeball to 0.4..1.6.
+- Existing S.expr(a, ...) calls keep working and now look stronger.
+
+ENGINE (engine.py)
+- S.adele_face(mood, amount=1, look=None, **over) or engine.adele_face(S, mood, amount): per-cut override; mood is a name or {name: weight}; over sets raw face keys (pupil=, ring=, jaw=, brow=, brow_tilt=, cheek=, crest=, lid=, body_w=, body_h=). Takes priority over S.expr and over the automatic emotion.
+- S.look(target): Adele's pupils (target = rig, world point, or (x, z) in -1..1).
+- S.auto_face(False): disable the automatic face for this frame.
+- Automatic: if a cut sets neither S.expr nor S.adele_face for a character, the engine uses the line's `emotion` from lines.json while that character speaks (0.1 s lead, 0.45 s tail), via EMO_ADELE / EMO_HONEY. While someone else speaks, Adele's pupils go to the speaker, and her head follows slightly if the cut left the head untouched.
+- Honey expression aliases added so every emotion name resolves: sad happy shout scream scared sly whisper.

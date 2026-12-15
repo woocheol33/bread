@@ -95,7 +95,8 @@ REST_KNEE = 5.0                   # 선 자세 기본 무릎 굽힘(도)
 DIG_THIGH, DIG_SHIN = 45.0, 32.0  # dig 쪼그림: 허벅지 앞으로 / 정강이 뒤로 (세계 기준, 도)
 SIT_SLIDE = 0.03                  # 앉을 때 허벅지 관절이 앞으로 나오는 양(m) — 앉으면 살이 앞으로 퍼짐
 SIT_MAX_SHIFT = 0.15              # 무릎을 좌판 앞 모서리에 걸치려고 몸을 앞으로 당기는 최대 거리(m)
-EYE_SCALE = 1.55                  # 원래 머리보다 눈을 조금 크게 (표정 읽기)
+EYE_SCALE = 1.8                   # 원래 머리보다 눈을 크게 (표정 읽기; 1.55 → 1.8)
+FACE_LIGHT_W = 1.6                # 얼굴 전용 보조광 기본 세기(W) — face_light(rig, k) 로 컷마다 배율 조절
 NECK_UP = 7.0                     # 기본으로 주둥이를 살짝 든다(도)
 
 
@@ -221,7 +222,8 @@ def _mantle_head(rig):
     eye_z = sum(c.location.z for c in rig.eye_ctls) / len(rig.eye_ctls)
     rad = 0.0085 * EYE_SCALE * 1.25
     nose = Vector((0, -0.17, 0.0))
-    ws = []
+    ws, ms = [], []
+    gz = head.vertex_groups.get("muzzle") or head.vertex_groups.new(name="muzzle")
     for v in head.data.vertices:
         n, c = v.normal, v.co
         k = A._smooth(((c - nose).length - 0.02) / 0.012)       # 코 주변 털 없음
@@ -231,11 +233,129 @@ def _mantle_head(rig):
         w = A._smooth((n.z + 0.5) / 0.35) * A._smooth((c.z - eye_z - 0.006) / 0.01)
         w = max(w, A._smooth((n.y - 0.05) / 0.3))                 # 뒤통수/목덜미
         w *= A._smooth((c.y + 0.115) / 0.03) if c.z < eye_z + 0.02 else 1.0  # 주둥이 옆은 검정
+        # 주둥이 + 눈두덩(눈 주변): 갈색 기운의 짧은 털 → 검은 얼굴에서 눈·주둥이 윤곽이 읽힌다
+        mz = A._smooth((-c.y - 0.115) / 0.035)
+        for ctl in rig.eye_ctls:
+            d = (c - ctl.location).length
+            mz = max(mz, A._smooth((rad * 2.1 - d) / (rad * 0.9)))
+        mz *= (1 - w)
         ws.append(w)
+        ms.append(mz)
         gm.add([v.index], w * k, "REPLACE")
-        gb.add([v.index], (1 - w) * k, "REPLACE")
+        gb.add([v.index], (1 - w) * (1 - mz) * k, "REPLACE")
+        gz.add([v.index], mz * k, "REPLACE")
+    has_mz = len(head.data.materials) > 4
     for p in head.data.polygons:
-        p.material_index = 3 if sum(ws[i] for i in p.vertices) / len(p.vertices) > 0.5 else 0
+        n_ = len(p.vertices)
+        if sum(ws[i] for i in p.vertices) / n_ > 0.5:
+            p.material_index = 3
+        elif has_mz and sum(ms[i] for i in p.vertices) / n_ > 0.45:
+            p.material_index = 4
+        else:
+            p.material_index = 0
+
+
+def _eye_material():
+    """허니 눈: 밝은 호박색 홍채 + 검은 동공 + 가장자리 흰자(조금). 눈알 로컬 -Y = 시선."""
+    m = bpy.data.materials.new("badger_eye_iris")
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    b.inputs["Roughness"].default_value = 0.04
+    b.inputs["Coat Weight"].default_value = 1.0
+    b.inputs["Coat Roughness"].default_value = 0.02
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    nrm = nt.nodes.new("ShaderNodeVectorMath"); nrm.operation = "NORMALIZE"
+    nt.links.new(tc.outputs["Object"], nrm.inputs[0])
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(nrm.outputs[0], sep.inputs[0])
+    fwd = nt.nodes.new("ShaderNodeMath"); fwd.operation = "MULTIPLY"; fwd.inputs[1].default_value = -1.0
+    nt.links.new(sep.outputs["Y"], fwd.inputs[0])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    cr = ramp.color_ramp
+    cr.elements[0].position = 0.42; cr.elements[0].color = (0.5, 0.45, 0.39, 1)       # 흰자(따뜻한 회백)
+    cr.elements[1].position = 0.5; cr.elements[1].color = (0.16, 0.06, 0.012, 1)      # 홍채 가장자리(어두운 갈색)
+    for pos, col in ((0.68, (0.5, 0.23, 0.035, 1)), (0.83, (0.42, 0.17, 0.025, 1)), (0.86, (0.002, 0.002, 0.002, 1))):
+        e = cr.elements.new(pos); e.color = col
+    nt.links.new(fwd.outputs[0], ramp.inputs[0])
+    nt.links.new(ramp.outputs[0], b.inputs["Base Color"])
+    em = nt.nodes.new("ShaderNodeMixRGB"); em.blend_type = "MULTIPLY"; em.inputs[0].default_value = 1.0
+    nt.links.new(ramp.outputs[0], em.inputs[1]); em.inputs[2].default_value = (0.1, 0.1, 0.1, 1)
+    nt.links.new(em.outputs[0], b.inputs["Emission Color"])      # 그늘에서도 홍채가 죽지 않게 아주 약한 자체발광
+    b.inputs["Emission Strength"].default_value = 1.0
+    return m
+
+
+def _face_look(rig):
+    """얼굴이 읽히게: 호박색 눈 + 캐치라이트, 갈색 눈꺼풀·주둥이·눈두덩, 얼굴 전용 보조광(라이트 링킹)."""
+    head = rig.head
+    eye_m = _eye_material()
+    glint = bpy.data.materials.new("badger_eye_glint"); glint.use_nodes = True
+    gb = glint.node_tree.nodes["Principled BSDF"]
+    gb.inputs["Base Color"].default_value = (1, 1, 1, 1)
+    gb.inputs["Emission Color"].default_value = (1, 1, 1, 1)
+    gb.inputs["Emission Strength"].default_value = 6.0
+    lid_m = bpy.data.materials.get("badger_lid")
+    if lid_m is not None:
+        b = lid_m.node_tree.nodes["Principled BSDF"]
+        b.inputs["Base Color"].default_value = (0.09, 0.055, 0.034, 1)
+        b.inputs["Roughness"].default_value = 0.55
+        b.inputs["Sheen Weight"].default_value = 0.5
+        b.inputs["Sheen Tint"].default_value = (0.9, 0.75, 0.6, 1)
+    r = 0.0085
+    for ctl, (piv, sx) in zip(rig.eye_ctls, rig.lids):
+        for ch in ctl.children:
+            if ch.type == "MESH" and ch.name.startswith("eye") and not ch.name.startswith("eyelid"):
+                ch.data.materials[0] = eye_m
+                d = Vector((-sx * 0.28, -0.93, 0.2)).normalized()
+                g = A.sphere("eye_glint", r * 0.17, glint, tuple(d * r * 0.97), ch, seg=10)
+                g.visible_shadow = False
+    # 주둥이·눈두덩 재질 (머리 슬롯 4 = 피부, 5 = 털)
+    mz_skin = A.principled("badger_skin_muzzle", (0.05, 0.032, 0.022), rough=0.7, spec=0.3)
+    b = mz_skin.node_tree.nodes["Principled BSDF"]
+    b.inputs["Sheen Weight"].default_value = 0.6
+    b.inputs["Sheen Roughness"].default_value = 0.3
+    b.inputs["Sheen Tint"].default_value = (0.85, 0.72, 0.6, 1)
+    mz_hair = A.hair_material("fur_muzzle", 0.8, 0.5, 0.36, 0.12)
+    head.data.materials.append(mz_skin)
+    head.data.materials.append(mz_hair)
+    for ch in rig.jaw.children:
+        if ch.type == "MESH" and ch.name.startswith("honey_jawmesh"):
+            ch.data.materials[0] = mz_hair
+    # 얼굴 전용 보조광: 머리(목 피벗)에 붙어 다니고, 라이트 링킹으로 머리 오브젝트만 비춘다
+    try:
+        coll = bpy.data.collections.new("honey_face_recv")
+        stack = [rig.neck]
+        while stack:
+            o = stack.pop()
+            stack.extend(o.children)
+            if o.type == "MESH":
+                coll.objects.link(o)
+        ld = bpy.data.lights.new("honey_face_light", "AREA")
+        ld.shape = "DISK"; ld.size = 0.22
+        ld.energy = FACE_LIGHT_W
+        ld.color = (1.0, 0.93, 0.84)
+        ld.use_shadow = False
+        lo = bpy.data.objects.new("honey_face_light", ld)
+        bpy.context.scene.collection.objects.link(lo)
+        lo.parent = rig.neck
+        lo.location = (0.0, -0.46, 0.2)
+        lo.rotation_euler = (Vector((0, -0.1, 0.02)) - Vector(lo.location)).to_track_quat("-Z", "Y").to_euler()
+        lo.visible_glossy = False
+        lo.light_linking.receiver_collection = coll
+        rig.face_light = lo
+    except Exception as e:      # 라이트 링킹 없는 빌드: 그냥 생략
+        print("honey face light skipped:", e)
+        rig.face_light = None
+
+
+def face_light(rig, k=1.0, color=None):
+    """허니 얼굴 보조광 세기 배율 (1 = 기본, 0 = 끔, 2~3 = 어두운 컷/클로즈업). 엔진이 매 프레임 1 로 되돌린다."""
+    lo = getattr(rig, "face_light", None)
+    if lo is not None:
+        lo.data.energy = FACE_LIGHT_W * k
+        if color is not None:
+            lo.data.color = color
 
 
 def _all_black(ob):
@@ -299,12 +419,16 @@ def build_honey_biped(loc=(0, 0, 0), turn=0.0, fur=True, fur_density=1.0):
     tree = A.bvh_of(rig.head)
     for ctl, (piv, sx) in zip(rig.eye_ctls, rig.lids):
         p, n = A.surf_hit(rig.head, (sx * 0.02, -0.1, 0.03), (sx * 0.6, -0.86, 0.34), tree)
-        look = (n + Vector((0, -0.75, 0.05))).normalized()
-        ctl.location = p - n * 0.0085 * EYE_SCALE * 0.42
+        look = (n * 0.55 + Vector((sx * 0.12, -1.0, -0.22))).normalized()      # 시선은 거의 정면·수평
+        ctl.location = p - n * 0.0085 * EYE_SCALE * 0.5
         ctl.rotation_quaternion = A._quat_look(look)
         for ch in ctl.children:
             ch.scale = tuple(s * EYE_SCALE for s in ch.scale)
+    _face_look(rig)
     _mantle_head(rig)
+    if fur:
+        ps = A.add_fur(rig.head, "muzzle", 6, int(2400 * fur_density), 0.008, children=6, seed=6)
+        A.comb_fur(rig.head, ps, 0.008, 0.8, (0, 0.7, 0.05))
 
     limbs = []
     # 다리: 엉덩이 관절(leg_*) > 허벅지 메시 + 무릎(knee_*, x회전 +=굽힘: 정강이가 뒤로) > 정강이·발 메시

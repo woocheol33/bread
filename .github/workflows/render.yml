@@ -1,6 +1,12 @@
 name: honey-adele-render
 on:
   workflow_dispatch:
+    inputs:
+      eps: {default: '[1,2,3,4,5]'}
+      shards: {default: '[0,1,2,3]'}
+      nshard: {default: '4'}
+      pct: {default: '33'}
+      samples: {default: '10'}
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -9,8 +15,8 @@ jobs:
       fail-fast: false
       max-parallel: 20
       matrix:
-        ep: [1, 2, 3, 4, 5]
-        shard: [0, 1, 2, 3]
+        ep: ${{ fromJson(inputs.eps) }}
+        shard: ${{ fromJson(inputs.shards) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,7 +33,7 @@ jobs:
       - name: render
         working-directory: /home/user/dejalal/blender/honey_adele
         run: |
-          python engine.py -- ep=${{ matrix.ep }} pct=33 samples=10 fur=0.4 step=2 nshard=4 shard=${{ matrix.shard }} 2>&1 | grep -E "^\[|Error|Traceback|error" || true
+          python engine.py -- ep=${{ matrix.ep }} pct=${{ inputs.pct }} samples=${{ inputs.samples }} fur=0.4 step=2 nshard=${{ inputs.nshard }} shard=${{ matrix.shard }} 2>&1 | grep -E "^\[|Error|Traceback|error" || true
           ls /home/user/dejalal/build/ep${{ matrix.ep }}/cuts | head
           find /home/user/dejalal/build/ep${{ matrix.ep }}/cuts -name '*.png' | wc -l
       - uses: actions/upload-artifact@v4

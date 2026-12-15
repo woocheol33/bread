@@ -725,6 +725,68 @@ def plant_state(S, w, loc=PLANT_POS):
     fpiv.rotation_euler = (R(115) * ease(lin(w, 0.15, 0.9)), R(-15) * w, 0)
     head.scale = (1 - 0.4 * w,) * 3
     mix.inputs["Fac"].default_value = ease(lin(w, 0.2, 1.0)) * 0.9
+    pm = S.bpy.data.materials.get("p2_plant_petal")       # 꽃잎도 갈색으로 말라 간다
+    if pm is not None:
+        k = ease(lin(w, 0.25, 0.9))
+        pm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (
+            lerp(0.85, 0.2, k), lerp(0.25, 0.12, k), lerp(0.42, 0.05, k), 1)
+
+
+def stink_lines(S, origin, amt, t, cols=4, per=6, height=0.75, width=0.3, size=1.0):
+    """눈에 보이는 냄새: 연두색 반투명 방울이 구불구불 줄지어 피어오른다 (만화식 냄새 선). amt 0..1."""
+    key = "p2_stinkline"
+    n = cols * per
+    if key not in S.extra:
+        import bpy
+        import animals as A
+        m = bpy.data.materials.new("p2_stinkline_mat")
+        m.use_nodes = True
+        b = m.node_tree.nodes["Principled BSDF"]
+        b.inputs["Base Color"].default_value = (0.42, 0.7, 0.1, 1)
+        b.inputs["Emission Color"].default_value = (0.4, 0.75, 0.08, 1)
+        b.inputs["Emission Strength"].default_value = 1.1
+        b.inputs["Alpha"].default_value = 0.36
+        b.inputs["Roughness"].default_value = 0.9
+        obs = []
+        for i in range(n):
+            o = A.sphere(f"p2_stinkline{i}", 1.0, m, (0, 0, 0), seg=12)
+            o.visible_shadow = False
+            _reg(S, f"p2_stinkline{i}", o)
+            obs.append(o)
+        S.extra[key] = obs
+    obs = S.extra[key]
+    if amt <= 0.02:
+        return
+    ox, oy, oz = origin
+    for c in range(cols):
+        cx = (c - (cols - 1) / 2) / max(1, cols - 1) * width
+        for j in range(per):
+            u = ((t * 0.42 + j / per + c * 0.37) % 1.0)          # 0(바닥)..1(꼭대기) 로 계속 흐름
+            if u > amt * 1.05:
+                continue
+            z = oz + u * height
+            wav = math.sin(u * 9.0 + c * 1.7 - t * 2.2)
+            r = (0.014 + 0.02 * math.sin(math.pi * min(1.0, u * 1.15))) * size * (0.5 + 0.5 * amt)
+            S.show(obs[c * per + j], (ox + cx * (1 + 0.6 * u) + 0.05 * wav, oy + 0.03 * math.sin(c * 2.1), z),
+                   (0, 0, 0), scale=(r, r * 0.7, r * 1.6))
+
+
+def adele_tears(S, amt, t):
+    """아델 눈물 그렁그렁 (눈 아래 물방울; amt>0.7 이면 흘러내림)."""
+    obs = tears(S)
+    if amt <= 0.02:
+        return
+    a = S.adele
+    hm = HB.world_matrix(a.head)
+    down = (hm.to_3x3() @ Vector((0, 0, -1))).normalized()
+    for i, e in enumerate(a.eye_ctls[:2]):
+        p = HB.world_matrix(e).translation
+        nrm = (p - hm.translation); nrm.z = 0
+        nrm = nrm.normalized() if nrm.length > 1e-6 else Vector((0, -1, 0))
+        run = ease(lin(amt, 0.7, 1.0)) * (0.02 + 0.008 * math.sin(t * 3 + i))
+        q = p + down * (0.014 + run) + nrm * 0.006
+        sc = 1.2 + 1.3 * ease(min(1.0, amt * 1.4))
+        S.show(obs[i], tuple(q), (0, 0, 0), scale=(sc, sc, sc * (1.0 + 0.6 * ease(lin(amt, 0.6, 1.0)))))
 
 
 def contract_on_table(S, clause4=True, stamp=False):
@@ -1263,9 +1325,144 @@ def snake_in_flipper(S, t, amt_wave=1.0, head_on=True):
     return root, hd
 
 
+# ---- '죽은' 허니 비트 (T54_HOP 이후): 발로 콕콕 → 축 늘어진 팔 들었다 놓기 → 가슴 위로 폴짝(심폐소생 점프) → 가슴에 귀
+T54_POKE = (S54["e1n055"] + 0.1, S54["e1n055"] + 0.45)       # 발로 콕, 콕
+T54_ROUND = (S54["e1n055"] + 0.62, S54["e1n055"] + 0.95)     # 허니 몸 뒤쪽(어깨 옆)으로 종종
+T54_ARM = (S54["e1n055"] + 1.0, E54["e1n055"] - 0.08)        # 팔 들어 올림 .. 놓음
+T54_UP = (S54["e1n056"] - 0.12, S54["e1n056"] + 0.2)         # 가슴 위로 폴짝
+T54_LISTEN = E54["e1n056"] + 0.02
+A54_POKE = (1.52, 0.5)
+A54_SIDE = (0.93, 0.88)
+CAM54_POKE = Cam((2.02, -0.52, 0.62), (1.22, 0.52, 0.22), 30)
+CAM54_ARM = Cam((0.98, -0.3, 0.88), (0.95, 0.68, 0.27), 30)
+CAM54_CHEST = Cam((0.98, -0.42, 0.86), (0.99, 0.52, 0.34), 32)
+
+
+CAM54_LISTEN = Cam((0.86, -0.62, 0.8), (0.86, 0.5, 0.3), 28)
+
+
+def _push(c, k):
+    return Cam(tuple(_V(c.loc).lerp(_V(c.target), k)), c.target, c.lens)
+
+
 def c54_cam(S, t):
+    r0, dd = S54["e1n056"], D("e1n056")
     return sched(t, [(0.0, CAM54_TWO), (S54["e1n054"] - 0.05, CAM54_H), (E54["e1n054"] + 0.02, CAM54_TWO),
-                     (T54_HOP + 0.1, CAM54_DOWN)])
+                     (T54_HOP + 0.1, _push(CAM54_POKE, 0.12 * ease(lin(t, T54_HOP, T54_ROUND[0])))),
+                     (T54_ROUND[0] + 0.12, CAM54_ARM),
+                     (T54_UP[0] + 0.02, CAM54_DOWN),
+                     (r0 + 0.33 * dd, _push(CAM54_CHEST, 0.1 * ease(lin(t, r0 + 0.33 * dd, r0 + dd)))),
+                     (T54_LISTEN, CAM54_LISTEN)])
+
+
+def snore_bubble(S, amt, pop=0.0):
+    """허니 코에서 부풀어 오르는 콧방울 (amt 0..1, pop>0 이면 터짐)."""
+    if "p2_bubble" not in S.extra:
+        import animals as A
+        m = _mat("p2_bubble_mat", (0.75, 0.9, 1.0), rough=0.03, trans=0.85, ior=1.15, coat=1.0)
+        S.extra["p2_bubble"] = _reg(S, "p2_bubble", A.sphere("p2_bubble", 1.0, m, (0, 0, 0), seg=24))
+    o = S.extra["p2_bubble"]
+    if amt <= 0.02 or pop >= 1.0:
+        return
+    h = S.honey
+    r = 0.012 + 0.05 * amt
+    r *= 1 + 0.5 * pop
+    S.show(o, (0.012, -0.2 - r * 0.8, -0.004), (0, 0, 0), parent=h.head, scale=(r, r, r * 0.95))
+
+
+def c54_dead(S, t):
+    """T54_HOP 이후: 널빤지처럼 누운 허니 + 아델의 생사 확인. 반환: 가슴 윗면 월드 점."""
+    a, h = S.adele, S.honey
+    r0, dd = S54["e1n056"], D("e1n056")
+    words = ((0.0, 0.3), (0.33, 0.62), (0.65, 1.0))
+    # 가슴 위 점프(월세/관리비/와이파이)마다 허니 몸이 눌렸다 튐
+    sq = 0.0
+    for k2, (f0, f1) in enumerate(words):
+        sq += max(0.0, math.sin(math.pi * lin(t, r0 + f0 * dd, r0 + f0 * dd + 0.22))) * (0.6 + 0.2 * k2)
+    chest = honey_plank(S, H54, H54_TURN, 1.0, snore=-0.9 * sq)
+    # 발로 찔릴 때 통째로 덜컹 (뻣뻣)
+    rock = wobble(t, 7, 1.0, 9, T54_POKE[0] + 0.08) + wobble(t, 7, 1.0, 9, T54_POKE[1] + 0.08)
+    h.root.rotation_euler.y += R(5) * rock
+    h.root.location.x -= 0.012 * abs(rock)
+    # 먼 쪽(오른) 팔: 아델이 들어 올렸다가 놓으면 툭 — 바닥에서 한 번 튐
+    lift = ease(lin(t, T54_ARM[0], T54_ARM[0] + 0.3))
+    dt = t - T54_ARM[1]
+    if dt > 0:
+        lift = max(0.0, 1 - (dt / 0.13) ** 2) if dt < 0.13 else 0.16 * abs(math.sin((dt - 0.13) * 14)) * math.exp(-(dt - 0.13) * 9)
+    HB.arm(h, "r", fwd=82, out=4, bend=8 + 50 * (1 - lift) * (lift > 0.02), amt=lift)
+    h.root.rotation_euler.y += R(2.5) * wobble(t, 9, 1.0, 10, T54_ARM[1] + 0.13)
+    # 다리 경련 (왼다리 발끝이 한 번 파르르) — 살아 있다는 떡밥
+    tw = wobble(t, 11, 1.0, 7, r0 + 0.62 * dd)
+    h.knee_l.rotation_euler.x += R(16) * abs(tw)
+    S.expr(h, "wide")
+    h._force_blink = 1.0
+    # ---- 아델
+    S.bpy.context.view_layer.update()
+    hand = h.hand_r.matrix_world.translation.copy()
+    on_chest = (chest.x + 0.14, chest.y + 0.02)
+    sroot, shd, _ = snake_dangle(S)          # 뱀 잔해는 바닥에 (c55 와 같은 자리)
+    S.show(sroot, (H54[0] + 0.42, H54[1] - 0.1, 0.012), (R(90), 0, R(70)))
+    shd.scale = (0.0005,) * 3
+    if t < T54_ROUND[0]:
+        # 살금살금 다가가 발끝으로 콕, 콕
+        HB.adele_walk(S, a, A54, A54_POKE, T54_HOP, T54_POKE[0] - 0.05, t, rate=4.0, turn_to=face_dir(-1, -0.45))
+        for i, tp in enumerate(T54_POKE):
+            k = math.sin(math.pi * lin(t, tp, tp + 0.2))
+            if k > 0:
+                ft = a.feet[0]
+                ft.rotation_euler.x -= R(55) * k
+                ft.location.z += 0.05 * k
+                ft.location.y -= 0.05 * k
+                S.adele_body(tilt=R(-10) * k, roll=R(-6) * k)
+        HB.adele_flip(a, "l", up=35, fwd=-20); HB.adele_flip(a, "r", up=35, fwd=-20)
+        HB.look_at(a, (H54[0] - 0.3, H54[1], 0.15), 1.0)
+        a.head.rotation_euler.y += R(14) * ease(lin(t, T54_POKE[1] + 0.2, T54_ROUND[0]))      # 갸웃
+        S.adele_face({"scared": 0.7, "shock": 0.3})
+    elif t < T54_UP[0]:
+        HB.adele_walk(S, a, (A54_POKE[0], 0.92), A54_SIDE, T54_ROUND[0], T54_ROUND[1], t, rate=5.0,
+                      turn_to=face_dir(-0.05, -1), flips=False)
+        up = lin(t, T54_ARM[0], T54_ARM[0] + 0.3)
+        HB.adele_pose_point(a, "l", tuple(hand), ease(up) * (t < T54_ARM[1]), look=False)
+        HB.adele_pose_point(a, "r", tuple(hand), ease(up) * (t < T54_ARM[1]), look=False)
+        S.adele_body(tilt=R(16) * (1 - ease(up)) * (t > T54_ARM[0] - 0.1) + R(8) * (t > T54_ARM[1]))
+        HB.look_at(a, tuple(hand) if t < T54_ARM[1] + 0.1 else (chest.x, chest.y, 0.05), 1.0)
+        if t > T54_ARM[1]:      # 툭 — 움찔, 날개로 부리를 가림
+            fr = ease(lin(t, T54_ARM[1], T54_ARM[1] + 0.12))
+            HB.adele_flip(a, "l", up=40, fwd=95, amt=fr); HB.adele_flip(a, "r", up=40, fwd=95, amt=fr)
+            S.adele_body(lift=hop(t, T54_ARM[1] + 0.1, 0.16, 0.05))
+            S.adele_face("scream")
+        else:
+            S.adele_face({"scared": 1.0})
+    else:
+        u = lin(t, *T54_UP)
+        px, py = vlerp(A54_SIDE, on_chest, ease(u))
+        li = ease(lin(t, T54_LISTEN, T54_LISTEN + 0.22))
+        S.place(a, px, py, lerp(face_dir(-0.75, -1), face_dir(-1, -0.12), li),
+                lerp(0.0, chest.z - 0.02, u) + 0.2 * math.sin(math.pi * min(1, u)))
+        S.adele_face({"shock": 0.5, "shout": 0.6})
+        hh = S.world(h.head)
+        HB.look_at(a, hh, 1.0)
+        # 월세 반은?! 관리비는?! 와이파이 비번은?! — 단어마다 가슴 위에서 쿵쿵 뛰며 날개 번쩍 (점점 높게)
+        for k2, (f0, f1) in enumerate(words):
+            e = beat(t, r0 + f0 * dd, r0 + f1 * dd, 0.08)
+            if e > 0:
+                HB.adele_flip(a, "l", up=80 + 30 * k2, fwd=20, amt=e if k2 != 0 else e * 0.4)
+                HB.adele_flip(a, "r", up=80 + 30 * k2, fwd=20, amt=e if k2 != 1 else e * 0.4)
+            jp = math.sin(math.pi * lin(t, r0 + f0 * dd - 0.2, r0 + f0 * dd + 0.02))
+            if 0 < jp:
+                a.root.location.z += (0.07 + 0.035 * k2) * jp
+            a.root.location.z -= 0.03 * max(0.0, math.sin(math.pi * lin(t, r0 + f0 * dd, r0 + f0 * dd + 0.22)))
+        if t > r0 + 0.65 * dd:
+            HB.look_at(a, CAM54_CHEST.loc, 0.8 * beat(t, r0 + 0.8 * dd, T54_LISTEN, 0.12))
+        # 가슴에 귀를 댄다
+        if li > 0:
+            S.adele_body(tilt=R(56) * li)
+            a.head.rotation_euler = (R(-10) * li, R(-40) * li, R(-55) * li)
+            HB.adele_flip(a, "l", up=30, fwd=-30, amt=li); HB.adele_flip(a, "r", up=30, fwd=-30, amt=li)
+            S.adele_face({"scared": 0.6, "whisper": 0.4}, look=(0.6, 0.3))
+    return chest
+
+
 
 
 def c54_pose(S, t):
@@ -1292,33 +1489,7 @@ def c54_pose(S, t):
                 HB.look_at(a, (H54[0], H54[1], 0.05), ease(lin(t, T54_FALL0, T54_FALL0 + 0.3)))
                 S.adele_body(lift=hop(t, T54_FALL1, 0.18, 0.04))
     else:
-        chest = honey_plank(S, H54, H54_TURN, 1.0)
-        land = (chest.x + 0.14, chest.y + 0.02)
-        u = lin(t, T54_HOP, T54_HOP + 0.3)
-        p = vlerp(A54, land, ease(u))
-        S.place(a, p[0], p[1], face_dir(-1, -0.5), lerp(0.0, chest.z - 0.02, u) + 0.16 * math.sin(math.pi * min(1, u)))
-        if u >= 1:
-            S.adele_body(lift=hop(t, T54_HOP + 0.3, 0.15, -0.02))
-        snake_in_flipper(S, t, 0.5, head_on=False)
-        sh = HB.env(t, S54["e1n055"] - 0.05, E54["e1n055"] + 0.05, fade=0.12)
-        k = math.sin(t * 2 * math.pi * 3)
-        HB.adele_flip(a, "l", up=40 + 25 * k, fwd=60, amt=sh)
-        HB.adele_flip(a, "r", up=40 - 25 * k, fwd=60, amt=sh)
-        S.adele_body(tilt=R(20) * sh + R(5) * k * sh)
-        S.bpy.context.view_layer.update()
-        HB.look_at(a, S.world(h.head), 1.0)
-        S.expr(a, {"shock": 1.0})
-        # 월세 반은?! 관리비는?! 와이파이 비번은?! — 단어마다 점점 높게, 날개 번쩍 번쩍
-        r0 = S54["e1n056"]
-        dd = D("e1n056")
-        for k2, (f0, f1) in enumerate(((0.0, 0.3), (0.33, 0.62), (0.65, 1.0))):
-            e = beat(t, r0 + f0 * dd, r0 + f1 * dd, 0.08)
-            if e > 0:
-                HB.adele_flip(a, "l" if k2 % 2 else "r", up=70 + 30 * k2, fwd=30, amt=e)
-                S.adele_body(lift=(0.015 + 0.015 * k2) * e, tilt=R(-6) * e)
-                S.expr(a, {"angry": 0.5, "shock": 0.5})
-        if t > E54["e1n056"]:
-            HB.look_at(a, CAM54_DOWN.loc, HB.env(t, E54["e1n056"] + 0.05, None, fade=0.12))
+        chest = c54_dead(S, t)
     # ---- 허니
     if t < T54_FALL0:
         S.place(h, H54[0], H54[1], H54_TURN)
@@ -1350,9 +1521,6 @@ def c54_pose(S, t):
         chest = honey_plank(S, H54, H54_TURN, fall, breathe=0.0)
         S.expr(h, "wide")
         h._force_blink = 1.0 if t > T54_FALL1 + 0.4 else None
-    else:
-        S.expr(h, "wide")
-        h._force_blink = 1.0
     if t >= T54_BITE + 0.35:
         S.extra["p2_snake"][1].scale = (0.0005, 0.0005, 0.0005)
 
@@ -1372,72 +1540,138 @@ def c55_geo(S):
     return chest
 
 
+A55 = (1.5, 0.86)                 # 아델이 허니 옆(뒤쪽)에 벌렁 눕는 자리 (발 위치; 머리는 -x 쪽)
+A55_TURN = face_dir(1.0, -0.12)
+T55_OFF = (0.45, 0.82)            # 가슴에서 내려옴
+T55_FLOP = (S55["e1n057"] + 0.62, S55["e1n057"] + 1.0)      # '혼자 못 잔단 말이야' — 옆에 털썩
+T55_UPA = (T55_WAKE + 0.02, T55_WAKE + 0.3)                  # 허니가 벌떡 → 아델 튀어 일어남
+CAM55_LIE = Cam((1.05, -0.4, 1.0), (1.03, 0.74, 0.2), 28)
+CAM55_SNORE = Cam((0.5, -0.22, 0.46), (0.66, 0.5, 0.16), 34)
+CAM55_TWO = Cam((1.84, -0.4, 0.6), (1.36, 0.64, 0.42), 28)
+CAM55_H = Cam((1.55, -0.32, 0.56), (1.25, 0.45, 0.5), 40)
+
+
 def c55_cam(S, t):
-    h = S.honey
-    S.bpy.context.view_layer.update()
-    hp = h.head.matrix_world.translation.copy()
-    ap = S.adele.head.matrix_world.translation.copy()
-    face = Cam((0.88, -0.5, 0.9), (0.9, 0.55, 0.24), 28)   # 허니 대사: 위에서 내려다보는 투샷을 당긴 것 (누운 허니 얼굴 CU 는 읽히지 않음)
-    adele_cu = Cam(tuple(ap + Vector((-0.25, -0.62, 0.05))), tuple(ap + Vector((0, 0, -0.06))), 38)
-    return sched(t, [(0.0, CAM54_DOWN), (S55["e1n058"] - 0.1, face), (S55["e1n060"] - 0.05, adele_cu),
-                     (S55["e1n061"] - 0.05, face), (S55["e1n062"] - 0.1, CAM54_DOWN)])
+    a = S.adele
+    ap = HB.world_matrix(a.head).translation
+    adele_cu = Cam(tuple(ap + Vector((-0.12, -0.7, 0.06))), tuple(ap + Vector((0, 0, 0.0))), 38)
+    hp = HB.world_matrix(S.honey.head).translation
+    CAM55_SNORE = Cam(tuple(hp + Vector((-0.22, -0.4, 0.62))), tuple(hp + Vector((0.03, 0.0, 0.06))), 40)
+    return sched(t, [(0.0, CAM54_LISTEN), (T55_OFF[0] + 0.05, _push(CAM55_LIE, 0.1 * ease(lin(t, 0.5, 2.4)))),
+                     (S55["e1n058"] - 0.12, _push(CAM55_SNORE, 0.12 * ease(lin(t, S55["e1n058"], E55["e1n058"])))),
+                     (T55_WAKE - 0.1, CAM55_TWO),
+                     (S55["e1n060"] - 0.05, adele_cu),
+                     (S55["e1n061"] - 0.05, _push(CAM55_H, 0.12 * ease(lin(t, S55["e1n061"], E55["e1n061"])))),
+                     (S55["e1n062"] - 0.1, _push(CAM55_TWO, 0.08))])
 
 
 def c55_pose(S, t):
     base(S)
     a, h = S.adele, S.honey
+    s58, e58 = S55["e1n058"], E55["e1n058"]
     snore = 0.0
-    if S55["e1n058"] < t < E55["e1n058"]:
-        snore = abs(math.sin((t - S55["e1n058"]) * math.pi / D("e1n058") * 2))
-    chest = honey_plank(S, H54, H54_TURN, 1.0, snore=snore)
+    if s58 - 0.5 < t < T55_WAKE:
+        snore = max(0.0, math.sin((t - s58 + 0.5) * math.pi / 0.85)) ** 2
+    # ---- 허니: 누워 있다가 '잤어'에 관 뚜껑 열리듯 뻣뻣하게 벌떡 (오버슈트)
+    rise = back(lin(t, T55_WAKE, T55_WAKE + 0.24), 2.6)
+    chest = honey_plank(S, H54, H54_TURN, 1.0 - rise, snore=snore * (1 - rise))
     if t < T55_WAKE:
         S.expr(h, "sleepy")
         h._force_blink = 1.0
+        # 다리 경련 + 발가락 꼼지락 (아델이 울 때 뒤에서)
+        tw = wobble(t, 10, 1.0, 6, S55["e1n057"] + 1.25)
+        h.knee_r.rotation_euler.x += R(18) * abs(tw)
+        h.leg_r.rotation_euler.x -= R(8) * abs(tw)
+        S.talk_override(h, 0.25 + 0.55 * snore if t > s58 - 0.5 else 0.0)
+        # 콧방울: 드르렁 동안 부풀었다가 깰 때 퐁
+        bub = ease(lin(t, s58 - 0.35, e58 + 0.2)) * (0.75 + 0.25 * math.sin((t - s58) * 9))
+        snore_bubble(S, bub, pop=lin(t, T55_WAKE - 0.08, T55_WAKE - 0.01))
     else:
         h._force_blink = None
-        S.expr(h, "deadpan" if t > T55_WAKE + 0.25 else "wide")
-        HB.head(h, up=-22, amt=HB.env(t, T55_WAKE + 0.1, None, fade=0.2))
-        HB.shrug(h, 0.6 * beat(t, S55["e1n061"], E55["e1n061"] + 0.1), side="r")
-    # 아델 (가슴 위, 배 쪽)
-    S.place(a, chest.x + 0.14, chest.y + 0.02, cheat_face((chest.x, chest.y), H54, 1.0), chest.z - 0.02)
-    a.root.location.z += 0.03 * snore
-    S.bpy.context.view_layer.update()
-    hh = S.world(h.head)
+        S.expr(h, "wide" if t < T55_WAKE + 0.3 else "deadpan")
+        h.root.rotation_euler.x += R(4) * wobble(t, 5, 1.0, 7, T55_WAKE + 0.24)
+        HB.arms_rest(h, 1.0)
+    # ---- 조약돌: 부리 → 허니 가슴(조의금) → 허니가 일어나며 손에 쥠 → '돌 취소' 아델이 부리로 회수
     peb = S.prop("smallest_pebble", key="p2_smallpeb")
-    place = HB.env(t, T55_PLACE, 0.75, fade=0.25)
-    S.adele_body(tilt=R(38) * place)
-    HB.look_at(a, (chest.x, chest.y - 0.05, chest.z), place)
-    if t < 0.5:
+    if t < 0.4:
         S.show(peb, (0, -0.12, -0.03), (0, 0, 0), parent=a.head, scale=PEB_SC)
-    elif t < T55_GRAB + 0.12:
+    elif t < T55_WAKE:
         S.show(peb, (chest.x - 0.05, chest.y - 0.06, chest.z - 0.005), (0, 0, 0), scale=PEB_SC)
+    elif t < T55_GRAB + 0.12:
+        HB.arm(h, "r", fwd=52, out=6, bend=58, amt=1.0)
+        S.show(peb, (0.0, -0.035, -0.02), (0, 0, 0), parent=h.hand_r, scale=PEB_SC)
+        HB.look_at(h, tuple(HB.world_matrix(h.hand_r).translation), HB.env(t, T55_WAKE + 0.35, S55["e1n060"], fade=0.15) * 0.8)
     else:
+        HB.arm(h, "r", fwd=52, out=6, bend=58, amt=1 - ease(lin(t, T55_GRAB + 0.3, T55_GRAB + 0.6)))
         S.show(peb, (0, -0.12, -0.03), (0, 0, 0), parent=a.head, scale=PEB_SC)
-    # '……펭귄은 혼자 못 잔단 말이야.' 목이 메어 작아짐 — 날개로 얼굴
-    sob = HB.env(t, S55["e1n057"] + 0.2, E55["e1n057"] + 0.2, fade=0.3)
-    HB.adele_flip(a, "l", up=45, fwd=90, amt=sob * 0.85)
-    HB.adele_flip(a, "r", up=45, fwd=90, amt=sob * 0.85)
-    a.head.rotation_euler.x += R(18) * sob
-    S.adele_body(roll=R(3) * math.sin(t * 13) * sob)
-    a.body.scale = (1 - 0.05 * sob, 1 - 0.05 * sob, 1 - 0.07 * sob)
-    S.expr(a, {"sleepy": 0.6, "shock": 0.4})
-    if t > S55["e1n058"]:     # 드르렁 — 고개 홱 허니 쪽
-        HB.look_at(a, hh, ease(lin(t, S55["e1n058"] + 0.1, S55["e1n058"] + 0.3)))
-        S.expr(a, {"deadpan": 1.0})
-    if t > T55_WAKE:
-        S.expr(a, {"shock": 0.6, "angry": 0.4})
-        p = beat(t, S55["e1n060"] - 0.05, E55["e1n060"] + 0.1)
-        HB.adele_pose_point(a, "r", (H54[0] + 0.35, H54[1] - 0.25, 0.05), p, look=False)
-        S.adele_body(tilt=R(10) * p)
-        if t > E55["e1n060"]:
-            S.expr(a, {"angry": 1.0})
-    # 돌 취소 — 부리로 홱 회수 → 팔짱, 건조하게
-    grab = HB.env(t, T55_GRAB - 0.05, T55_GRAB + 0.25, fade=0.08)
-    S.adele_body(tilt=R(40) * grab)
-    if t > T55_GRAB + 0.12:
-        HB.adele_pose_arms_crossed(a, HB.env(t, T55_GRAB + 0.2, None, fade=0.2))
-        S.expr(a, {"deadpan": 1.0})
-        HB.look_at(a, CAM54_DOWN.loc, HB.env(t, E55["e1n062"] - 0.2, None, fade=0.15))
+    if t > T55_WAKE + 0.3:
+        HB.shrug(h, 0.7 * beat(t, S55["e1n061"], E55["e1n061"] + 0.1), side="l")
+        HB.look_at(h, (A55[0], A55[1], 0.55), 0.8 * HB.env(t, S55["e1n060"], None, fade=0.2))
+    # ---- 아델
+    on_chest = (chest.x + 0.14, chest.y + 0.02) if t < T55_WAKE else (0.0, 0.0)
+    if t < T55_OFF[0]:
+        # 가슴에 귀 → 고개 들고 제일 작은 조약돌을 가슴에 올려 줌
+        S.place(a, on_chest[0], on_chest[1], face_dir(-1, -0.12), chest.z - 0.02)
+        li = 1 - ease(lin(t, 0.12, 0.4))
+        S.adele_body(tilt=R(56) * li + R(30) * (1 - li))
+        a.head.rotation_euler = (R(-10) * li, R(-40) * li, R(-55) * li)
+        S.adele_face({"sad": 0.8, "scared": 0.3})
+    elif t < T55_FLOP[0]:
+        u = lin(t, *T55_OFF)
+        px, py = vlerp(on_chest, A55, ease(u))
+        S.place(a, px, py, lerp(face_dir(-1, -0.12), A55_TURN, ease(u)), lerp(chest.z - 0.02, 0.0, u) + 0.1 * math.sin(math.pi * min(1, u)))
+        a.head.rotation_euler.x += R(22) * ease(lin(t, T55_OFF[1], T55_FLOP[0]))       # 고개 푹
+        HB.adele_flip(a, "l", up=8, fwd=0); HB.adele_flip(a, "r", up=8, fwd=0)
+        S.adele_face("sad")
+    elif t < T55_UPA[0]:
+        # 옆에 털썩 누움 (허니와 나란히) — 날개로 얼굴을 가리고 훌쩍
+        fl = lin(t, *T55_FLOP)
+        fall = fl * fl
+        S.place(a, A55[0], A55[1], A55_TURN)
+        a.root.rotation_euler.x = -R(84) * fall
+        a.root.location.z += 0.085 * fall + 0.03 * math.sin(math.pi * lin(t, T55_FLOP[1], T55_FLOP[1] + 0.22)) * (fl >= 1)
+        sob = HB.env(t, T55_FLOP[1], s58 - 0.1, fade=0.25)
+        HB.adele_flip(a, "l", up=45, fwd=95, amt=sob * 0.9)
+        HB.adele_flip(a, "r", up=45, fwd=95, amt=sob * 0.9)
+        S.adele_body(roll=R(4) * math.sin(t * 13) * sob)
+        a.body.scale = (1 - 0.05 * sob, 1 - 0.05 * sob, 1 - 0.07 * sob)
+        S.adele_face("sad", look=(0.0, 0.5))
+        if t > s58 - 0.1:     # 드르렁 — 울다 멈칫, 고개만 허니 쪽으로 스윽
+            lk = ease(lin(t, s58 + 0.05, s58 + 0.35))
+            a.head.rotation_euler.z += R(-70) * lk
+            a.head.rotation_euler.x += R(-18) * lk
+            S.adele_face({"deadpan": 0.9 * lk, "sad": 1 - lk}, look=(-0.8 * lk, 0.0))
+    else:
+        # 허니가 벌떡 → 아델도 용수철처럼 튀어 일어나 깃털 곤두
+        u = lin(t, *T55_UPA)
+        S.place(a, A55[0], A55[1], lerp(A55_TURN, cheat_face(A55, H54, 0.9), ease(lin(t, T55_UPA[0], T55_UPA[1] + 0.2))))
+        a.root.rotation_euler.x = -R(84) * (1 - back(u, 2.2))
+        a.root.location.z += 0.085 * (1 - ease(u)) + hop(t, T55_UPA[0], 0.42, 0.16)
+        pf = (1 - ease(lin(t, T55_UPA[1] + 0.15, S55["e1n060"]))) * ease(u)
+        adele_puff(S, 0.3 * pf, 0.012 * math.sin(t * 70) * pf)
+        HB.adele_flip(a, "l", up=100, fwd=10, amt=pf); HB.adele_flip(a, "r", up=100, fwd=10, amt=pf)
+        HB.look_at(a, (H54[0], H54[1], 0.6), 1.0)
+        S.adele_face({"scream": 1.0} if t < S55["e1n060"] - 0.1 else {"shout": 1.0})
+        # 고무뱀이잖아! — 바닥의 뱀 잔해를 가리키며 발 구름
+        s60, e60 = S55["e1n060"], E55["e1n060"]
+        p = beat(t, s60 - 0.05, e60 + 0.1)
+        HB.adele_pose_point(a, "l", (H54[0] + 0.42, H54[1] - 0.1, 0.02), p, look=False)
+        a.root.location.z += 0.04 * abs(math.sin((t - s60) * math.pi * 3.5)) * p
+        S.adele_body(tilt=R(8) * p)
+        if e60 < t < T55_GRAB:
+            S.adele_face("angry")
+            HB.adele_pose_hands_on_hips(a, HB.env(t, e60 + 0.1, T55_GRAB, fade=0.2))
+        # 돌 취소 — 허니 손의 조약돌을 부리로 홱 회수 → 팔짱, 건조하게
+        grab = HB.env(t, T55_GRAB - 0.08, T55_GRAB + 0.25, fade=0.08)
+        if grab > 0:
+            hp = HB.world_matrix(h.hand_r).translation
+            a.root.location.x += (hp.x + 0.2 - A55[0]) * grab * 0.8
+            a.root.location.y += (hp.y + 0.12 - A55[1]) * grab * 0.8
+            S.adele_body(tilt=R(34) * grab)
+        if t > T55_GRAB + 0.12:
+            HB.adele_pose_arms_crossed(a, HB.env(t, T55_GRAB + 0.2, None, fade=0.2))
+            S.adele_face("deadpan")
+            HB.look_at(a, CAM55_TWO.loc, HB.env(t, E55["e1n062"] - 0.2, None, fade=0.15))
     # 뱀 잔해: 바닥에 떨어진 몸통
     root, hd, _ = snake_dangle(S)
     S.show(root, (H54[0] + 0.42, H54[1] - 0.1, 0.012), (R(90), 0, R(70)))
@@ -1448,14 +1682,17 @@ def c55_pose(S, t):
 L56, S56, E56 = seq([("e1n063", 0.3), ("e1n064", 0.1), ("e1n065", 0.5)])
 C56_DUR = round(E56["e1n065"] + 0.6, 2)
 A56_NEST = (JAR_NEST[0] - 0.19, JAR_NEST[1] - 0.06)
-A56 = (1.48, 1.1)
+A56 = (1.5, 1.4)
 LARRY_SILL = (1.36, 2.8, 0.76)
 GRABS56 = [(S56["e1n063"] + 0.25, S56["e1n063"] + 1.15), (S56["e1n064"] - 0.1, S56["e1n064"] + 0.8),
            (S56["e1n065"] + 0.35, S56["e1n065"] + 1.25)]
 T56_HOP = E56["e1n063"] + 0.02
 T56_WAVE0 = GRABS56[2][1] - 0.05
-CAM56 = Cam((1.22, 0.3, 0.85), (1.62, 1.9, 0.72), 26)
-CAM56_A = Cam((1.3, 0.3, 0.44), (1.6, 1.5, 0.56), 26)
+CAM56 = Cam((1.35, 0.45, 0.82), (1.85, 1.75, 0.62), 30)         # 앞: 아델(왼쪽) / 뒤: 둥지 돌무더기 + 창틈의 손
+CAM56_A = Cam((1.42, 0.62, 0.8), (1.86, 1.75, 0.64), 30)
+CAM56_CU = Cam((1.6, 0.8, 1.12), (1.93, 1.76, 0.7), 30)        # 꿀단지를 돌무더기에 파묻는 클로즈업
+T56_SINK = (0.5, 0.9)
+N_COV = 16
 
 
 def nest(S, take=None, key="p2_nest", loc=NEST):
@@ -1503,7 +1740,10 @@ def larry_reach(S, target, t, grab=0.0, body=LARRY_SILL, crouch=0.55):
 
 
 def c56_cam(S, t):
-    return sched(t, [(0.0, CAM56), (S56["e1n065"] - 0.05, CAM56_A), (T56_WAVE0 - 0.1, CAM56)])
+    return sched(t, [(0.0, _push(CAM56_CU, 0.12 * ease(lin(t, 0.0, T56_HOP)))),
+                     (T56_HOP - 0.05, _push(CAM56, 0.06 * ease(lin(t, T56_HOP, S56["e1n065"])))),
+                     (S56["e1n065"] - 0.05, _push(CAM56_A, 0.1 * ease(lin(t, S56["e1n065"], T56_WAVE0)))),
+                     (T56_WAVE0 - 0.1, CAM56)])
 
 
 def c56_pose(S, t):
@@ -1551,33 +1791,62 @@ def c56_pose(S, t):
             take[i] = hand + _V(((n_ % 3 - 1) * 0.018, (n_ // 3 - 1) * 0.015, 0.012 * (n_ % 2)))
     nest(S, take)
     jar_taken = t > GRABS56[2][0] + 0.45 * (GRABS56[2][1] - GRABS56[2][0])
-    cov = [S.prop("pebble", key=f"p2_cov{i}", seed=500 + i, size=0.045) for i in range(5)]
-    jar_buried = _V((JAR_NEST[0], JAR_NEST[1], NEST[2] - 0.06))
+    cov = [S.prop("pebble", key=f"p2_cov{i}", seed=500 + i, size=0.075) for i in range(N_COV)]
+    jar_buried = _V((JAR_NEST[0], JAR_NEST[1], NEST[2] - 0.035))
+    t_take = GRABS56[2][0] + 0.45 * (GRABS56[2][1] - GRABS56[2][0])
+
+    def cov_home(i):
+        ang = i * 2.4
+        k = N_COV - 1 - i                      # 아래 고리부터 쌓는다
+        rr = 0.0 if k == 0 else (0.035 if k < 4 else (0.06 if k < 9 else 0.078))
+        zz = 0.17 if k == 0 else (0.14 if k < 4 else (0.09 if k < 9 else 0.035))
+        return jar_buried + _V((rr * math.cos(ang), rr * math.sin(ang) * 0.9, zz))
+
     if not jar_taken:
-        sink = ease(lin(t, 0.0, 0.6))
-        jp = (jar_buried + _V((0.0, -0.12, 0.25))).lerp(jar_buried, sink)
-        S.show(jar, tuple(jp), (R(-20) * (1 - sink), 0, 0))
+        # 먼저 카메라에 단지를 번쩍 보여 주고 → 돌무더기 한가운데에 꾹 눌러 박고 → 돌을 하나씩 덮어 봉긋한 무덤
+        sink = ease(lin(t, *T56_SINK))
+        show = _V((JAR_NEST[0] - 0.05, JAR_NEST[1] - 0.14, NEST[2] + 0.3 + 0.02 * math.sin(t * 9)))
+        jp = show.lerp(jar_buried, sink)
+        jp.z -= 0.012 * hop(t, T56_SINK[1], 0.12, 1.0)
+        S.show(jar, tuple(jp), (R(-14) * (1 - sink), 0, R(20)))
         for i, c in enumerate(cov):
-            dl = 0.6 + 0.09 * i
-            u = ease(lin(t, dl, dl + 0.18))
-            ang = i * 1.1
-            rr = 0.0 if i == 0 else 0.032
-            p1 = jar_buried + _V((rr * math.cos(ang), rr * math.sin(ang), 0.115 + 0.01 * (i % 2)))
+            dl = T56_SINK[1] + 0.03 + 0.05 * i
+            u = lin(t, dl, dl + 0.2)
+            p1 = cov_home(i)
             if u > 0:
-                S.show(c, tuple((p1 + _V((0, -0.15, 0.1))).lerp(p1, u)), (0.3 * i, 0.2, i))
-    elif vis:
-        S.show(jar, tuple(hand + _V((0, 0, -0.07))), (R(15), 0, 0))
+                p0 = p1 + _V((-0.14, -0.1, 0.16))
+                q = p0.lerp(p1, ease(u))
+                q.z += 0.07 * math.sin(math.pi * min(1.0, u))
+                S.show(c, tuple(q), (0.3 * i, 0.2, i))
+    else:
+        if vis:
+            S.show(jar, tuple(hand + _V((0, 0, -0.07))), (R(15), 0, 0))
+        # 단지가 쏙 빠지면서 돌무덤이 와르르 무너져 굴러떨어진다
+        dtj = t - t_take
         for i, c in enumerate(cov):
-            S.show(c, tuple(hand + _V((0.01 * (i % 4) - 0.015, 0.01 * (i // 4), 0.03))), (0.3 * i, 0.2, i))
+            p1 = cov_home(i)
+            ang = i * 2.4 + 0.5
+            d = _V((math.cos(ang), -abs(math.sin(ang)) - 0.3, 0)).normalized()
+            dd_ = max(0.0, dtj - 0.015 * (N_COV - 1 - i))
+            q = p1 + d * (0.42 * dd_ * (1.0 + 0.2 * (i % 3)))
+            q.z = p1.z + 0.7 * dd_ - 4.9 * dd_ * dd_
+            edge = q.y < 1.5 or q.x < 1.83
+            floor = 0.02 if edge else NEST[2] + 0.015
+            if q.z < floor:
+                q.z = floor + 0.03 * abs(math.sin(dd_ * 16)) * math.exp(-dd_ * 4)
+            S.show(c, tuple(q), (0.3 * i + 9 * dd_, 0.2 + 7 * dd_, i))
     # ---- 아델: 둥지 위에서 파묻고 톡톡 '최종 단계! 돌 속에 꿀!' → 폴짝 내려와 카메라에 '완벽한 보안이야—'
     turn_cam = face_dir(CAM56.loc[0] - A56[0], CAM56.loc[1] - A56[1])
     if t < T56_HOP:
         S.place(a, *A56_NEST, face_dir(0.6, -1.0), NEST[2])
-        push = ease(lin(t, 0.0, 0.25)) * (1 - ease(lin(t, 0.55, 0.8)))
-        tap = max(0.0, math.sin(t * 2 * math.pi * 4)) * (0.8 < t < T56_HOP - 0.1)
-        S.adele_body(tilt=R(30) * push + R(8) * tap)
+        push = ease(lin(t, T56_SINK[0] - 0.1, T56_SINK[0] + 0.25)) * (1 - ease(lin(t, T56_SINK[1], T56_SINK[1] + 0.25)))
+        tap = max(0.0, math.sin(t * 2 * math.pi * 4)) * (T56_SINK[1] + 0.1 < t < T56_HOP - 0.1)
+        pres = 1 - ease(lin(t, T56_SINK[0] - 0.15, T56_SINK[0] + 0.05))       # 단지를 번쩍 들어 보임
+        S.adele_body(tilt=R(30) * push + R(10) * tap - R(6) * pres)
         HB.adele_flip(a, "l", up=30 + 25 * tap, fwd=50, amt=max(push, tap))
         HB.adele_flip(a, "r", up=30 + 25 * tap, fwd=50, amt=max(push, tap))
+        HB.adele_flip(a, "l", up=60, fwd=80, amt=pres)
+        HB.adele_flip(a, "r", up=60, fwd=80, amt=pres)
         # '최종 단계!' 날개 번쩍
         fin = beat(t, S56["e1n063"], S56["e1n063"] + 0.6, 0.1)
         HB.adele_flip(a, "r", up=140, fwd=10, amt=fin)
@@ -1628,7 +1897,9 @@ CAM57_HCU = Cam((1.44, 0.48, 0.5), (1.7, 1.02, 0.47), 48)
 def c57_cam(S, t):
     s = S57
     plan = [(0.0, CAM57_TWO), (s["e1n067"] - 0.05, CAM57_A), (s["e1n069"] - 0.05, CAM57_H),
-            (E57["e1n069"] + 0.05, CAM57_TWO), (s["e1n070"] - 0.05, CAM57_H), (E57["e1n070"] + 0.05, CAM57_A),
+            (E57["e1n069"] + 0.05, CAM57_TWO),
+            (s["e1n070"] - 0.25, _push(CAM57_H, 0.12 + 0.2 * ease(lin(t, s["e1n070"] - 0.25, E57["e1n070"])))),   # ……아직. 푸시인
+            (E57["e1n070"] + 0.05, CAM57_A),
             (s["e1n071"] - 0.05, CAM57_TWO), (s["e1n072"] - 0.05, CAM57_A), (s["e1n073"] - 0.05, "push")]
     c = sched(t, plan)
     if c == "push":
@@ -1728,8 +1999,11 @@ CAM58_A = Cam((0.98, 0.98, 0.52), (0.7, 1.62, 0.42), 36)
 
 
 def c58_cam(S, t):
-    return sched(t, [(0.0, CAM58), (S58["e1n074"] + 0.25, CAM58_A), (S58["e1n075"] - 0.05, CAM58_H),
-                     (T58_DIVE - 0.05, CAM58)])
+    sh = 0.018 * math.sin(t * 65) * math.exp(-(t - T58_DIVE - 0.12) * 7) * (t > T58_DIVE + 0.12)     # 벽 뚫는 순간 흔들
+    wide = Cam((CAM58.loc[0], CAM58.loc[1] + 0.25, CAM58.loc[2] + sh), (CAM58.target[0] + sh, CAM58.target[1], CAM58.target[2]), 30)
+    return sched(t, [(0.0, CAM58), (S58["e1n074"] + 0.25, CAM58_A),
+                     (S58["e1n075"] - 0.05, _push(CAM58_H, 0.15 * ease(lin(t, S58["e1n075"], T58_DIVE)))),
+                     (T58_DIVE - 0.22, wide)])
 
 
 def c58_pose(S, t):
@@ -1755,12 +2029,19 @@ def c58_pose(S, t):
                 p = Vector((sx * 0.075, -d + 0.035 * math.sin(ph), 0.2 + 0.1 * max(0.0, math.cos(ph))))
                 HB.reach(h, s, mh_inv @ p, pole=(0.6, 1.0, 0.0), amt=dg)
             h.root.rotation_euler.y = R(4) * math.sin(t * 2 * math.pi * 1.7) * dg
+        # 예비동작: 돌진 직전 몸을 뒤로 당겨 웅크림 (용수철)
+        wind = ease(lin(t, T58_DIVE - 0.24, T58_DIVE - 0.04))
+        if wind > 0:
+            h.root.location.y -= 0.1 * wind
+            HB.dig(h, 0.8 * wind, t, hz=0.0)
+            h.hips.scale = (1 + 0.08 * wind, 1 - 0.1 * wind, 1 - 0.06 * wind)
         if tb > 0:
             HB.look_at(h, a_head, tb)
             HB.point(h, "r", (H58[0], BACK_Y, 0.25), beat(t, S58["e1n075"] + 0.1, E58["e1n075"]) * 0.8, look=False)
     else:
-        u = back(lin(t, T58_DIVE, T58_DIVE + 0.35), 1.4)
+        u = back(lin(t, T58_DIVE, T58_DIVE + 0.3), 2.2)
         y = lerp(H58[1] + 0.03, 2.47, u)
+        h.hips.scale = (1 - 0.08 * hop(t, T58_DIVE, 0.2, 1.0), 1 + 0.18 * hop(t, T58_DIVE, 0.2, 1.0), 1)   # 돌진 스트레치
         wig = math.sin((t - T58_DIVE) * 2 * math.pi * 3.0) * (1 if t > T58_DIVE + 0.4 else 0)
         S.place(h, H58[0] + 0.012 * wig, y, math.pi)
         HB.dig(h, 1.0, t, hz=4.0)
@@ -2028,12 +2309,21 @@ def jp_hit():
     return Vector((NEST_FE[0] - 0.08, NEST_FE[1], 0)) + fw * 0.05
 
 
+CAM60_SLIDE = Cam((0.15, 3.82, 0.72), (1.55, 3.2, 0.2), 24)       # 아델 뒤에서: 멀어지는 아델(도플러) + 정면의 래리
+CAM60_PILE = Cam((2.4, 3.82, 1.02), (1.8, 3.3, 0.36), 32)         # 위에서 3/4: 허니(단지) · 아델 · 뻗은 래리 세 얼굴
+
+
 def c60_cam(S, t):
+    if t > T60_LOOM0 - 0.15:
+        return _push(CAM60_PILE, 0.14 * ease(lin(t, T60_LOOM0, C60_DUR)))
     if t > S60["e1n084"] - 0.1:
-        return CAM60_LOW
-    ax = min(S.adele.root.location.x, P_HIT[0])      # 아델을 따라가는 트래킹 (앞쪽 래리가 보이게 앞을 봄)
-    sh = 0.012 * math.sin(t * 70) * math.exp(-(t - T60_HIT) * 7) * (t > T60_HIT)
-    return Cam((ax - 0.15, 3.8, 0.56 + sh), (ax + 0.38 + sh, 3.15, 0.26), 20)
+        # 뻗은 래리 싱글 (얼굴에 조약돌, 누운 채 장사) — 뒤로 허니가 단지를 주우러 지나감
+        hp = HB.world_matrix(S.larry.head).translation
+        return Cam((2.42, 3.82, 0.9), (hp.x, hp.y - 0.05, hp.z + 0.02), 46)
+    sh = 0.02 * math.sin(t * 70) * math.exp(-(t - T60_HIT) * 7) * (t > T60_HIT)
+    k = ease(lin(t, T60_FLOP, T60_HIT))         # 미끄러지는 아델을 따라 살짝 밀고 들어감
+    c = _push(CAM60_SLIDE, 0.3 * k)
+    return Cam((c.loc[0], c.loc[1], c.loc[2] + sh), (c.target[0] + sh, c.target[1], c.target[2]), c.lens)
 
 
 def c60_pose(S, t):
@@ -2051,7 +2341,8 @@ def c60_pose(S, t):
         u = lin(t, T60_SLIP, T60_FLOP)
         p = vlerp(P_SLIP, (P_SLIP[0] + 0.1, P_SLIP[1] + 0.01), u)
         S.place(a, p[0], p[1], fx, FE_TOP)
-        S.adele_body(tilt=R(-40) * math.sin(math.pi * u), lift=0.1 * math.sin(math.pi * u))
+        S.adele_body(tilt=R(-48) * math.sin(math.pi * u), lift=0.14 * math.sin(math.pi * u))
+        a.body.scale = (1 - 0.08 * math.sin(math.pi * u), 1 - 0.08 * math.sin(math.pi * u), 1 + 0.12 * math.sin(math.pi * u))
         adele_flips(a, 80 + 30 * math.sin(t * 40), 80 + 30 * math.sin(t * 40 + 1))
         S.expr(a, {"shock": 1.0})
     else:
@@ -2068,6 +2359,12 @@ def c60_pose(S, t):
                      roll=R(4) * math.sin(t * 20) * (t < T60_HIT))
         flap = 30 * math.sin(t * 2 * math.pi * 4) * (t < T60_HIT)
         adele_flips(a, 12 + flap, 12 - flap, 70, 70)
+        # 스쿼시 & 스트레치: 배로 철퍼덕(납작) → 미끄러지는 동안 길쭉 → 부딪히는 순간 찌부 → 출렁
+        sq = hop(t, T60_FLOP + 0.06, 0.2, 1.0)
+        st_ = ease(lin(t, T60_FLOP + 0.2, T60_FLOP + 0.5)) * (t < T60_HIT)
+        hit = hop(t, T60_HIT - 0.02, 0.22, 1.0) - 0.5 * hop(t, T60_HIT + 0.2, 0.25, 1.0)
+        a.body.scale = (1 + 0.16 * sq - 0.05 * st_ + 0.2 * hit, 1 + 0.16 * sq - 0.05 * st_ + 0.2 * hit,
+                        1 - 0.2 * sq + 0.1 * st_ - 0.25 * hit)
         a.head.rotation_euler = (R(-50), 0, 0)
         S.expr(a, {"shock": 1.0} if t < T60_HIT else {"wide": 0.6, "shock": 0.4})
         if t > T60_HIT + 0.8:
@@ -2347,8 +2644,16 @@ C64_DUR = round(E64["e1n096"] + 0.3, 2)
 CAM64_CU = Cam((-0.92, 0.66, 1.04), (-1.06, 1.6, 0.86), 34, 4.0, (-1.06, 1.6, 0.9))
 
 
+CAM64_H = Cam((-0.86, 0.78, 0.96), (-0.5, 1.5, 0.8), 40)          # 다큐 클로즈업: 선물(조약돌)을 씹는 허니
+CAM64_M = Cam((-0.95, 0.55, 1.0), (-1.04, 1.6, 0.88), 32)         # 아델 미디엄 (두리번이 몸 전체로 읽히게)
+T64_CUT_A = 1.95      # 허니 → 아델
+T64_UP = (3.05, 3.45)
+
+
 def c64_cam(S, t):
-    return sched(t, [(0.0, CAM64_CU), (S64["e1n096"] - 0.05, CAM63_TWO)])
+    return sched(t, [(0.0, _push(CAM64_H, 0.22 * ease(lin(t, 0.0, T64_CUT_A)))),
+                     (T64_CUT_A, _push(CAM64_M, 0.14 * ease(lin(t, T64_CUT_A, S64["e1n095"])))),
+                     (S64["e1n095"] - 0.05, CAM64_CU), (S64["e1n096"] - 0.05, CAM63_TWO)])
 
 
 def c64_pose(S, t):
@@ -2358,15 +2663,35 @@ def c64_pose(S, t):
     contract_on_table(S, clause4=True, stamp=True)
     h, a = S.honey, S.adele
     couch_honey(S, t, chew_=True)
-    HB.look_at(h, (A_SEAT[0], A_SEAT[1], COUCH_Z + 0.5), 0.6)
+    HB.look_at(h, (A_SEAT[0], A_SEAT[1], COUCH_Z + 0.5), 0.6 * ease(lin(t, T64_CUT_A - 0.3, T64_CUT_A + 0.3)))
+    if t < T64_CUT_A + 0.2:
+        # 자연 다큐 클로즈업: 선물로 받은 조약돌을 오독오독 — 머리 전체로 씹고, 꿀꺽, 발톱을 핥는다
+        cw = math.sin(t * 2 * math.pi * 2.5)
+        gulp = hop(t, 1.25, 0.3, 1.0)
+        S.talk_override(h, 0.15 + 0.55 * abs(cw) * (1 - lin(t, 1.15, 1.3)))
+        h.neck.rotation_euler.x += R(5) * cw * (t < 1.2) + R(14) * gulp
+        h.neck.rotation_euler.y += R(4) * math.sin(t * 2 * math.pi * 1.25)
+        h.neck.scale = (1 + 0.04 * abs(cw) * (t < 1.2), 1, 1 - 0.02 * abs(cw))
+        lick = HB.env(t, 1.45, T64_CUT_A + 0.2, fade=0.2)
+        HB.reach(h, "r", (0.03, -0.14, 0.38), pole=(1.0, 0.2, -0.8), amt=lick)
+        HB.look_at(h, CAM64_H.loc, 0.35)
+        S.expr(h, {"deadpan": 0.7, "smug": 0.3})
+        HB.face_light(h, 1.6)
     couch_adele(S, x_off=0.06)
     s, e = S64, E64
-    # 내레이션: 두리번 → 천장 노려봄
-    scan = math.sin((t - 0.6) * 2 * math.pi * 0.7) * (1 - ease(lin(t, 2.2, 2.5))) * (t > 0.6)
-    a.head.rotation_euler.z = R(40) * scan
-    S.expr(a, {"wide": 1.0})
-    up = ease(lin(t, 2.4, 2.8))
-    if t > 2.4:
+    # 내레이션: (허니 컷 뒤) 아델이 천천히 두리번 — 몸째로 왼쪽, 오른쪽, 소파 뒤 → 천장을 노려봄
+    sc = ease(lin(t, T64_CUT_A - 0.25, T64_CUT_A + 0.15)) * (1 - ease(lin(t, T64_UP[0] - 0.1, T64_UP[1])))
+    scan = math.sin((t - T64_CUT_A + 0.1) * 2 * math.pi * 0.8) * sc
+    a.head.rotation_euler.z = R(48) * scan
+    a.root.rotation_euler.z += R(24) * scan
+    S.adele_body(roll=R(-5) * scan, tilt=R(-5) * sc)
+    HB.adele_flip(a, "l", up=22 + 10 * max(0.0, scan), fwd=10, amt=sc)
+    HB.adele_flip(a, "r", up=22 + 10 * max(0.0, -scan), fwd=10, amt=sc)
+    S.look((0.8 * scan, 0.25 * sc))
+    S.expr(a, {"wide": 0.5, "scared": 0.5})
+    up = ease(lin(t, *T64_UP))
+    if t > T64_UP[0]:
+        S.look((0.0, 0.9 * up))
         a.head.rotation_euler.x = lerp(0, R(-48), up)
         a.head.rotation_euler.z = lerp(a.head.rotation_euler.z, R(-10), up)
         S.expr(a, {"wide": 1 - up, "angry": up})
@@ -2410,10 +2735,14 @@ T66_PLANT0, T66_PLANT1 = T66_FART + 0.15, E66["e1n101"] + 0.05
 T66_FLOP = S66["e1n103"] + 0.45
 C66_DUR = round(max(E66["e1n103"] + 0.35, T66_FLOP + 0.9), 2)
 NEST_COUCH = (-1.08, 1.64, COUCH_Z - 0.03)
-CAM66_TWO = Cam((-0.8, -0.05, 0.96), (-0.8, 1.55, 0.8), 32, 5.6, (-0.75, 1.55, 0.8))
-CAM66_PLANT = Cam((0.78, 2.12, 0.95), (PLANT_POS[0], PLANT_POS[1], PLANT_POS[2] + 0.05), 45, 2.8,
-                  (PLANT_POS[0], PLANT_POS[1], PLANT_POS[2] + 0.05))
-CAM66_A = Cam((-0.6, 0.75, 0.95), (-0.88, 1.6, 0.82), 36)
+CAM66_TWO = Cam((-0.8, 0.02, 0.96), (-0.8, 1.55, 0.78), 32, 5.6, (-0.75, 1.55, 0.8))
+PLANT66 = (-0.6, 0.92, TABLE_Z + 0.09)          # 화분: 소파 앞 커피 테이블 위 — 투샷 안에서 시드는 게 보인다
+CAM66_PLANT = Cam((-0.47, 0.42, 0.58), (PLANT66[0] - 0.03, PLANT66[1], PLANT66[2] + 0.07), 34, 4.0,
+                  (PLANT66[0], PLANT66[1], PLANT66[2] + 0.06))
+CAM66_A = Cam((-0.7, 0.62, 0.98), (-0.7, 1.58, 0.82), 34)       # 기대 앉은 둘 (타이트 투샷)
+A_ARM = (-1.3, 1.6)                              # 냄새를 피해 달아난 소파 반대쪽 팔걸이 옆
+T66_STINK0 = S66["e1n100"] + 0.5 * D("e1n100")    # '점점 더?' — 냄새가 피어오르기 시작
+T66_SCOOT = (E66["e1n101"] + 0.12, E66["e1n101"] + 1.0)
 
 
 def own_sill_plant(S, on):
@@ -2424,8 +2753,10 @@ def own_sill_plant(S, on):
 
 
 def c66_cam(S, t):
-    return sched(t, [(0.0, CAM66_TWO), (S66["e1n100"] - 0.05, CAM66_A), (T66_PLANT0, CAM66_PLANT),
-                     (T66_PLANT1, CAM66_TWO)])
+    return sched(t, [(0.0, _push(CAM66_TWO, 0.1 * ease(lin(t, 0.0, S66["e1n100"])))),
+                     (S66["e1n100"] - 0.05, _push(CAM66_A, 0.1 * ease(lin(t, S66["e1n100"], T66_PLANT0)))),
+                     (T66_PLANT0, CAM66_PLANT),
+                     (T66_PLANT1, Cam((-0.9, -0.25, 0.96), (-0.9, 1.55, 0.78), 32))])
 
 
 def honey_sleep(S, t, eyes=1.0):
@@ -2465,57 +2796,67 @@ def c66_pose(S, t):
         hook = ease(lin(t, T66_PULL - 0.25, T66_PULL))
         S.bpy.context.view_layer.update()
         ab = a.body.matrix_world.translation
-        if t < T66_FLOP:
+        if t < T66_SCOOT[0]:
             reach_world(h, "l", (ab.x + 0.02, ab.y + 0.07, ab.z + 0.2), amt=hook, pole=(1.0, 0.6, 0.2))
-        else:
-            reach_world(h, "l", (A_SNUG[0] + 0.05, A_SNUG[1], COUCH_Z + 0.04), amt=0.7, pole=(1.0, 0.6, 0.2))
         HB.head(h, up=-12, roll=-24, turn=-25, amt=hook)
+    # ---- 붙어 앉기 → 따뜻해 → 점점 더? → 냄새 → 화분 → 반대쪽 팔걸이로 도망 → 혼자 잘게
+    rear = (HONEY_SEAT[0] - 0.05, HONEY_SEAT[1] - 0.04, COUCH_Z + 0.02)
+    st = ease(lin(t, T66_STINK0, T66_FART)) * 0.45 + 0.55 * back(lin(t, T66_FART, T66_FART + 0.35), 1.4)
+    if t > T66_STINK0:
+        stink_lines(S, rear, st, t, cols=4, per=6, height=0.8, width=0.46, size=1.0 + 0.2 * (t > T66_FART))
+        h.root.location.z += 0.014 * hop(t, T66_FART, 0.2, 1.0)
+    scoot = lin(t, *T66_SCOOT)
+    ax = lerp(A_SNUG[0], A_ARM[0], ease(scoot))
     if T66_PULL < t < T66_FLOP:
-        S.expr(a, {"shock": 1 - ease(lin(t, T66_PULL + 0.2, T66_PULL + 0.5)), "smug": ease(lin(t, T66_PULL + 0.2, T66_PULL + 0.5))})
-        S.adele_body(roll=R(-10) * hop(t, T66_PULL, 0.3, 1.0))
-        if t > T66_PULL + 0.4:
-            a._force_blink = 0.85
-            a.head.rotation_euler.y += R(14)
-            HB.adele_flip(a, "l", up=6, fwd=20)
-            HB.adele_flip(a, "r", up=6, fwd=20)
-        # ……따뜻해. ……점점 더? — 행복 → 의심 (눈 뜨고 두리번)
-        doubt = HB.env(t, S66["e1n100"] + 0.55 * D("e1n100"), None, fade=0.2)
-        if doubt > 0:
-            a._force_blink = None
-            S.expr(a, {"wide": doubt, "smug": 1 - doubt})
-            a.head.rotation_euler.z += R(15) * math.sin((t - S66["e1n100"]) * 3) * doubt
-    if t > T66_FART:
-        u = ease(lin(t, T66_FART, T66_FART + 1.1))
-        rear = (HONEY_SEAT[0] + 0.05, HONEY_SEAT[1] + 0.1, COUCH_Z + 0.06)
-        stink_cloud(S, (rear[0] - 0.15 * u, rear[1] - 0.05, rear[2] + 0.1 * u), u, t, spread=0.34, rise=0.18,
-                    density=6.0, size=1.7)
-        h.root.location.z += 0.012 * hop(t, T66_FART, 0.2, 1.0)
-        if t < T66_FLOP:
-            S.expr(a, {"wide": 1.0})
-            hold_ = 0.04 * ease(lin(t, T66_FART, T66_FART + 0.4))
-            a.body.scale = (1 + hold_, 1 + hold_, 1 + hold_ * 0.5)
-            S.place(a, A_SNUG[0] + 0.006 * math.sin(t * 2 * math.pi * 9), A_SNUG[1], at, COUCH_Z - 0.02)
-            HB.look_at(a, CAM66_TWO.loc, HB.env(t, S66["e1n101"] + 0.1, None, fade=0.2) * 0.8)
-            if t > S66["e1n102"]:
-                S.expr(a, {"deadpan": 0.6, "wide": 0.4})
-                HB.look_at(a, hh, beat(t, S66["e1n102"], E66["e1n102"]))
-    # 화분 (창틀): 저속촬영처럼 시듦
-    q = math.floor(max(0.0, t - T66_PLANT0) * 8) / 8
-    plant_state(S, ease(lin(q, 0.05, T66_PLANT1 - T66_PLANT0 - 0.1)) if t > T66_PLANT0 else 0.0)
-    if t > T66_PLANT0 - 0.1:
-        stink_cloud(S, (PLANT_POS[0] - 0.1, PLANT_POS[1] - 0.12, PLANT_POS[2] + 0.02),
-                    0.6 + 0.4 * ease(lin(t, T66_PLANT0, T66_PLANT1)), t, spread=0.2, rise=0.06, density=2.0)
+        calm = ease(lin(t, T66_PULL + 0.2, T66_PULL + 0.5))
+        lean = calm * (1 - ease(lin(t, T66_FART - 0.1, T66_FART + 0.15)))
+        S.place(a, ax + 0.006 * math.sin(t * 2 * math.pi * 9) * (T66_FART < t < T66_SCOOT[0]), A_SNUG[1], at,
+                COUCH_Z - 0.02 + 0.05 * abs(math.sin(scoot * math.pi * 3)) * (0 < scoot < 1))
+        S.adele_body(roll=R(-10) * hop(t, T66_PULL, 0.3, 1.0) - R(16) * lean)      # 허니 어깨에 폭 기댐
+        a.head.rotation_euler.y -= R(16) * lean
+        HB.adele_flip(a, "l", up=6, fwd=20); HB.adele_flip(a, "r", up=6, fwd=20)
+        doubt = HB.env(t, T66_STINK0, None, fade=0.25)
+        if t < T66_STINK0:
+            S.adele_face({"shock": 1 - calm, "happy": calm}, lid=0.85 * calm)
+        elif t < T66_FART:
+            # 점점 더? — 한쪽 눈부터 뜨고, 눈동자만 허니 쪽으로 스윽
+            S.adele_face({"happy": 1 - doubt, "scared": 0.6 * doubt, "wide": 0.4 * doubt}, look=(0.9 * doubt, -0.2 * doubt))
+        else:
+            # 냄새 직격: 눈이 왕방울, 깃털 곤두, 숨 참고(볼 빵빵) 눈물 그렁그렁
+            k = ease(lin(t, T66_FART, T66_FART + 0.25))
+            S.adele_face({"scream": 0.75, "scared": 0.4}, jaw=0.0, look=(0.5 * (1 - scoot), 0.0), crest=1.0)
+            hold_ = 0.07 * k
+            a.body.scale = (1 + hold_, 1 + hold_, 1 + hold_ * 0.4)
+            a.head.scale = (1 + 0.06 * k, 1 + 0.06 * k, 1.0)
+            S.adele_body(roll=R(14) * k * (1 - scoot), lift=0.0)      # 허니 반대쪽으로 몸이 휜다
+            HB.adele_flip(a, "l", up=30, fwd=95, amt=k * (1 - 0.5 * scoot))       # 날개로 콧구멍(부리)을 막음
+            HB.adele_flip(a, "r", up=30, fwd=95, amt=k * (1 - 0.5 * scoot))
+            adele_tears(S, ease(lin(t, T66_FART + 0.15, T66_PLANT1 + 0.6)), t)
+            S.talk_override(a, 0.0 if not (S66["e1n101"] < t < E66["e1n101"]) else 0.12)
+            HB.look_at(a, (PLANT66[0], PLANT66[1], PLANT66[2] + 0.1), beat(t, S66["e1n101"] - 0.1, E66["e1n101"]) * 0.8)
+            if scoot > 0:       # 엉덩이로 총총 — 반대쪽 팔걸이까지 (허니 팔은 툭 떨어짐)
+                HB.look_at(a, hh, 0.9 * (1 - ease(lin(t, T66_SCOOT[1], T66_SCOOT[1] + 0.3))))
+            if t > T66_SCOOT[1]:
+                S.adele_face({"deadpan": 0.7, "sad": 0.3})
+                HB.look_at(a, CAM66_TWO.loc, 0.6 * HB.env(t, T66_SCOOT[1] + 0.2, None, fade=0.2))
+    if t > T66_SCOOT[0]:        # 허니의 감았던 팔은 방석으로 툭
+        dr = ease(lin(t, T66_SCOOT[0], T66_SCOOT[0] + 0.25))
+        HB.arm(h, "l", fwd=10, out=24, bend=20, amt=dr)
+    HB.face_light(h, 1.5)
+    # 화분 (커피 테이블): 냄새 선이 닿자 저속촬영처럼 시든다 — 투샷에서도, 인서트에서도 보임
+    q = math.floor(max(0.0, t - T66_PLANT0) * 10) / 10
+    plant_state(S, ease(lin(q, 0.0, 0.75)) if t > T66_PLANT0 else 0.0, loc=PLANT66)
     # 배로 철퍼덕 → 방석 위를 쭈욱 → 팔걸이 넘어 화면 밖
     if t >= T66_FLOP:
         flop = back(lin(t, T66_FLOP, T66_FLOP + 0.2), 1.2)
         s_ = ease(lin(t, T66_FLOP + 0.15, T66_FLOP + 0.95)) ** 1.6
-        px = lerp(A_SNUG[0], -2.3, s_)
+        px = lerp(A_ARM[0], -2.5, s_)
         z = COUCH_Z - 0.02 + 0.22 * ease(lin(px, -1.6, -1.8)) * (1 if px < -1.6 else 0)
         S.place(a, px, A_SNUG[1], face_dir(-1, 0), z)
         S.adele_body(tilt=R(86) * flop, lift=0.125 * flop)
         adele_flips(a, 12, 12, 70, 70)
         a.head.rotation_euler = (R(-45), 0, 0)
-        S.expr(a, {"deadpan": 1.0})
+        S.adele_face("deadpan")
 
 
 # ================================================================ c67 벽 구멍 — 방향제 3달러! ~ ……공짜.
@@ -2543,8 +2884,8 @@ def c67_pose(S, t):
     base(S, window=0.0)
     hole(S)
     debris_room(S)
-    own_sill_plant(S, True)
-    plant_state(S, 1.0)
+    own_sill_plant(S, False)
+    plant_state(S, 1.0, loc=PLANT66)
     fill_light(S, (HOLE_X + 0.15, 1.85, 0.75), (HOLE_X, 2.5, 0.3), 40, 0.8, color=(1.0, 0.75, 0.5))
     fill_light(S, (-1.0, 0.9, 1.1), (-1.0, 1.65, 0.55), 18, 0.9, color=(1.0, 0.72, 0.45), key="p2_fill2")
     ceiling_thump(S, t, T67_THUMP, amp=0.012)
