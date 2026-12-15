@@ -31,6 +31,8 @@ C = {
     "owner":    dict(f0=170, k=1.2, path="uau", fs=1.05, tilt=0.72, noise=0.03, rough=0.05, am=0, lp=1800, g=1.15, vib=0.015),
     "narrator": dict(f0=92, k=0.8, path="ooo", fs=0.95, tilt=0.8, noise=0.02, rough=0.0, am=0, lp=2200, g=1.1, vib=0.012),
 }
+C["turkey"] = dict(f0=330, k=1.2, path="oao", fs=1.1, tilt=0.6, noise=0.06, rough=0.3, am=13, lp=6000, g=1.0, vib=0.0)
+REMAP = {(2, "dorothy"): "owner", (3, "dorothy"): "turkey"}
 LOUD = {"shout", "scream", "angry", "panic", "excited", "scared", "shock", "wide"}
 
 
@@ -146,7 +148,7 @@ def run(ep):
         if not os.path.exists(p): print("missing", p); continue
         y, sr = sf.read(p)
         if y.ndim > 1: y = y.mean(1)
-        z = synth(y, sr, ln["speaker"], ln.get("emotion", ""), seed=i)
+        z = synth(y, sr, REMAP.get((ep, ln["speaker"]), ln["speaker"]), ln.get("emotion", ""), seed=i)
         z = np.clip(np.nan_to_num(z), -0.99, 0.99)
         sf.write(os.path.join(dst, ln["id"] + ".wav"), z, sr)
     print("ep", ep, len(L), "lines")

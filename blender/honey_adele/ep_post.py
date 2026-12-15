@@ -377,7 +377,9 @@ def main():
     for ln in tl["lines"]:
         sp = ln["speaker"]; c = col.get(sp, "&H00FFFFFF")
         t0 = ln["start"]; t1 = t0 + max(ln["dur"], 1.1) + 0.15
-        ass.append(f"Dialogue: 0,{ts(t0)},{ts(t1)},Sub,,0,0,0,,{{\\fs44\\c{c}}}{nm.get(sp, sp)}\\N{{\\fs62\\c&H00FFFFFF}}{ln['text']}")
+        import subs_fix
+        who = subs_fix.name(ep, sp, nm.get(sp, sp)); txt = subs_fix.TEXT.get(ln["id"], ln["text"])
+        ass.append(f"Dialogue: 0,{ts(t0)},{ts(t1)},Sub,,0,0,0,,{{\\fs44\\c{c}}}{who}\\N{{\\fs62\\c&H00FFFFFF}}{txt}")
     open(f"{B}/subs.ass", "w").write("\n".join(ass) + "\n")
 
     # ---- 영상: 컷별 프레임 → 연속 시퀀스 (on twos 채우기) + 타이틀
