@@ -39,7 +39,7 @@ jobs:
         if: matrix.engine == 'xtts'
         run: |
           pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q "coqui-tts[ko]" || pip install -q coqui-tts hangul-romanize
+          pip install -q "coqui-tts[ko]" six || pip install -q coqui-tts hangul-romanize six
           python gen_xtts.py
       - name: cosyvoice
         if: matrix.engine == 'cosy3' || matrix.engine == 'cosy2'
