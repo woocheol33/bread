@@ -1,0 +1,69 @@
+{
+ "engine": "fish",
+ "settings": {
+  "model": "fish-speech-1.5",
+  "clone_refs": "edge-tts synthetic per-character refs",
+  "emotion_tags": "none (v1.5 has no tags)",
+  "temperature": {
+   "adele": 0.85,
+   "honey": 0.7,
+   "larry": 0.8,
+   "sarko": 0.8,
+   "narrator": 0.7
+  },
+  "top_p": 0.8,
+  "repetition_penalty": 1.1,
+  "precision": "float32 (patched for CPU)"
+ },
+ "lines": {
+  "e1n001": {
+   "gen_s": 25.46,
+   "text": "안녕, 브루클린!"
+  },
+  "e1n005": {
+   "gen_s": 49.59,
+   "text": "노크는 그렇게 하는 거 아니야."
+  },
+  "e1n006": {
+   "gen_s": 55.66,
+   "text": "꽈아아악! 넌 뭐야?!"
+  },
+  "e1n016": {
+   "gen_s": 25.8,
+   "text": "상관없어."
+  },
+  "e1n027": {
+   "gen_s": 49.9,
+   "text": "옆집 래리. 노크는 유료야."
+  },
+  "e1n028": {
+   "gen_s": 60.18,
+   "text": "오늘의 특가! 수제 자갈, 세척 완료."
+  },
+  "e1n043": {
+   "gen_s": 29.36,
+   "text": "그건 미래의 나한테 쓴 거야!"
+  },
+  "e1n056": {
+   "gen_s": 67.83,
+   "text": "월세 반은?! 관리비는?! 와이파이 비번은?!"
+  },
+  "e1n057": {
+   "gen_s": 38.3,
+   "text": "펭귄은 혼자 못 잔단 말이야."
+  },
+  "e1n073": {
+   "gen_s": 109.41,
+   "text": "상관없었어. ...꿀 전엔."
+  },
+  "e1n076": {
+   "gen_s": 91.67,
+   "text": "Hey! 소음! 그거 내력벽이야!"
+  },
+  "e1n094": {
+   "gen_s": 97.24,
+   "text": "벌꿀오소리가 선물을 먹는 것은, 깊은 애정의 표시다."
+  }
+ },
+ "load_s": 0.0
+}
