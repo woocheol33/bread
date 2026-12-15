@@ -1,0 +1,78 @@
+{
+ "engine": "cosy3",
+ "settings": {
+  "model": "Fun-CosyVoice3-0.5B",
+  "clone_refs": "edge-tts synthetic per-character refs",
+  "instruct_plan": {
+   "adele/wide": "happy",
+   "adele/scream": "loud",
+   "adele/angry": "angry",
+   "adele/whisper": "soft",
+   "larry/smug": "fast",
+   "sarko/scream": "loud",
+   "sarko/angry": "angry"
+  },
+  "instructs": {
+   "loud": "Please say a sentence as loudly as possible.",
+   "soft": "Please say a sentence in a very soft voice.",
+   "fast": "请用尽可能快地语速说一句话。",
+   "slow": "请用尽可能慢地语速说一句话。",
+   "happy": "请非常开心地说一句话。",
+   "angry": "请非常生气地说一句话。",
+   "sad": "请非常伤心地说一句话。"
+  },
+  "default": "zero_shot (ref prosody)",
+  "text_frontend": false
+ },
+ "lines": {
+  "e1n001": {
+   "gen_s": 35.82,
+   "mode": "happy"
+  },
+  "e1n005": {
+   "gen_s": 45.65,
+   "mode": "zero_shot"
+  },
+  "e1n006": {
+   "gen_s": 39.02,
+   "mode": "loud"
+  },
+  "e1n016": {
+   "gen_s": 38.74,
+   "mode": "zero_shot"
+  },
+  "e1n027": {
+   "gen_s": 33.23,
+   "mode": "fast"
+  },
+  "e1n028": {
+   "gen_s": 33.83,
+   "mode": "fast"
+  },
+  "e1n043": {
+   "gen_s": 37.37,
+   "mode": "angry"
+  },
+  "e1n056": {
+   "gen_s": 55.29,
+   "mode": "loud"
+  },
+  "e1n057": {
+   "gen_s": 42.32,
+   "mode": "soft"
+  },
+  "e1n073": {
+   "gen_s": 46.62,
+   "mode": "zero_shot"
+  },
+  "e1n076": {
+   "gen_s": 43.96,
+   "mode": "loud"
+  },
+  "e1n094": {
+   "gen_s": 66.57,
+   "mode": "zero_shot"
+  }
+ },
+ "load_s": 17.7
+}
