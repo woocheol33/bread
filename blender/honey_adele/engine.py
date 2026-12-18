@@ -40,6 +40,7 @@ import importlib, json, math, os, random, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 FPS = 24
+R_ = math.radians
 BUILD = "/home/user/dejalal/build"
 
 
@@ -306,8 +307,10 @@ class LineClock:
                 import soundfile as sf
                 info = sf.info(p); self._dur[lid] = info.frames / info.samplerate
             except Exception:
-                txt = self.meta.get(lid, {}).get("text", "")
-                self._dur[lid] = 0.5 + 0.16 * len(txt)
+                m = self.meta.get(lid, {})
+                txt = m.get("text", "")
+                # 음성 없는 줄(자막 카드·종이 글씨 등)은 lines.json 의 "dur"(화면에 머무는 초)를 쓴다
+                self._dur[lid] = float(m["dur"]) if "dur" in m else 0.5 + 0.16 * len(txt)
         return self._dur[lid]
 
     def speaker(self, lid):
@@ -464,6 +467,12 @@ def apply_faces(S, clock, cut, t):
         if getattr(rig, "_force_blink", None) is not None:
             bl = rig._force_blink
         A.blink(rig, bl)
+        wk = getattr(rig, "_wink", None)       # (side, 감김 0..1): 한쪽 눈만 따로 (컷이 매 프레임 지정, 쓰고 나면 지움)
+        if wk is not None:
+            for piv, side in rig.lids:
+                if side == wk[0]:
+                    piv.rotation_euler.x = R_(A.LID_OPEN + (A.LID_CLOSED - A.LID_OPEN) * wk[1])
+            rig._wink = None
     a = S.adele
     a.body.rotation_euler = (a._tilt, a._roll, 0)
     a.body.location.z = a._base_z + a._bob + a._lift

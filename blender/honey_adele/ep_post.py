@@ -373,10 +373,26 @@ def main():
            "[V4+ Styles]",
            "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
            "Style: Sub,NanumSquareRound,62,&H00FFFFFF,&H00FFFFFF,&H00101010,&H80000000,1,0,0,0,100,100,0,0,1,6,2,2,70,70,300,1",
+           # 자막 카드(speaker "card"): 화면 가운데 큰 글씨 / 인터뷰 컷(id 가 iv 로 시작) 버그
+           "Style: Card,NanumSquareRound,66,&H00FFFFFF,&H00FFFFFF,&H00101010,&H80000000,1,0,0,0,100,100,0,0,1,3,0,5,90,90,0,1",
+           "Style: Bug,NanumSquareRound,40,&H00FFFFFF,&H00FFFFFF,&H00202020,&HA0000000,1,0,0,0,100,100,0,0,3,10,0,7,48,48,150,1",
            "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
+    cards, ivs = [], []
+    for c_ in tl["cuts"]:
+        if str(c_["id"]).startswith("iv"):
+            ivs.append((c_["start"], c_["start"] + c_["dur"]))
+            ass.append(f"Dialogue: 2,{ts(c_['start'])},{ts(c_['start'] + c_['dur'])},Bug,,0,0,0,,{{\\c&H003030FF}}●{{\\c&H00FFFFFF}} 인터뷰")
     for ln in tl["lines"]:
         sp = ln["speaker"]; c = col.get(sp, "&H00FFFFFF")
         t0 = ln["start"]; t1 = t0 + max(ln["dur"], 1.1) + 0.15
+        if sp == "gerald":          # 종이 글씨: 장면 안 종이 클로즈업에 이미 적혀 있다
+            continue
+        if sp == "card":            # 자막 카드: 돌아가는 화면 위에 큰 카드
+            t1 = t0 + ln["dur"]
+            body = ln["text"].replace(". ", ".\\N").replace("'", "’")
+            cards.append((t0, t1, body.count("\\N") + 1))
+            ass.append(f"Dialogue: 3,{ts(t0)},{ts(t1)},Card,,0,0,0,,{{\\fad(180,180)}}{body}")
+            continue
         import subs_fix
         who = subs_fix.name(ep, sp, nm.get(sp, sp)); txt = subs_fix.TEXT.get(ln["id"], ln["text"])
         ass.append(f"Dialogue: 0,{ts(t0)},{ts(t1)},Sub,,0,0,0,,{{\\fs44\\c{c}}}{who}\\N{{\\fs62\\c&H00FFFFFF}}{txt}")
@@ -413,8 +429,19 @@ def main():
     if title_at is not None and title_bg is None:
         card = make_title_card(B, last, tl)
         for f in sorted(os.listdir(card)): emit(os.path.join(card, f))
+    fx = ""
+    if ivs:      # 인터뷰 컷: 살짝 비네트 (같은 장치로 알아보게)
+        en = "+".join(f"between(t\\,{a:.3f}\\,{b - 0.001:.3f})" for a, b in ivs)
+        fx += f",vignette=angle=0.62:enable='{en}'"
+    for a, b, nl in cards:   # 카드 판: 어두운 반투명 판 + 노란 띠
+        hh = 150 + 96 * nl
+        y0 = 960 - hh // 2
+        en = f"between(t\\,{a:.3f}\\,{b:.3f})"
+        fx += (f",drawbox=x=40:y={y0}:w=1000:h={hh}:color=0x101018@0.78:t=fill:enable='{en}'"
+               f",drawbox=x=40:y={y0}:w=1000:h=10:color=0xFFC23D@0.95:t=fill:enable='{en}'"
+               f",drawbox=x=40:y={y0 + hh - 10}:w=1000:h=10:color=0xFFC23D@0.95:t=fill:enable='{en}'")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{seq}/%05d.png", "-i", f"{B}/mix.wav",
-                    "-vf", f"scale=1080:1920:flags=lanczos,unsharp=5:5:0.5,ass={B}/subs.ass", "-c:v", "libx264", "-crf", "18",
+                    "-vf", f"scale=1080:1920:flags=lanczos,unsharp=5:5:0.5{fx},ass={B}/subs.ass", "-c:v", "libx264", "-crf", "18",
                     "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", out_mp4], check=True)
     print("wrote", out_mp4, f"{gi / FPS:.1f}s")
 
@@ -427,12 +454,14 @@ def make_title_card(B, bg, tl):
     title = tl.get("title", "")
     t1, t2 = ("The One With the", title.replace("The One With the ", "")) if title.startswith("The One With the ") else ("", title)
     esc = lambda s: s.replace(":", "\\:").replace("'", "’")
+    big = not t1 and len(t2) <= 6          # 짧은 제목("98%")은 크게
+    ko = tl.get("title_ko", "")
     vf = (f"scale=1080:1920,boxblur=18:2,eq=brightness=-0.18:saturation=1.3,"
           f"drawbox=x=0:y=700:w=1080:h=520:color=0x1a0f08@0.55:t=fill,"
           f"drawtext=fontfile={fb}:text='허니 & 아델':fontsize=130:fontcolor=0xFFC23D:borderw=8:bordercolor=0x2a1505:x=(w-tw)/2:y=740:alpha='min(1,t*3)',"
-          f"drawtext=fontfile={fe}:text='{esc(t1)}':fontsize=56:fontcolor=white:x=(w-tw)/2:y=930:alpha='min(1,max(0,(t-0.4)*3))',"
-          f"drawtext=fontfile={fe}:text='{esc(t2)}':fontsize=70:fontcolor=white:x=(w-tw)/2:y=1000:alpha='min(1,max(0,(t-0.5)*3))',"
-          f"drawtext=fontfile={fb}:text='{esc(tl.get('title_ko', ''))}':fontsize=54:fontcolor=0xFFE6A8:x=(w-tw)/2:y=1110:alpha='min(1,max(0,(t-0.8)*3))'")
+          + (f"drawtext=fontfile={fe}:text='{esc(t1)}':fontsize=56:fontcolor=white:x=(w-tw)/2:y=930:alpha='min(1,max(0,(t-0.4)*3))'," if t1 else "")
+          + f"drawtext=fontfile={fb if big else fe}:text='{esc(t2).replace('%', chr(92) * 2 + '%')}':fontsize={170 if big else 70}:fontcolor=white:x=(w-tw)/2:y={950 if big else 1000}:alpha='min(1,max(0,(t-0.5)*3))'"
+          + (f",drawtext=fontfile={fb}:text='{esc(ko)}':fontsize=54:fontcolor=0xFFE6A8:x=(w-tw)/2:y=1110:alpha='min(1,max(0,(t-0.8)*3))'" if ko else ""))
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-t", "5", "-i", bg, "-vf", vf, "-r", str(FPS),
                     f"{d}/%04d.png"], check=True)
     return d

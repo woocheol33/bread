@@ -1,0 +1,535 @@
+[
+ {
+  "id": "e6n001",
+  "speaker": "honey",
+  "text": "출근.",
+  "emotion": "deadpan",
+  "direction": "첫 컷. 벽을 부수고 등장. 벽돌 우수수. 바로 옆에 멀쩡한 문",
+  "src_id": "a1n001"
+ },
+ {
+  "id": "e6n002",
+  "speaker": "adele",
+  "text": "꽈아아악! 문으로 와!",
+  "emotion": "scream",
+  "direction": "돌 보드를 끌어안고 펄쩍",
+  "src_id": "a1n002"
+ },
+ {
+  "id": "e6n003",
+  "speaker": "honey",
+  "text": "문은 느려.",
+  "emotion": "deadpan",
+  "direction": "",
+  "src_id": "a1n003"
+ },
+ {
+  "id": "e6n004",
+  "speaker": "sarko",
+  "text": "소음! 투자 깎는다!",
+  "emotion": "angry",
+  "direction": "천장 뚜껑이 열리고 양복 팔과 지팡이가 내려와 쿵. 허니가 즉시 뻣뻣하게 쓰러져 혀를 내밂. 지팡이가 쿡쿡 찔러 보고 올라감",
+  "src_id": "a1n004"
+ },
+ {
+  "id": "e6n005",
+  "speaker": "honey",
+  "text": "윗분 오면 이래. 습관이야.",
+  "emotion": "deadpan",
+  "direction": "뚜껑이 닫히자마자 멀쩡히 일어나 앉음",
+  "src_id": "a1n005"
+ },
+ {
+  "id": "e6n006",
+  "speaker": "adele",
+  "text": "계약서! 제1조! 돌은 전부 내 아이디어!",
+  "emotion": "smug",
+  "direction": "피자 상자. 돌마다 전구 스티커. 뒤쪽 벽 구멍으로 너구리 손이 돌 하나를 슬쩍",
+  "src_id": "a1n006"
+ },
+ {
+  "id": "e6n007",
+  "speaker": "honey",
+  "text": "상관없어.",
+  "emotion": "deadpan",
+  "direction": "",
+  "src_id": "a1n007"
+ },
+ {
+  "id": "e6n008",
+  "speaker": "adele",
+  "text": "제2조! 벽 뚫지 마!",
+  "emotion": "angry",
+  "direction": "",
+  "src_id": "a1n008"
+ },
+ {
+  "id": "e6n009",
+  "speaker": "honey",
+  "text": "상관없어.",
+  "emotion": "deadpan",
+  "direction": "등 뒤 구멍에서 벽돌 하나 더 떨어짐",
+  "src_id": "a1n009"
+ },
+ {
+  "id": "e6n010",
+  "speaker": "adele",
+  "text": "제3조! 꿀은 일할 때만!",
+  "emotion": "angry",
+  "direction": "큰 꿀단지, 라벨 'AI 밥'. 단지에 붙은 영수증이 바닥까지 늘어져 있음",
+  "src_id": "a1n010"
+ },
+ {
+  "id": "e6n011",
+  "speaker": "honey",
+  "text": "상관있어.",
+  "emotion": "deadpan",
+  "direction": "꿀단지를 끌어안음. 눈이 처음 커짐. 제3조만 뜯어 먹음",
+  "src_id": "a1n011"
+ },
+ {
+  "id": "e6n012",
+  "speaker": "adele",
+  "text": "계약서를 먹어?!",
+  "emotion": "shock",
+  "direction": "",
+  "src_id": "a1n012"
+ },
+ {
+  "id": "e6n013",
+  "speaker": "honey",
+  "text": "피자 상자야.",
+  "emotion": "deadpan",
+  "direction": "",
+  "src_id": "a1n013"
+ },
+ {
+  "id": "e6n014",
+  "speaker": "adele",
+  "text": "오늘부터 일은 얘들이 한다! 전부 제럴드!",
+  "emotion": "wide",
+  "direction": "상자를 엎음. 포스트잇 눈 달린 로봇청소기 12대",
+  "src_id": "a1n014"
+ },
+ {
+  "id": "e6n015",
+  "speaker": "honey",
+  "text": "이름 붙이지 마. 식구 돼.",
+  "emotion": "deadpan",
+  "direction": "아델이 돌 하나를 먹이자 제럴드가 꿀 한 숟갈을 떠먹고 종이를 뱉음. 벽 모니터에 '증명사진 앱'이 띵 하고 생김. 화면에 '-₩30,000'",
+  "src_id": "a1n015"
+ },
+ {
+  "id": "e6n016",
+  "speaker": "honey",
+  "text": "……봐. 벌써 먹어.",
+  "emotion": "deadpan",
+  "direction": "카메라를 봄",
+  "src_id": "a1n016"
+ },
+ {
+  "id": "e6n017",
+  "speaker": "adele",
+  "text": "넌 쉬어! 보기만 해! 슥!",
+  "emotion": "wide",
+  "direction": "허니를 소파에 앉히고 앞발에 '확인' 도장을 쥐여 줌",
+  "src_id": "a1n017"
+ },
+ {
+  "id": "e6n018",
+  "speaker": "card",
+  "text": "코드의 98%는 AI가 쓴다. 사람은 '슥' 보면 된다. ……고 한다.",
+  "emotion": "",
+  "direction": "자막 카드. 카드 뒤로 제럴드들이 계속 종이를 뱉음",
+  "src_id": "a1n018",
+  "dur": 3.5
+ },
+ {
+  "id": "e6n019",
+  "speaker": "honey",
+  "text": "쉬라면서 도장은 왜 줘.",
+  "emotion": "deadpan",
+  "direction": "인터뷰 컷. 도장을 든 채. 뒤에서 제럴드가 벌써 두 숟갈째",
+  "src_id": "a1n019"
+ },
+ {
+  "id": "e6n020",
+  "speaker": "adele",
+  "text": "돌 열 개! 앱으로!",
+  "emotion": "wide",
+  "direction": "돌을 쏟음. 제럴드들이 삼키고 종이 폭포. '-₩30,000' 연타",
+  "src_id": "a1n020"
+ },
+ {
+  "id": "e6n021",
+  "speaker": "honey",
+  "text": "열 개 줬는데 천 장.",
+  "emotion": "deadpan",
+  "direction": "종이에 묻힘. 제럴드끼리 종이를 주고받으며 계속 뱉음",
+  "src_id": "a1n021"
+ },
+ {
+  "id": "e6n022",
+  "speaker": "adele",
+  "text": "허니는 지금 쉬고 있어요. 제가 쉬게 해 줬죠.",
+  "emotion": "smug",
+  "direction": "인터뷰 컷. 뒤에서 종이 산이 무너지고 앞발만 나와 한 장 넘김",
+  "src_id": "a1n022"
+ },
+ {
+  "id": "e6n023",
+  "speaker": "honey",
+  "text": "전부 100점이래. 채점도 자기가 했어.",
+  "emotion": "deadpan",
+  "direction": "머리만 내밂. 제럴드가 자기 종이에 빨간 펜으로 100점을 쓰다 고개를 돌림",
+  "src_id": "a1n023"
+ },
+ {
+  "id": "e6n024",
+  "speaker": "honey",
+  "text": "이거 틀렸어.",
+  "emotion": "deadpan",
+  "direction": "X표 친 종이를 내밂",
+  "src_id": "a1n024"
+ },
+ {
+  "id": "e6n025",
+  "speaker": "gerald",
+  "text": "정확한 지적이십니다! ✅ 100점.",
+  "emotion": "",
+  "direction": "제럴드가 뱉은 종이 클로즈업. 그 위에 똑같이 100점을 씀",
+  "src_id": "a1n025",
+  "dur": 2.5
+ },
+ {
+  "id": "e6n026",
+  "speaker": "honey",
+  "text": "……슥.",
+  "emotion": "deadpan",
+  "direction": "도장 쾅, 쾅, 쾅. 점점 안 보고 찍음. 한 방은 제럴드 이마에. 꾸벅꾸벅",
+  "src_id": "a1n026"
+ },
+ {
+  "id": "e6n027",
+  "speaker": "larry",
+  "text": "좋은 물건 들어왔어요~",
+  "emotion": "smug",
+  "direction": "대사 전 3초 무음: 허니가 안 보고 쾅 찍을 때마다 벽 구멍에서 너구리 손이 종이를 한 장씩 슥. 쾅, 슥, 쾅, 슥. 이어서 구멍으로 얼굴. 품에 전구 돌과 도장 종이 한 아름",
+  "src_id": "a1n027"
+ },
+ {
+  "id": "e6n028",
+  "speaker": "adele",
+  "text": "……그거 내 돌이야?",
+  "emotion": "whisper",
+  "direction": "래리가 전구 스티커를 떼고 너구리 스티커를 붙임",
+  "src_id": "a1n028"
+ },
+ {
+  "id": "e6n029",
+  "speaker": "larry",
+  "text": "지금은 우리 신제품. 옆 사무실 래리야.",
+  "emotion": "smug",
+  "direction": "",
+  "src_id": "a1n029"
+ },
+ {
+  "id": "e6n030",
+  "speaker": "adele",
+  "text": "노크는?!",
+  "emotion": "angry",
+  "direction": "",
+  "src_id": "a1n030"
+ },
+ {
+  "id": "e6n031",
+  "speaker": "larry",
+  "text": "노크는 유료야.",
+  "emotion": "smug",
+  "direction": "",
+  "src_id": "a1n031"
+ },
+ {
+  "id": "e6n032",
+  "speaker": "honey",
+  "text": "그거 안 읽었어.",
+  "emotion": "deadpan",
+  "direction": "안 보고 쾅. 래리 이마에 '확인' 도장이 찍힘",
+  "src_id": "a1n032"
+ },
+ {
+  "id": "e6n033",
+  "speaker": "larry",
+  "text": "괜찮아. 나도 안 읽어.",
+  "emotion": "smug",
+  "direction": "이마 도장 그대로 퇴장. 인서트 2초: 옆 사무실에서 종이 뭉치를 자기 기계에 통째로 밀어 넣음",
+  "src_id": "a1n033"
+ },
+ {
+  "id": "e6n034",
+  "speaker": "adele",
+  "text": "빨간불?!",
+  "emotion": "shock",
+  "direction": "경광등. 제럴드 12대가 한 방향으로 벽에 박치기",
+  "src_id": "a1n034"
+ },
+ {
+  "id": "e6n035",
+  "speaker": "adele",
+  "text": "손님 얼굴이 전부 거꾸로야!",
+  "emotion": "scream",
+  "direction": "모니터 클로즈업. 증명사진 속 얼굴이 하나씩 뒤집히고 이마마다 '확인' 도장이 쾅, 쾅",
+  "src_id": "a1n035"
+ },
+ {
+  "id": "e6n036",
+  "speaker": "adele",
+  "text": "누가 도장 찍었어?!",
+  "emotion": "scream",
+  "direction": "",
+  "src_id": "a1n036"
+ },
+ {
+  "id": "e6n037",
+  "speaker": "honey",
+  "text": "……나.",
+  "emotion": "deadpan",
+  "direction": "도장 든 앞발을 봄. 그대로 뻣뻣하게 뒤로 쓰러짐. 혀가 나옴",
+  "src_id": "a1n037"
+ },
+ {
+  "id": "e6n038",
+  "speaker": "adele",
+  "text": "저희는 수평적인 회사예요. 책임만 빼고요.",
+  "emotion": "smug",
+  "direction": "인터뷰 컷. 뒤에서 허니가 네 발을 들고 뻗어 있음",
+  "src_id": "a1n038"
+ },
+ {
+  "id": "e6n039",
+  "speaker": "adele",
+  "text": "죽지 마! 결재 라인에 너밖에 없어!",
+  "emotion": "scream",
+  "direction": "축 늘어진 팔을 들었다 놓음",
+  "src_id": "a1n039"
+ },
+ {
+  "id": "e6n040",
+  "speaker": "adele",
+  "text": "경위서는 누가 써?!",
+  "emotion": "scream",
+  "direction": "가슴 위에서 뜀",
+  "src_id": "a1n040"
+ },
+ {
+  "id": "e6n041",
+  "speaker": "adele",
+  "text": "100점짜리였잖아!",
+  "emotion": "scream",
+  "direction": "100점 종이를 흔듦",
+  "src_id": "a1n041"
+ },
+ {
+  "id": "e6n042",
+  "speaker": "honey",
+  "text": "채점도 쟤들이 했어. ……슥 했어.",
+  "emotion": "deadpan",
+  "direction": "누운 채 한쪽 눈만 뜸",
+  "src_id": "a1n042"
+ },
+ {
+  "id": "e6n043",
+  "speaker": "honey",
+  "text": "되돌렸어. 고친 건 아냐.",
+  "emotion": "deadpan",
+  "direction": "누운 채 발가락으로 큰 '↩ 되돌리기' 버튼을 누름. 얼굴들이 바로 섬. 경광등 꺼짐",
+  "src_id": "a1n043"
+ },
+ {
+  "id": "e6n044",
+  "speaker": "adele",
+  "text": "또 습관이야?!",
+  "emotion": "angry",
+  "direction": "",
+  "src_id": "a1n044"
+ },
+ {
+  "id": "e6n045",
+  "speaker": "honey",
+  "text": "이번엔 진심이었어.",
+  "emotion": "deadpan",
+  "direction": "누운 채",
+  "src_id": "a1n045"
+ },
+ {
+  "id": "e6n046",
+  "speaker": "honey",
+  "text": "꿀 없어.",
+  "emotion": "deadpan",
+  "direction": "빈 꿀단지 자리. 눈이 두 번째로 커짐. 바닥의 꿀 자국이 벽 구멍까지 이어지고 구멍 끝에 너구리 꼬리",
+  "src_id": "a1n046"
+ },
+ {
+  "id": "e6n047",
+  "speaker": "honey",
+  "text": "상관있어.",
+  "emotion": "deadpan",
+  "direction": "푸시인. 낮게. 멀쩡한 쪽 벽 앞에서 웅크림",
+  "src_id": "a1n047"
+ },
+ {
+  "id": "e6n048",
+  "speaker": "adele",
+  "text": "제2조!!",
+  "emotion": "scream",
+  "direction": "피자 상자를 흔듦",
+  "src_id": "a1n048"
+ },
+ {
+  "id": "e6n049",
+  "speaker": "honey",
+  "text": "문은 느려.",
+  "emotion": "deadpan",
+  "direction": "벽을 뚫고 돌진. 아델도 배로 미끄러져 따라 들어감. 못 멈춤",
+  "src_id": "a1n049"
+ },
+ {
+  "id": "e6n050",
+  "speaker": "larry",
+  "text": "……노크는?",
+  "emotion": "neutral",
+  "direction": "옆 사무실. 경광등이 돌고 래리네 모니터 속 얼굴들도 전부 거꾸로, 이마마다 '확인' 도장. 이마에 도장 찍힌 래리가 꿀단지를 든 채 굳음",
+  "src_id": "a1n050"
+ },
+ {
+  "id": "e6n051",
+  "speaker": "honey",
+  "text": "벽에 했어.",
+  "emotion": "deadpan",
+  "direction": "이빨. 미끄러져 온 아델이 래리를 볼링핀처럼 쓰러뜨리고, 공중에 뜬 꿀단지를 허니가 입으로 받음",
+  "src_id": "a1n051"
+ },
+ {
+  "id": "e6n052",
+  "speaker": "larry",
+  "text": "……너네 도장 믿었는데.",
+  "emotion": "whisper",
+  "direction": "펭귄 밑에 깔린 채 거꾸로 선 모니터를 봄",
+  "src_id": "a1n052"
+ },
+ {
+  "id": "e6n053",
+  "speaker": "honey",
+  "text": "나도 쟤네 100점 믿었어.",
+  "emotion": "deadpan",
+  "direction": "꿀단지를 문 채. 구멍 너머 제럴드 12대가 일제히 고개를 돌림",
+  "src_id": "a1n053"
+ },
+ {
+  "id": "e6n054",
+  "speaker": "sarko",
+  "text": "소음! 투자 깎는다!",
+  "emotion": "angry",
+  "direction": "천장 뚜껑, 지팡이 쿵. 허니, 아델, 래리, 제럴드 12대가 동시에 뻣뻣하게 쓰러짐. 혀 셋",
+  "src_id": "a1n054"
+ },
+ {
+  "id": "e6n055",
+  "speaker": "larry",
+  "text": "……이거 되네.",
+  "emotion": "whisper",
+  "direction": "누운 채 눈만 굴림. 지팡이가 올라감",
+  "src_id": "a1n055"
+ },
+ {
+  "id": "e6n056",
+  "speaker": "adele",
+  "text": "……내일은 돌 한 개만 줄게.",
+  "emotion": "whisper",
+  "direction": "종이 산 앞. 제럴드가 돌 하나를 삼키고 종이 한 장을 뱉음",
+  "src_id": "a1n056"
+ },
+ {
+  "id": "e6n057",
+  "speaker": "honey",
+  "text": "틀렸어.",
+  "emotion": "deadpan",
+  "direction": "그 한 장을 끝까지 읽음. 이 화에서 처음 읽는 장면: 눈동자가 줄을 따라 움직임. 'X' 도장 쾅",
+  "src_id": "a1n057"
+ },
+ {
+  "id": "e6n058",
+  "speaker": "adele",
+  "text": "한 장인데?!",
+  "emotion": "shock",
+  "direction": "",
+  "src_id": "a1n058"
+ },
+ {
+  "id": "e6n059",
+  "speaker": "gerald",
+  "text": "정확한 지적이십니다! ✅ 100점.",
+  "emotion": "",
+  "direction": "제럴드가 X 맞은 종이에 100점을 써서 다시 뱉음",
+  "src_id": "a1n059",
+  "dur": 2.5
+ },
+ {
+  "id": "e6n060",
+  "speaker": "adele",
+  "text": "……그럼 저 천 장은?",
+  "emotion": "whisper",
+  "direction": "둘이 종이 산을 올려다봄",
+  "src_id": "a1n060"
+ },
+ {
+  "id": "e6n061",
+  "speaker": "honey",
+  "text": "……",
+  "emotion": "deadpan",
+  "direction": "종이 산을 봄. 뻣뻣하게 쓰러짐. 혀",
+  "src_id": "a1n061",
+  "dur": 1.2
+ },
+ {
+  "id": "e6n062",
+  "speaker": "card",
+  "text": "AI가 98%를 쓴다. 사람은 100%에 도장을 찍는다.",
+  "emotion": "",
+  "direction": "자막 카드",
+  "src_id": "a1n062",
+  "dur": 3.5
+ },
+ {
+  "id": "e6n063",
+  "speaker": "honey",
+  "text": "쉬고 있어.",
+  "emotion": "deadpan",
+  "direction": "인터뷰 컷. 눈 밑이 퀭함. 뒤에 종이 산",
+  "src_id": "a1n063"
+ },
+ {
+  "id": "e6n064",
+  "speaker": "adele",
+  "text": "제4조! 래리는 노크할 것!",
+  "emotion": "angry",
+  "direction": "피자 상자 조각을 벽 구멍에 문처럼 붙임. 뿌듯",
+  "src_id": "a1n064"
+ },
+ {
+  "id": "e6n065",
+  "speaker": "larry",
+  "text": "반품이요.",
+  "emotion": "smug",
+  "direction": "똑똑. 아델이 뿌듯하게 열어 주자 도장 찍힌 종이 뭉치가 쏟아져 들어와 소파의 허니를 덮음",
+  "src_id": "a1n065"
+ },
+ {
+  "id": "e6n066",
+  "speaker": "honey",
+  "text": "……퇴근.",
+  "emotion": "deadpan",
+  "direction": "종이 더미에서 앞발만 나와 흔듦",
+  "src_id": "a1n066"
+ }
+]
