@@ -5,16 +5,18 @@ from v2_reel import *
 import v2_narr as Q
 I = json.load(open(f'{HERE}/../../ganshin/v2/ep1_narr_move.json')); N = Q.N
 BIGN = {'lever_': -.28, 'stamp_': .8, 'fly': 1.35, 'storage_wide': .9, 'hand_pen': 2.2, 'booth_boom': .5, 'note_help': -.55}
-HL = ('반품당했습니다', '계획표한테요', '접니다', '주인', '멈췄대요', '맞았다고', '코를', '침이고요', '등록하러', '빨래', '불만이', '갓생이죠', '정상', '저네요', '망신', '방지', '재워요', '철컥', '진짜', '못하는', '하면', '잘하는', '잘함', '망할', '불량', '아님', '겁', '많음', '재고가', '똑같아요', '저였던', '하루면', '하루요', '도망쳤습니다', '러닝머신', '뒷문으로', '화요일입니다', '화요일이에요', '먼지', '내일부터', '저였어요', '가기', '싫은', '살고', '싶은', '콘센트에', '안목이', '기상', '건조기로', '작아져요', '직접', '보여', '준다', '별로라고', '딱', '하나만', '언제', '어디서', '착', '메일', '눌렀습니다', '날아갑니다', '띠링', '안', '다시', '보냈습니다', '봤어', '끝이냐고', '퇴근하세요', '퇴근이', '채워졌습니다', '윤년도', '그대로예요', '시작은', '누르세요', '취소됐습니다', '소파가요', '눕는답니다')
+HL = '''반품당했습니다 계획표한테요 접니다 주인 멈췄대요 울렸다가 맞았다고 골거든요 침이고요 등록하러 매일 빨래 불만이 갓생이죠 정상 저네요 5억이 방지 재워요 철컥 못하는 잘하는 잘함 망할 겁 불량 하나뿐이래요 일곱 똑같아요 저였던 하루면 하루요 도망쳤습니다 위로요 도망가는 뒷문으로 화요일입니다 화요일이에요 먼지 내일부터 저였어요 미래를 살고 콘센트에 안목이 소원이잖아 작아져요 너희가 직접 준다 별로라고 하나만 누르기 정하면 어디서 착 칸만 보내기 난리가 내일 눌렀습니다 날아갑니다 조용하네요 답장 안 발생 터졌습니다 다시 끝이냐고 퇴근하세요 퇴근이 채워졌습니다 윤년도 그대로예요 시작은 칸 누르세요 취소됐습니다 쿵 소파가요 눕는답니다'''.split()
+def hot(c):
+    """이 조각에서 노란색으로 칠할 말(딱 맞는 것만, 둘까지)."""
+    return [w for w in c.split(' ') if w.strip('.,?!') in HL][:2]
 def wav(v, k):
     f = f'{v}/{k+1:03d}.wav' if v else ''
     if not f or not os.path.exists(f): return None
     with wave.open(f) as w: y = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float).reshape(-1, w.getnchannels()).mean(1)/32768; r = w.getframerate()
     return np.interp(np.arange(0, len(y), r/SR), np.arange(len(y)), y)
 def seg(j):
-    k, folder, out, n, sp = j; name, line, src = N[k]; fs = sorted(f for f in glob.glob(f'{folder}/{k+1:03d}_*.jpg') if 'part' not in f); m = I[k]; cs = chunks(line) if line else []; tot = sum(len(c)+2 for c in cs); st, t = [], 0
-    for c in cs: st.append(t); t += (len(c)+2)/tot*sp
-    lays = [textlayer(c, 60 if len(c) < 18 else 52, HL) for c in cs]; tag = None; L = n/24; big = BIGN.get(name); big = None if big is None else (big/m['sp'] if big > 0 else m['D']+big)*L/m['D']
+    k, folder, out, n, sp = j; name, line, src = N[k]; fs = sorted(f for f in glob.glob(f'{folder}/{k+1:03d}_*.jpg') if 'part' not in f); m = I[k]; z = Q.spans(line, sp) if line else []; cs = [b for _, b in z]; st = [a for a, _ in z]
+    lays = [textlayer(c, 66 if len(c) < 13 else 58, hot(c)) for c in cs]; tag = None; L = n/24; big = BIGN.get(name); big = None if big is None else (big/m['sp'] if big > 0 else m['D']+big)*L/m['D']
     if src: s = '출처 | '+src; f = font(20); w = int(f.getlength(s))+26; tag = Image.new('RGBA', (w, 32), (0, 0, 0, 0)); d = ImageDraw.Draw(tag); d.rounded_rectangle([0, 0, w-1, 31], 8, fill=(15, 17, 23, 200)); d.text((13, 4), s, font=f, fill='#E6E9F0')
     pr = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W2}x{H2}', '-r', '24', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-threads', '1', out], stdin=subprocess.PIPE); last = None
     for q in range(n):
@@ -45,8 +47,8 @@ def make(folder, out, v=None, only=None):
         if line:
             if V[k] is not None: add(V[k], t, 1)
             else: add(babble(line, 165, SPK[k]*.95, k), t, .1)
-            cs = chunks(line); tot = sum(len(c)+2 for c in cs); a = t
-            for c in cs: b = a+(len(c)+2)/tot*SPK[k]; srt.append(f'{len(srt)+1}\n{f_(a)} --> {f_(b)}\n{c}\n'); a = b
+            z = Q.spans(line, SPK[k])
+            for j_, (a, c) in enumerate(z): b = t+(z[j_+1][0] if j_+1 < len(z) else SPK[k]); a += t; srt.append(f'{len(srt)+1}\n{f_(a)} --> {f_(b)}\n{c}\n')
         t += d
     x = x[:int(T*SR)]; x[:len(mu)] += mu[:len(x)]; x = np.tanh(x); x = (x/np.abs(x).max()*.85*32767).astype(np.int16)
     with wave.open(f'{tmp}/a.wav', 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(x.tobytes())
