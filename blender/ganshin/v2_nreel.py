@@ -44,6 +44,8 @@ def unpack(folder, tmp):
     """컷 영상(001.mp4)으로 받았으면 프레임으로 푼다."""
     c = sorted(glob.glob(f'{folder}/???.mp4'))
     if not c: return folder
+    miss = [k+1 for k in range(len(N)) if not os.path.exists(f'{folder}/{k+1:03d}.mp4')]
+    if miss: sys.exit(f'아직 안 뽑은 그림이 {len(miss)}컷 있습니다 (번호 {miss[0]}~{miss[-1]}). 그림_뽑기.command 를 먼저 실행하세요.')
     d = f'{tmp}/fr'; os.makedirs(d)
     for f in c: subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', f, '-start_number', '0', '-q:v', '2', f'{d}/{os.path.basename(f)[:3]}_%03d.jpg'], check=True)
     return d

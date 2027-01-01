@@ -15,6 +15,7 @@ CLIPS="$HERE/${EP}편/컷"; VOICE="$HERE/${EP}편/목소리_여기에"; OUT="$HE
 ls "$CLIPS"/*.mp4 >/dev/null 2>&1 || say_end "${EP}편 컷 영상이 없습니다: $CLIPS" 1
 V=(); if [ -n "$(find "$VOICE" -maxdepth 1 -type f \( -iname '*.wav' -o -iname '*.mp3' -o -iname '*.m4a' -o -iname '*.aac' -o -iname '*.flac' \) | head -1)" ]; then V=("$VOICE"); echo "목소리를 넣어서 만듭니다."; else echo "목소리 파일이 없어서 임시 소리로 만듭니다."; fi
 echo "만드는 중입니다. 몇 분 걸립니다..."
-cd "$HERE/../../blender/ganshin" && "$ENVD/bin/python" v2_nreel.py "$CLIPS" "$OUT" ${V[@]+"${V[@]}"} || say_end "실패했습니다. 위에 나온 글을 그대로 클로드에게 보여 주세요." 1
+TOOL="$HERE/도구/blender/ganshin"; [ -d "$TOOL" ] || TOOL="$HERE/../../blender/ganshin"
+cd "$TOOL" && "$ENVD/bin/python" v2_nreel.py "$CLIPS" "$OUT" ${V[@]+"${V[@]}"} || say_end "실패했습니다. 위에 나온 글을 그대로 클로드에게 보여 주세요." 1
 [ "$(uname)" = Darwin ] && open "$OUT"
 say_end "완성: $OUT"
