@@ -18,19 +18,20 @@ PAL = [('#1E5BD6', '#FFD83D'), ('#E2352B', '#FFFFFF'), ('#1F7A55', '#FFD83D'), (
 
 def chunks(t):
     out = []
-    for p in re.findall(r'[^.?!,…]+[.?!,…]*|[.…]+', t):
+    t = re.sub(r'(?<=\d)([.,])(?=\d)', lambda m: {'.': '\x01', ',': '\x02'}[m[1]], t)   # 7,200 / 3.6 은 자르지 않는다
+    for p in re.findall(r'[^.?!,…]+[.?!,…]*[\'"]?|[.…]+', t):
         p = p.strip()
         if not p: continue
         if out and (len(out[-1]) < 6 or len(p) < 4) and len(out[-1])+len(p) < 24: out[-1] += ' '+p
         else: out.append(p)
     r = []
     for p in out:
-        while len(p) > 25:
-            i = p.rfind(' ', 0, len(p)//2+5); i = i if i > 4 else p.find(' ', 8)
+        while len(p) > 28:
+            i = p.rfind(' ', 0, len(p)//2+4); i = i if i > 4 else p.find(' ', 8)
             if i < 0: break
             r.append(p[:i]); p = p[i+1:]
         r.append(p)
-    return r
+    return [x.replace('\x01', '.').replace('\x02', ',').replace('…', '...') for x in r]
 def textlayer(s, size, hl=(), stroke=7, fill=WH, name='DoHyeon'):
     f = font(size, name); ws = s.split(' '); sp = f.getlength(' '); wd = [f.getlength(w) for w in ws]; tot = int(sum(wd)+sp*(len(ws)-1))
     im = Image.new('RGBA', (tot+stroke*2+8, int(size*1.35)+stroke*2), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x = stroke+4
@@ -59,7 +60,7 @@ def plan(ep, vdir=None):
         if v and os.path.exists(v):
             with wave.open(v) as w: d = w.getnframes()/w.getframerate()+.25
         else: v = ''
-        P.append(dict(i=i, sec=a[0], new=i == 1 or m.L[i-2][0] != a[0], who=a[1], t=a[2], src=a[4].replace('·', '|').replace('—', '-'), n=max(12, round(d*FPS)), v=v, title=m.SC[a[0]].replace('·', '-')))
+        P.append(dict(i=i, sec=a[0], new=i == 1 or m.L[i-2][0] != a[0], who=a[1], t=a[2], src=a[4].replace('·', '|').replace('—', '-').replace('í', 'i'), n=max(12, round(d*FPS)), v=v, title=m.SC[a[0]].replace('·', '-')))
     return m, P
 
 def frames(job):
