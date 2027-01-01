@@ -87,9 +87,9 @@ class Player:
             s.cache[o]=i
         if o not in s.cache: s.cache[o]=Image.open(os.path.join(s.f.A,o.f)).convert('RGBA').resize((max(1,round(o.w*s.k)),max(1,round(o.h*s.k))),Image.LANCZOS)
         return s.cache[o]
-    def frame(s,t):
-        F=Image.new('RGBA',(s.w,s.h),(227,230,218,255))
-        for o in s.f.o:
+    def frame(s,t,base=None,only=None):
+        F=base if base is not None else Image.new('RGBA',(s.w,s.h),(227,230,218,255))
+        for o in (only if only is not None else s.f.o):
             E=s.ev[o]; v=next((e['kind']=='out' for e in E if e['kind'] in('in','out','pop','blink')),True); al=1.; z=1.; r=0.; x=y=0.
             for e in E:
                 if t<e['t']: break
@@ -116,7 +116,7 @@ class Player:
             if al<1: i=i.copy(); i.putalpha(i.getchannel('A').point(lambda q:int(q*al)))
             X,Y=round(cx-i.width/2),round(cy-i.height/2)
             if X<s.w and Y<s.h and X+i.width>0 and Y+i.height>0: F.alpha_composite(i,(max(X,0),max(Y,0)),(max(-X,0),max(-Y,0)))
-        return F.convert('RGB')
+        return F if base is not None else F.convert('RGB')
 
 _P=None
 def _job(a): return _P.frame(a[0]/a[1]).tobytes()

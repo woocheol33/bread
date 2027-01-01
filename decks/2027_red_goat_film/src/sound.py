@@ -26,10 +26,10 @@ def pad(t0,d,hz,g):
 put(0,f(nz(J['len']+.5),60,420),.006,-.2,0)                                             # the room
 for t in J['clicks']: click(t)
 for t in J['ticks']: a=T(.012); put(t,f(nz(.012),3000,9000)*np.exp(-a*500),.035,.3,.02)
-thock(J['f5']); D2=73.42; pad(J['show'],J['change']-J['show']+.25,(D2,D2*1.5,D2*2,D2*2.4),.085)              # D minor under the night
+thock(J['f5']); D2=73.42; sweep(J['show']-.05,J['show']+.95,.13)              # D minor under the night
 for t,g,p in J['hooves']: hoof(t,g,p)
 sweep(J['change']-1.5,J['change'],.30); c=J['change']; a=T(2.8); put(c,np.sin(2*np.pi*(34*a+16*(1-np.exp(-a*9))/1.0))*np.exp(-a*1.9),1.0,0,.25); put(c,f(nz(1.6),None,2600)*np.exp(-T(1.6)*5.5),.42,0,.55); put(c,f(nz(2.4),4200,None)*np.exp(-T(2.4)*2.6),.075,0,.7)
-G=98.0; pad(c+.05,J['len']-c+.3,(G,G*1.5,G*2,G*2.52,G*3),.12)                                             # and G major for the dawn
+G=98.0; pad(c+.05,J['len']-c+.3,(G*2,G*2.52,G*3,G*4),.045)                                             # and G major for the dawn
 for i,m in enumerate((1,1.26,1.498,2,2.52,3)): bell(c+.12+i*.085,G*4*m,.055,(-1)**i*.5)
 for i,t in enumerate(J['digits']): a=T(.3); put(t,np.sin(2*np.pi*(70*a-50*a*a))*np.exp(-a*16),.42,(i-1.5)*.35,.25)
 for i,t in enumerate(J['lands']): hoof(t,.42,(i-1.5)*.4); bell(t,G*4*(1,1.26,1.498,2)[i],.085,(i-1.5)*.4)

@@ -13,7 +13,7 @@ def crops():
         if n[3]=='X' and num>20:                                       # the bare back of the sculpture: lift it from near-black to lacquer red
             a=np.asarray(c).astype(float); w=a[...,3]>200; l=a[...,:3][w].mean() if w.any() else 99
             if l<58: k=min(3.0,92/max(l,1)); q=a[...,:3]*k; q[...,0]*=1.18; a[...,:3]=255*(1-np.exp(-q/190)); c=Image.fromarray(a.clip(0,255).astype('uint8'))
-        if n[3:6] not in ('X29','K66') and c.width>500: c=c.resize((int(c.width*.82),int(c.height*.82)),Image.LANCZOS)
+        if n[3:6] not in ('X29','K66') and n[3] != 'M' and c.width>500: c=c.resize((int(c.width*.82),int(c.height*.82)),Image.LANCZOS)
         c.save(f'{A}/{n}'); M[n]=[b[0],b[1],b[2]-b[0]]
     for f in glob.glob(f'{A}/n[67]_*.png')+glob.glob(f'{A}/w[0-9].png'):
         raw=f'{A}/raw/'+os.path.basename(f); os.makedirs(f'{A}/raw',exist_ok=True)

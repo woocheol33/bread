@@ -13,8 +13,12 @@ def film():
         if v: f.show(o,t); f.path(o,t,.40,[v,(0,0)],.35,.5); sp=f.pic('speed','속도선',-340,90,2600) if v[0] else None
         if v and sp: f.show(sp,t); f.path(sp,t,.42,[(v[0]*1.3,0),(-v[0]*1.5,0)],.2,.1); f.hide(sp,t+.40)
         f.scale(o,t+.45 if v else 0,dur,k); f.bg=o; return o
-    def shake(t,a=16): f.path(f.bg,t,.30,[(0,0),(a,-a*.7),(-a,a*.6),(a*.5,a*.5),(-a*.4,-a*.3),(a*.2,-a*.1),(0,0)],0,.3)
+    f.hits=[]
+    def shake(t,a=16):
+        f.hits.append((t,a)); f.path(f.bg,t,.30,[(0,0),(a,-a*.7),(-a,a*.6),(a*.5,a*.5),(-a*.4,-a*.3),(a*.2,-a*.1),(0,0)],0,.3)
+    f.fl=[]
     def fly(k,t,dt=DT):
+        f.fl.append((k,t))
         n=sum(1 for q in FLM if q.startswith('fl_'+k)); last=None
         if f.cur: f.hide(f.cur,t)
         for i in range(n):
