@@ -11,7 +11,7 @@ def src_short(s): s = re.split(r'[.。](?=\s)|,\s*(?=미루)', s)[0]; return s.r
 def seg(j):
     i, folder, out = j; x = B[i-1]; m = I[str(i)]; fs = sorted(f for f in glob.glob(f'{folder}/{i:03d}_*.jpg') if 'part' not in f); n = max(6, round(x['sec']*A))*2; cs = chunks(x['line']) if x['line'] else []; tot = sum(len(c)+2 for c in cs); st, t = [], m['a']
     for c in cs: st.append(t); t += (len(c)+2)/tot*(m['z']-m['a'])
-    who = COL.get(x['who']); lays = [textlayer(c, 54 if len(c) < 18 else 46, HL) for c in cs]; nm = tag = None
+    who = COL.get(x['who']); lays = [textlayer(c, 60 if len(c) < 18 else 50, HL) for c in cs]; nm = tag = None
     if who: f = font(25); w = int(f.getlength(who[0]))+30; nm = Image.new('RGBA', (w, 38), (0, 0, 0, 0)); d = ImageDraw.Draw(nm); d.rounded_rectangle([0, 0, w-1, 37], 12, fill=who[1]); d.text((15, 4), who[0], font=f, fill='#17181C')
     if x['src']: s = src_short(x['src']); s = '출처 | '+s.replace('원문 | ', ''); f = font(20); w = int(f.getlength(s))+26; tag = Image.new('RGBA', (w, 32), (0, 0, 0, 0)); d = ImageDraw.Draw(tag); d.rounded_rectangle([0, 0, w-1, 31], 8, fill=(15, 17, 23, 200)); d.text((13, 4), s, font=f, fill='#E6E9F0')
     pr = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W2}x{H2}', '-r', '24', '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-threads', '1', out], stdin=subprocess.PIPE); last = None
@@ -21,7 +21,7 @@ def seg(j):
         im = base.copy(); t = k/24
         if tag: im.paste(tag, (W2-tag.width-18, 16), tag)
         if cs and t >= st[0]:
-            c = max(q for q in range(len(cs)) if st[q] <= t); u = (t-st[c])/.16; s = min(1, 1220/lays[c].width)*(1 if u >= 1 else .75+.25*back(u)); put(im, lays[c], 640, 655, s); im.paste(nm, (640-nm.width//2, 584), nm)
+            c = max(q for q in range(len(cs)) if st[q] <= t); u = (t-st[c])/.16; s = min(1, 1220/lays[c].width)*(1 if u >= 1 else .75+.25*back(u)); put(im, lays[c], 640, 652, s); im.paste(nm, (640-nm.width//2, 566), nm)
         pr.stdin.write(im.tobytes())
     pr.stdin.close(); pr.wait(); return out
 def snore(): n = int(.6*SR); t = np.arange(n)/SR; return np.sign(np.sin(2*np.pi*(62+14*np.sin(t*9))*t))*np.sin(np.pi*t/.6)**2*.5
