@@ -15,7 +15,7 @@ def wav(v, k):
     with wave.open(f) as w: y = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float).reshape(-1, w.getnchannels()).mean(1)/32768; r = w.getframerate()
     return np.interp(np.arange(0, len(y), r/SR), np.arange(len(y)), y)
 def seg(j):
-    k, folder, out, n, sp = j; name, line, src = N[k]; fs = sorted(f for f in glob.glob(f'{folder}/{k+1:03d}_*.jpg') if 'part' not in f); m = I[k]; z = Q.spans(line, sp) if line else []; cs = [b for _, b in z]; st = [a for a, _ in z]
+    k, folder, out, n, sp = j; name, line, src = N[k]; fs = sorted(f for f in glob.glob(f'{folder}/{k+1:03d}_*.jpg') if 'part' not in f); m = I[k]; z = Q.spans(line, sp) if line else []; cs = [b for _, b in z]; st = [a+Q.LEAD.get(name, 0) for a, _ in z]
     lays = [textlayer(c, 66 if len(c) < 13 else 58, hot(c)) for c in cs]; tag = None; L = n/24; big = BIGN.get(name); big = None if big is None else (big/m['sp'] if big > 0 else m['D']+big)*L/m['D']
     if src: s = '출처 | '+src; f = font(20); w = int(f.getlength(s))+26; tag = Image.new('RGBA', (w, 32), (0, 0, 0, 0)); d = ImageDraw.Draw(tag); d.rounded_rectangle([0, 0, w-1, 31], 8, fill=(15, 17, 23, 200)); d.text((13, 4), s, font=f, fill='#E6E9F0')
     pr = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W2}x{H2}', '-r', '24', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-threads', '1', out], stdin=subprocess.PIPE); last = None
@@ -29,12 +29,12 @@ def seg(j):
             if 0 <= h < .5: speed(im, q//2, 1-h/.5)
         if name in ('run', 'tunnel'): speed(im, q//2, .55)
         if tag: im.paste(tag, (W2-tag.width-18, 16), tag)
-        if cs: c = max(z for z in range(len(cs)) if st[z] <= t); u = (t-st[c])/.14; put(im, lays[c], 640, 640, min(1, 1220/lays[c].width)*(1 if u >= 1 else .75+.25*back(u)))
+        if cs and t >= st[0]: c = max(z for z in range(len(cs)) if st[z] <= t); u = (t-st[c])/.14; put(im, lays[c], 640, 640, min(1, 1220/lays[c].width)*(1 if u >= 1 else .75+.25*back(u)))
         pr.stdin.write(im.tobytes())
     pr.stdin.close(); pr.wait(); return out
 def make(folder, out, v=None, only=None):
     ids = only or list(range(len(N))); tmp = tempfile.mkdtemp(); V = {k: wav(v, k) for k in ids}; D = {}
-    for k in ids: D[k] = round((len(V[k])/SR+.1+Q.TAIL.get(N[k][0], 0) if V[k] is not None else I[k]['D'])*24)
+    for k in ids: lead = Q.LEAD.get(N[k][0], 0); D[k] = round((lead+len(V[k])/SR+.1+Q.TAIL.get(N[k][0], 0) if V[k] is not None else max(I[k]['D'], lead+Q.speech(N[k][1])+.25 if lead else 0))*24)
     SPK = {k: (len(V[k])/SR if V[k] is not None else Q.speech(N[k][1])) for k in ids}
     with ProcessPoolExecutor(4) as ex: s = list(ex.map(seg, [(k, folder, f'{tmp}/{k:03d}.mp4', D[k], SPK[k]) for k in ids]))
     T = sum(D.values())/24; x = np.zeros(int(T*SR)+SR*3); mu = music(T)*(.2 if not v else .13); t = 0
@@ -45,10 +45,12 @@ def make(folder, out, v=None, only=None):
         if name in ('silence', 'hand_pen', 'look', 'future_plan'): mu[int(t*SR):int((t+d)*SR)] *= .15
         for at, c in m['sfx']: y, g = SN[c]; add(y(), t+at*d/m['D'], g)
         if line:
+            t += Q.LEAD.get(name, 0)
             if V[k] is not None: add(V[k], t, 1)
             else: add(babble(line, 165, SPK[k]*.95, k), t, .1)
             z = Q.spans(line, SPK[k])
             for j_, (a, c) in enumerate(z): b = t+(z[j_+1][0] if j_+1 < len(z) else SPK[k]); a += t; srt.append(f'{len(srt)+1}\n{f_(a)} --> {f_(b)}\n{c}\n')
+            t -= Q.LEAD.get(name, 0)
         t += d
     x = x[:int(T*SR)]; x[:len(mu)] += mu[:len(x)]; x = np.tanh(x); x = (x/np.abs(x).max()*.85*32767).astype(np.int16)
     with wave.open(f'{tmp}/a.wav', 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(x.tobytes())

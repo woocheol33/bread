@@ -89,7 +89,7 @@ N = [
 ('reply2', "그리고 답장이 왔어요. 잘 봤어. 다음 편은?", ''),
 ('guard_end', "경비원이 멍하니 물어요. 이거 막느라 10년을 안 잤는데, 이게 끝이냐고.", ''),
 ('offwork', "네, 이제 퇴근하세요.", ''),
-('guard_cry', "퇴근이 뭐냡니다.", ''),
+('guard_cry', "퇴근이 뭐냐고 묻네요.", ''),
 ('page4', "그날, 다이어리 4쪽이 채워졌습니다.", ''),
 ('noleap', "윤년도 아닌데요!", ''),
 ('honest', "그래서 하루 만에 인생이 고쳐졌냐? 아뇨. 겁은 그대로예요.", '원문도 모두에게 통한다고 장담하지 않음'),
@@ -107,6 +107,7 @@ N = [
 ]
 MIN = {'scrib_card': 1.5, 'hand_pen': 3.1, 'fly': 2.9, 'tunnel': 2.8, 'silence': 2.0, 'look': 2.0, 'skymail': 2.9, 'sofa_in': 2.9, 'run': 2.3, 'storage_wide': 2.9, 'stamp_': 2.2, 'note_help': 2.4, 'booth_boom': 3.0, 'lever_': 2.5, 'guard_alarm': 2.0, 'allhow': 1.3, 'monitor': 2.9}
 TAIL = {'future_plan': .5, 'sofa_cry': .5, 'suspect': .4, 'note_help': .4, 'backoff': .4, 'crate_shy': .3, 'reply': .35, 'guard_cry': .45, 'tread_cu': .3, 'feet': .3, 'hand_pen': .4}
+LEAD = {'note_help': 1.45}      # 말이 이만큼 늦게 시작하는 컷(손가락이 누른 다음에 말한다)
 def syl(s):
     """읽는 소리 수. 숫자는 대략 읽는 길이로."""
     import re; s = re.sub(r'\d+', lambda m: '가'*{1: 1, 2: 2, 3: 4, 4: 6}.get(len(m[0]), 6), s); return sum(c.isalnum() for c in s)
