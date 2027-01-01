@@ -59,7 +59,7 @@ def ball(r, c, parent=None, loc=(0, 0, 0), **k):
     return link(bpy.data.objects.new("s", me), parent, loc)
 
 def text(s, size, c, parent=None, loc=(0, 0, 0), rot=(90, 0, 0), align='CENTER', ext=.008, **k):
-    cu = bpy.data.curves.new("t", 'FONT'); cu.body = s; cu.size = size; cu.extrude = ext
+    cu = bpy.data.curves.new("t", 'FONT'); cu.body = s; cu.size = size; cu.extrude = min(ext, size*.012) if size < .5 else ext
     cu.align_x = align; cu.align_y = 'CENTER'; cu.font = bpy.data.fonts.load(FONT, check_existing=True)
     cu.materials.append(mat(c, **k))
     return link(bpy.data.objects.new("t", cu), parent, loc, rot)
@@ -97,7 +97,7 @@ class Man:
             box((.7, .48, .62), top, s.root, (0, 0, .4), bev=.05); box((.72, .44, .09), '#E3B23C', s.body, (0, 0, .04))
             box((.3, .03, .3), '#1D3A78', s.body, (0, -.2, .3)); box((.13, .03, .13), '#F2C230', s.body, (0, -.22, .3), (0, 45, 0), bev=.01)
             for x in (-1, 1):
-                box((.1, .04, .32), '#FFFFFF', s.body, (x*.08, -.195, .62), (0, x*28, 0), bev=.01)
+                box((.1, .04, .32), '#FFFFFF', s.body, (x*.08, -.195-.006*(x > 0), .62), (0, x*28, 0), bev=.01)
                 box((.14, .03, .03), '#17181C', h, (x*.09, -.245, .2), (0, x*16, 0), bev=.01)
             box((.06, .04, .12), '#17181C', h, (0, -.235, .03), bev=.01)
             box((.64, .56, .17), '#15161A', h, (0, 0, .57), bev=.04, rough=.6); box((.46, .4, .3), '#15161A', h, (0, .06, .76), bev=.04, rough=.6)
@@ -173,6 +173,6 @@ def setup(w=1280, h=720, samples=32):
     try: bpy.ops.preferences.addon_enable(module='cycles')
     except Exception: pass
     sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = samples
-    sc.cycles.use_denoising = True; sc.cycles.max_bounces = 4
+    sc.cycles.use_denoising = True; sc.cycles.max_bounces = 3; sc.render.threads_mode = 'FIXED'; sc.render.threads = int(os.environ.get('GT', '2'))
     sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = w, h, 100
     sc.view_settings.view_transform = 'Standard'; sc.render.image_settings.file_format = 'PNG'
