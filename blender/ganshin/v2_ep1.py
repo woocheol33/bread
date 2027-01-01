@@ -548,7 +548,7 @@ def plug():
     for a, b in zip(pts, pts[1:]): v = Vector((b[0]-a[0], 0, b[1]-a[1])); e = cyl(.022, v.length+.03, INK, p, ((a[0]+b[0])/2, -.1, (a[1]+b[1])/2), seg=10); e.rotation_mode = 'QUATERNION'; e.rotation_quaternion = v.to_track_quat('Z', 'Y')
     text("100%", .2, '#2FA45A', p, (.65, -.06, .5)); cam((-.2, -4.1, 1.5), (-.2, 0, 1.25), 38)
 @im
-def dream(): workshop(); ai(0, 0, .1, -6, 'happy', 1.3, hr=10, lf=70, lo=-24, rf=70, ro=-24); p = empty(None, (0, -.75, .98), (-6, 4, 0)); box((.86, .03, .6), '#8A5A34', p, bev=.02); [heart(None, (x, -.2, z), s) for x, z, s in ((-.95, 1.9, .9), (.95, 1.95, 1.2), (1.2, 1.5, .7))]; cam((.1, -3.4, 1.6), (0, 0, 1.3), 38)
+def dream(): workshop(); ai(0, 0, .1, -6, 'happy', 1.3, hr=10, lf=70, lo=-24, rf=70, ro=-24); p = empty(None, (0, -.75, .98), (-6, 4, 0)); box((.92, .03, .74), '#8A5A34', p, bev=.02); box((.82, .02, .64), '#FFF6D8', p, (0, -.02, 0), bev=0); [box((a, .02, b), c_, p, (x-.12, -.035-.004*i, z), bev=.005) for i, (a, b, c_, x, z) in enumerate(((.2, .26, '#CF2127', 0, -.1), (.17, .15, SKIN, 0, .1), (.2, .05, '#15161A', 0, .19), (.13, .06, '#15161A', 0, .23), (.17, .035, '#15161A', 0, .12), (.26, .025, INK, .24, -.12), (.1, .13, '#FFFFFF', .38, -.05)))]; [heart(None, (x, -.2, z), s) for x, z, s in ((-.95, 1.9, .9), (.95, 1.95, 1.2), (1.2, 1.5, .7))]; cam((.1, -3.4, 1.6), (0, 0, 1.3), 38)
 @im
 def scrib_plan(): workshop(); bench(-.3, .5, 3.4); scrib(.12, -.55, -.6, s=.8); Plan(x=-.6, y=.5, z=.1, turn=-4, bow=10, rf=60, ro=-24, rb=10, lo=75, lb=60, mo=1.1, br=26, mc=-.2, ey=-.5); pen(-.7, -.15, .6, (30, -30, 0)); pok(1.05, .58); cam((.1, -4.0, 1.9), (.15, 0, 1.2), 36)
 @im
@@ -563,7 +563,7 @@ def stop_(): workshop(); bench(.0, .5, 2.4); scrib(1, -.4, -.25, s=.6); Crate(x=
 def hands_up(): workshop(); q = dict(br=-22, mc=-.3, eo=.9, ex=.2, ey=.4, lf=40, lo=-8, lb=100); Plan(x=-1.75, y=.3, turn=10, ro=150, rb=20, **q); Diary(x=-.45, y=.2, turn=4, ro=150, rb=20, **q); Card(x=.95, y=.1, turn=-6, ro=140, rb=20, **q); Tread(x=2.5, y=1.2, turn=-14, lau=True, ro=140, rb=20, **{**q, 'lb': 60}); Alarm(x=-1.1, y=-.7, turn=6, **{**q, 'lf': 5, 'lb': 5}); cam((.3, -5.4, 1.6), (.3, 0, 1.2), 36)
 @im
 def hand_pen():
-    dark('#3B3350', '#1D1930'); light(70, .2, amb=(.6, .6, 1)); spot(0, 420, y=-1.4, z=4.5); bench(-.2, .5, 2.8); Crate(x=-.1, y=.35, z=.52, hand=1, hx=8, hz=14, scale=1.02, sq=1.05); pen(-.02, -.78, .77, (35, 22, 0), .9); leaf(.05, -.66, .535, (), .8, (-90, 0, 4)); text("두둥!", .34, '#FFE27A', None, (1.3, .1, 1.3), (90, -12, 0), emit=.6); cam((.35, -3.5, 1.75), (.1, 0, 1.0), 38)
+    dark('#3B3350', '#1D1930'); light(70, .2, amb=(.6, .6, 1)); spot(0, 420, y=-1.4, z=4.5); bench(-.2, .5, 2.8); Crate(x=-.1, y=.35, z=.52, hand=1, hx=8, hz=14, scale=1.02, sq=1.05); pen(-.02, -.78, .77, (35, 22, 0), .9); leaf(.05, -.66, .535, (), .8, (-90, 0, 4)); text("두둥!", .42, '#E2352B', None, (1.32, -.2, 1.35), (90, -12, 0), emit=.6); cam((.35, -3.5, 1.75), (.1, 0, 1.0), 38)
 @im
 def read1(): workshop(); Diary(x=0, y=.1, z=.3, turn=-4, lf=55, lo=-6, lb=20, rf=55, ro=-6, rb=20, ex=-.1, ey=-.9, eo=.9, mo=.3, mc=.4, br=-16); leaf(.0, -.62, .68, ("화요일", "내가 만든 걸", "사람들한테", "보여 준다"), .6, (-14, 0, 0), w=1.3, h=1.1, size=.17); cam((-.1, -3.3, 1.45), (0, 0, 1.0), 38)
 @im
@@ -594,7 +594,7 @@ def waitpro(): workshop(); Card(gl=-82, gr=-82, x=0, y=0, z=-.24, turn=-6, bow=-
 @im
 def pop(): workshop(); boxed('flat', nod=-8, turn=14, eo=.5, mc=-.1, lo=10); cam((.0, -5.0, 1.9), (-.35, 0, 1.68), 36)
 @im
-def guard_alarm(): booth(True, False); Guard(x=-.1, y=.2, lo=130, ro=130, lb=20, rb=20, mo=1.3, eo=1.3, br=18, mc=-.5, mw=1.2); text("망신 감지!", .38, '#FFFFFF', None, (-.1, 1.2, 2.25), emit=1); bezel(cam((-.1, -4.2, 1.5), (0, 0, 1.25), 36))
+def guard_alarm(): booth(True, False); Guard(x=-.1, y=.2, lo=130, ro=130, lb=20, rb=20, mo=1.3, eo=1.3, br=18, mc=-.5, mw=1.2); text("망신 감지!", .34, '#FFFFFF', None, (-.1, 1.2, 2.02), emit=1); bezel(cam((-.1, -4.2, 1.5), (0, 0, 1.25), 36))
 @im
 def tomorrow(): workshop(); boxed('open', nod=6, turn=28, br=10, mc=-.4, rf=60); Alarm(x=1.55, y=-.3, z=.1, turn=-28, ex=-.7, ey=.8, br=-20, mc=-.2, lf=40, lb=90); cam((.0, -4.9, 1.9), (-.1, 0, 1.68), 36)
 @im
@@ -609,7 +609,7 @@ def ding(): workshop(); Diary(x=-.45, y=0, z=.12, turn=14, ex=.7, ey=.1, eo=1.3,
 @im
 def reply(): workshop(); Diary(x=-.75, y=.1, turn=18, ex=.6, ey=.3, eo=1.25, mo=.5, mw=.7, mc=-.2, br=-14, rf=70, ro=10, rb=10); mailphone(None, (.65, 0, 1.12), (0, 4, -8), .95, "친구 답장", ("야, 드디어!", "", "근데... 영상이", "안 붙어 있는데?"), None, '#2FA45A'); cam((.0, -3.8, 1.45), (-.05, 0, 1.15), 38)
 @im
-def booth_boom(): booth(True, False); Guard(x=.0, y=-.1, z=.15, turn=-6, lf=20, lo=150, ro=150, rb=0, lb=0, mo=1.5, eo=1.35, br=-20, mc=-.3, mw=1.2, st=.7); text("망신 발생!!", .38, '#FFFFFF', None, (-.1, 1.2, 2.3), emit=1); lines(0, .4, 1.2, 12, 1.2, 1.55, '#FFE27A'); bezel(cam((.1, -4.1, 1.3), (0, 0, 1.25), 36))
+def booth_boom(): booth(True, False); Guard(x=.0, y=-.1, z=.15, turn=-6, lf=20, lo=150, ro=150, rb=0, lb=0, mo=1.5, eo=1.35, br=-20, mc=-.3, mw=1.2, st=.7); text("망신 발생!!", .36, '#FFFFFF', None, (-.1, 1.2, 2.02), emit=1); lines(0, .4, 1.2, 12, 1.2, 1.55, '#FFE27A'); bezel(cam((.1, -4.1, 1.3), (0, 0, 1.25), 36))
 @im
 def again(): workshop(); boxed('grin', nod=-8, turn=10, x=.15, st=1, rf=90, ro=20, eo=1.3, mo=.8, br=20); q = dict(eo=1.3, br=-16, bh=.4, mc=-.2); Card(x=1.75, y=-.1, z=.2, turn=-35, ex=-.7, ey=.5, lf=80, lo=10, lb=10, **q); cam((.0, -5.0, 1.9), (-.1, 0, 1.66), 36)
 @im
@@ -707,6 +707,17 @@ def whenstat():
     Alarm(x=-2.75, y=-.1, turn=28, ex=.7, eo=.7, mc=-.3, scale=.9); Plan(x=2.85, y=.0, turn=-28, ex=-.7, ey=.7, eo=1.2, mc=1, mo=.4, scale=.85, lo=110, ro=110); cam((0, -6.3, 1.7), (0, 0, 1.55), 36)
 @im
 def patcard(): storage(); Crate(x=0, y=0, legs=.6, k_eye=1, eo=1.1); cam((.1, -4.9, 1.55), (0, 0, 1.35), 36)
+@im
+def judge():
+    """끝까지 해냈는데 심사위원이 0점을 든다."""
+    dark('#3A2A5E', '#20163C'); light(190, .35, (1, .95, .9), (.7, .6, 1)); spot(-1.1, 330, (1, .95, .8), -1.5, 5); box((3.3, .8, .85), '#8C2F45', None, (1.55, .1, .42), bev=.05); box((3.4, .9, .08), '#E3B23C', None, (1.55, .1, .87), bev=.02)
+    q = dict(mc=-.6, br=18, eo=.6, ex=-.7, lo=20, ro=20); Plan(x=.55, y=.75, z=.42, scale=.78, **q); Alarm(x=1.6, y=.7, z=.62, scale=.95, **q); Card(x=2.6, y=.7, z=.62, scale=.7, **q)
+    for x in (.55, 1.55, 2.5): e = empty(None, (x+.3, .35, 1.95)); e.name = 'score'; cyl(.04, .95, '#B9793F', e, (0, .03, -.45)); cyl(.3, .05, '#FFFFFF', e, (0, 0, .2), (90, 0, 0)); text("0점", .26, '#D8322F', e, (0, -.04, .2))
+    owner(-1.35, -.1, 0, 12, 'grin'); cam((.35, -6.4, 1.8), (.4, 0, 1.4), 36)
+@im
+def nojudge():
+    """안 하면 영원히 '하면 잘하는 사람'."""
+    dark('#3A2A5E', '#20163C'); light(230, .4, (1, .95, .9), (.7, .6, 1)); Sofa(x=0, y=.6, eo=.35, mc=1); owner(.85, .25, .78).lie((.85, .25, .8), 90); cam((.1, -5.4, 1.8), (0, .2, 1.45), 36)
 
 def main():
     if sys.argv[1:2] == ['list']:

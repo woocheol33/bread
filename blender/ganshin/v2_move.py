@@ -155,7 +155,7 @@ def boom_(c, loc, t, cols, n=26, v=3.2, size=.1, up=1.0, g=7, seed=1, life=1.4):
     c.fs.append(f)
 def puff(c, loc, t, n=14, R1=1.3, col='#EDE6DA', k=.2, seed=2, d=.9, up=.3):
     """바닥에 퍼지는 먼지구름."""
-    r = random.Random(seed+c.i); L = [(ball(k*r.uniform(.6, 1.2), col, None, loc), r.uniform(0, 6.283), r.uniform(.6, 1), r.uniform(0, up)) for i in range(n)]
+    n, k = int(n*2.4), k*.5; r = random.Random(seed+c.i); L = [(ball(k*r.uniform(.5, 1.5), col, None, loc), r.uniform(0, 6.283), r.uniform(.6, 1), r.uniform(0, up)) for i in range(n)]
     def f(u):
         q = (u-t)/d
         for o, a, w, z in L: o.hide_render = not 0 <= q < 1; h = out(q)*R1*w; o.location = (loc[0]+math.cos(a)*h, loc[1]+math.sin(a)*h*.6, loc[2]+z*out(q)+.05); o.scale = (max(.01, math.sin(math.pi*min(1, q*.9+.1))),)*3
@@ -169,9 +169,9 @@ def rays(c, x, y, z, t, col='#FFD24A', n=12, R1=3.6, emit=1.1, spin=40):
     c.fs.append(f)
 def trail(c, pos, t0, t1, cols=('#FFB02E', '#FF6A2A', '#F4F0E8', '#D9D4CC'), n=26, k=.16, seed=3):
     """지나간 자리에 남는 불꽃과 연기."""
-    r = random.Random(seed+c.i)
+    n, k = int(n*1.7), k*.55; r = random.Random(seed+c.i)
     for i in range(n):
-        t = t0+(t1-t0)*i/n; j = Vector((r.uniform(-.1, .1), r.uniform(-.1, .1), r.uniform(-.1, .1))); fire = i % 2 == 0; o = ball(k*r.uniform(.7, 1.3), cols[r.randrange(2)+(0 if fire else 2)], None, (0, 0, -9), emit=2 if fire else 0)
+        t = t0+(t1-t0)*i/n; j = Vector((r.uniform(-.13, .13), r.uniform(-.1, .1), r.uniform(-.13, .13))); fire = i % 2 == 0; o = ball(k*r.uniform(.7, 1.3), cols[r.randrange(2)+(0 if fire else 2)], None, (0, 0, -9), emit=2 if fire else 0)
         def f(u, o=o, t=t, j=j, d=.3 if fire else .75, fire=fire): q = (u-t)/d; o.hide_render = not 0 <= q < 1; o.location = Vector(pos(t))+j*(1+4*max(0, q))+Vector((0, 0, .35*max(0, q))); o.scale = (max(.01, (1-q) if fire else .4+1.3*math.sin(math.pi*min(1, max(0, q)))*1),)*3
         c.fs.append(f)
 def siren(c, col=(1, .12, .08), e=420, hz=9):
@@ -180,7 +180,7 @@ GOLD = ('#FFD24A', '#FFFFFF', '#FF8A3D'); CONF = ('#FFD24A', '#FF5A7A', '#4FC3FF
 # ───────────── 특별한 컷 ─────────────
 @mv('article')
 def _(c):
-    D = c.D; o = c.near(0, .6, 1.75); c.off(o, [(0, {'dz': -3.2, 'dc': -160}), (.15, {}), (.95, {'dz': .1, 'dc': 0}, 'out'), (1.15, {'dz': 0}), (D, {'db': 3})]); rays(c, 0, 1.6, 1.8, .9, '#4FC3FF', 14, 5.5, .8); wave(c, (0, .2, .04), .95, '#8FE3FF', 3.2)
+    D = c.D; o = c.near(0, .6, 1.75); c.off(o, [(0, {'dz': -2.2, 'dc': -130}), (.6, {'dz': .12, 'dc': 0}, 'out'), (.8, {'dz': 0}), (D, {'db': 3})]); rays(c, 0, 1.6, 1.8, .5, '#4FC3FF', 14, 5.5, .8); wave(c, (0, .2, .04), .6, '#8FE3FF', 3.2)
     for w, t in (("5억+", .30), ("조회수", .22), ("하루 만에", .62), ("인생 전체를", .7), ("고치는 법", .78)): q = [x for x in bpy.data.objects if x.type == 'FONT' and x.data.body == w][0]; c.off(q, [(0, {'k': 0}), (D*t, {'k': 0}), (D*t+.25, {'k': 1}, 'back')]); c.snd(D*t, 'p')
     boom_(c, (0, .1, 2.2), D*.3, CONF, 30, 3.8, .08, .9, 5, 3, 1.8); c.hits = [(.95, .1), (D*.3, .1)]; c.pan = [(0, dict(f=-.8, u=-.5)), (1.0, dict(f=0, u=0), 'out'), (D*.58, dict(f=.3)), (D*.66, dict(f=1.0, u=-.1), 'out'), (D, dict(f=1.25, w=3))]; c.snd(.1, 'F')
 @mv('tuesdays')
@@ -212,7 +212,7 @@ def _(c):
 def _(c):
     o = bpy.data.objects['plane']; D = c.D
     def P(t):
-        u = t/D; a = eio((u-.28)/.38)*2*math.pi; return Vector((-6.5+13.5*u**1.05+1.0*math.sin(a), -.6*math.sin(a), .7+1.5*u+.75*(1-math.cos(a))))
+        u = t/D; a = eio((u-.28)/.38)*2*math.pi; return Vector((-6.5+13.5*u**1.05+1.0*math.sin(a), -.6*math.sin(a), 1.35+1.2*u+.75*(1-math.cos(a))))
     def f(t): q = P(t); d = P(t+.03)-q; o.location = q; o.rotation_euler = (R(18*math.sin(t*5)), -math.atan2(d.z, d.x), 0); k = .72 if t < D*.75 else max(.1, .72-.9*(t/D-.75)*2.4); o.scale = (k,)*3
     c.fs.append(f); trail(c, lambda t: P(t)+Vector((-.5, .1, 0)), 0, D, ('#FFE27A', '#FFFFFF', '#9BD8FF', '#FFE27A'), 46, .07); c.pan = [(0, dict(r=-1.6, w=-5)), (D, dict(r=1.4, u=.7, w=5), 'io')]; c.snd(.1, 'F'); c.snd(1.0, 'w'); c.snd(D-.5, 'd')
 def card_(c, w, x, z, t, bg, fg='#FFFFFF', size=.2, wd=1.0, rot=0):
@@ -410,7 +410,7 @@ def _(c):
 @mv('crate_shy')
 def _(c): c.key(c.one('Crate'), [(0, {'ex': .6, 'ey': .3, 'eo': 1, 'sq': 1}), (.4, {}), (.9, {'ex': -.5, 'ey': -.8, 'eo': .65, 'sq': .93, 'roll': 3}), (c.D, {'sq': .9})])
 @mv('shut_up')
-def _(c): c.key(c.one('Plan'), [(0, {'mw': 1, 'mo': .7, 'lo': 50, 'ro': 50}), (c.z-.3, {}), (c.z, {'mw': .35, 'mo': 0, 'lo': 4, 'ro': 4, 'sq': 1.05}, 'back')])
+def _(c): c.key(c.one('Plan'), [(0, {'mw': 1, 'mo': .7, 'lo': 50, 'ro': 50}), (c.D*.42, {}), (c.D*.5, {'mw': .35, 'mo': 0, 'lo': 4, 'ro': 4, 'sq': 1.05}, 'back')])
 @mv('one_box')
 def _(c): c.key(c.one('Plan'), [(0, {'ex': 0, 'ey': -1, 'bow': 8}), (.7, {}), (.95, {'ex': .9, 'ey': .2, 'bow': 0}), (1.5, {}), (1.7, {'ex': 0, 'ey': -1, 'bow': 6}), (c.a-.25, {}), (c.a, {'ex': .6, 'ey': .5, 'bow': 0}, 'back')])
 @mv('fold2')
@@ -441,7 +441,7 @@ def _(c): c.off(c.near(.85, 0, 1.15), [(0, {'k': .3}), (.25, {'k': 1.1}, 'back')
 @mv('reply')
 def _(c): c.key(c.one('Diary'), [(0, {'mc': .9, 'br': -6, 'eo': 1.2}), (1.4, {}), (1.9, {'mc': -.5, 'br': -20, 'eo': 1.3, 'bow': 6})])
 @mv('booth_boom')
-def _(c): c.popt['망신 발생!!'] = .25; c.key(c.one('Guard'), [(0, {'z': -.1, 'sq': .8}), (.3, {}), (.5, {'z': .6, 'sq': 1.15}, 'out'), (.75, {'z': 0, 'sq': .85}), (.95, {'sq': 1}, 'back'), (1.2, {}), (c.D, {'x': 1.5}, 'lin')], walk=[(1.2, c.D)]); c.snd(.25, 'A'); c.hit(.75)
+def _(c): c.popt['망신 발생!!'] = .25; c.key(c.one('Guard'), [(0, {'z': -.1, 'sq': .8}), (.3, {}), (.5, {'z': .3, 'sq': 1.12}, 'out'), (.75, {'z': 0, 'sq': .85}), (.95, {'sq': 1}, 'back'), (1.2, {}), (c.D, {'x': 1.5}, 'lin')], walk=[(1.2, c.D)]); c.snd(.25, 'A'); c.hit(.75)
 @mv('again')
 def _(c): c.M[0].hk = [(0, {'h': -10}), (.5, {}), (.8, {'h': 0}, 'back')]; c.snd(c.D-.15, 'c')
 @mv('guard_done')
@@ -516,9 +516,9 @@ def _(c): t = 2.2; rays(c, -.1, 1.8, 1.15, t, '#FFC93A', 14, 5, 1.2); wave(c, (-
 @more('note_')
 def _(c): rays(c, 0, 1.2, .6, .9, '#FFC93A', 12, 3.4, 1.0); boom_(c, (0, -.1, .6), .95, CONF, 26, 3.4, .06, 1.1, 6, 2, 1.6); wave(c, (0, -.1, .55), .95, '#FFFFFF', 1.7, False)
 @more('guard_alarm')
-def _(c): siren(c, e=700, hz=13); boom_(c, (1.6, .6, 1.6), .2, GOLD, 24, 3.2, .06, .6, seed=7); boom_(c, (-1.7, .6, 1.6), .8, GOLD, 24, 3.2, .06, .6, seed=8); c.hits += [(.15*k, .05) for k in range(12)]; c.pan = [(0, dict(f=-.1)), (.4, dict(f=.9, w=5), 'back'), (c.D, dict(f=1.1, w=-5))]
+def _(c): siren(c, e=700, hz=13); boom_(c, (1.6, .6, 1.6), .2, GOLD, 24, 3.2, .06, .6, seed=7); boom_(c, (-1.7, .6, 1.6), .8, GOLD, 24, 3.2, .06, .6, seed=8); c.hits += [(.15*k, .05) for k in range(12)]; c.pan = [(0, dict(f=-.1)), (.4, dict(f=.1, w=3), 'back'), (c.D, dict(f=.2, w=-3))]
 @more('booth_boom')
-def _(c): siren(c, e=900, hz=16); boom_(c, (0, .5, .3), .5, GOLD, 40, 4.6, .08, 1.1, seed=9); puff(c, (0, .3, .02), .75, 20, 2.2, '#D9B8B8'); wave(c, (0, .3, .05), .75, '#FFE27A', 3); boom_(c, (-1.6, .8, 2.0), 1.1, GOLD, 24, 3, .06, .4, seed=4); boom_(c, (1.6, .8, 2.0), 1.5, GOLD, 24, 3, .06, .4, seed=5); c.hits += [(.12*k, .05) for k in range(19)]; c.pan = [(0, dict(f=.9, w=-6)), (.5, dict(f=-.2, w=6), 'out'), (1.2, {}), (c.D, dict(r=.5, f=.4, w=-4))]
+def _(c): siren(c, e=900, hz=16); boom_(c, (0, .5, .3), .5, GOLD, 40, 4.6, .08, 1.1, seed=9); puff(c, (0, .3, .02), .75, 20, 2.2, '#D9B8B8'); wave(c, (0, .3, .05), .75, '#FFE27A', 3); boom_(c, (-1.6, .8, 2.0), 1.1, GOLD, 24, 3, .06, .4, seed=4); boom_(c, (1.6, .8, 2.0), 1.5, GOLD, 24, 3, .06, .4, seed=5); c.hits += [(.12*k, .05) for k in range(19)]; c.pan = [(0, dict(f=.4, w=-4)), (.5, dict(f=-.25, w=3), 'out'), (1.2, {}), (c.D, dict(r=.3, f=-.15, w=-2))]
 @more('note_help')
 def _(c): t = c.D-.55; wave(c, (0, -.15, .74), t, '#FFE27A', 2.4, False, .5); boom_(c, (0, -.15, .8), t, GOLD, 26, 3.2, .06, 1.1, seed=3); c.pan = [(0, dict(f=-.2)), (t-.2, dict(f=.9, u=-.25)), (t+.1, dict(f=1.15, u=-.25), 'out'), (c.D, dict(f=1.15))]
 @more('reply2')
@@ -596,6 +596,25 @@ def _(c): D = c.D; boom_(c, (-.3, -.6, 1.6), D*.35, CONF, 36, 3.6, .08, 1.1, 6, 
 def _(c): D = c.D; c.pan = [(0, dict(f=-.2)), (D*.5, dict(f=.1)), (D*.66, dict(f=.75, r=-.1), 'out'), (D, dict(f=.95, r=-.1))]
 @more('pocket')
 def _(c): boom_(c, (-.9, .4, .3), .15, CONF, 30, 5, .08, 1.2, 6, 3, 2); boom_(c, (.9, .4, .3), .4, CONF, 30, 5, .08, 1.2, 6, 4, 2)
+
+@more('crate_eyes')
+def _(c): D = c.D; k, w, _s = c.ov[c.one('Crate')]; c.key(c.one('Crate'), k, shake=[(c.a, D)]); c.pan = [(0, dict(f=-.1)), (c.a-.1, dict(f=.1)), (c.a+.15, dict(f=.75, u=-.05), 'out'), (D, dict(f=.95, u=-.05))]
+@mv('shrink')
+def _(c):
+    D = c.D; p = c.one('Crate'); ks = [5.0, 3.6, 2.3, 1.0]; k = [(0, {'k': ks[0], 'eo': 1, 'ex': -.5})]
+    for i in range(3):
+        t = D*(.24+.2*i); k += [(t-.06, {'k': ks[i]*1.05}), (t+.12, {'k': ks[i+1]*.82, 'eo': 1.35}, 'out'), (t+.28, {'k': ks[i+1], 'eo': 1.2}, 'back')]; c.snd(t, 'P'); z = .55+ks[i+1]*.2; o = text("뽁", .2, '#FFE27A', None, (.72+.12*i, -.55, .85+.2*ks[i+1]), (90, -10+10*i, 0), emit=.5); c.off(o, [(0, {'k': 0}), (t, {}), (t+.15, {'k': 1.1}, 'back'), (t+.45, {'k': 0, 'dz': .15})]); boom_(c, (.72, -.5, .6+.1*ks[i+1]), t, GOLD, 8, 1.8, .05, .8, seed=i, life=.4)
+    c.key(p, k); c.pan = [(0, dict(f=-.2, u=.1)), (D*.7, dict(f=.1, u=.05)), (D, dict(f=1.5, r=.3, u=-.15), 'io')]
+@mv('judge')
+def _(c):
+    D = c.D; m = c.M[0]; m.hk = [(0, {'aw': 1, 'h': 8}), (D*.34, {}), (D*.42, {'h': -26, 'aw': .2}, 'out'), (D, {'h': -32})]; m.arm('l', 0, 160, 8); m.arm('r', 0, 160, 8); boom_(c, (-1.35, -.2, .4), .1, CONF, 36, 4.6, .08, 1.2, 6, 2, 1.5); wave(c, (-1.35, -.1, .04), .1, '#FFE27A', 1.8); c.snd(.1, 'd')
+    for i, o in enumerate(sorted([o for o in c.tops if o.name.startswith('score')], key=lambda o: o.location.x)): t = D*(.3+.055*i); c.off(o, [(0, {'dz': -1.0}), (t, {}), (t+.2, {'dz': 0}, 'back')]); c.hit(t+.1, 't', .04)
+    e = sign("진짜 못하는 사람", .2, 1.5, .44, '#D8322F', '#FFFFFF', None, (-1.35, -.45, 2.28), (0, -4, 0)); t = D*.6; c.off(e, [(0, {'dz': 2.5}), (t-.2, {}), (t, {'dz': -.12}), (t+.15, {'dz': .05}, 'out'), (t+.3, {'dz': 0})]); c.hit(t, 'B', .16); m0 = m.root.scale.copy()
+    c.fs.append(lambda u: setattr(m.root, 'scale', Vector((1+.14*math.exp(-(u-t)*9), 1+.14*math.exp(-(u-t)*9), 1-.26*math.exp(-(u-t)*9))) if u >= t else m0)); c.pan = [(0, dict(f=.9, r=-.75)), (D*.26, dict(f=.9, r=-.7)), (D*.36, dict(f=.1, r=.1), 'out'), (D*.55, dict(f=.2, r=.1)), (D*.66, dict(f=1.1, r=-.8, u=.1), 'out'), (D, dict(f=1.4, r=-.85, u=.1))]
+@mv('nojudge')
+def _(c):
+    D = c.D; snore(c, c.one('Sofa'), .025); e = sign("하면 잘하는 사람", .27, 2.3, .56, '#E3B23C', INK_, None, (0, -.1, 2.35)); t = D*.55; c.off(e, [(0, {'k': 0}), (t, {}), (t+.3, {'k': 1}, 'back'), (D, {'dz': .08, 'db': 3})]); rays(c, 0, 1.9, 1.5, t, '#FFD24A', 16, 5.5, .9); boom_(c, (0, .2, 1.3), t, CONF, 40, 4.4, .08, 1.2, 5, 4, 2); wave(c, (0, .2, .04), t, '#FFE27A', 3.4); c.hit(t, 'd', .08)
+    o = sign("아무것도 안 함", .17, 1.35, .36, '#4C5668', '#FFFFFF', None, (-.95, -.35, 1.95), (0, 4, 0)); c.off(o, [(0, {'k': 0}), (.25, {}), (.5, {'k': 1}, 'back'), (t-.15, {}), (t, {'k': 0})]); c.snd(.3, 'p'); c.pan = [(0, dict(f=1.2, u=-.1)), (t-.1, dict(f=1.0)), (t+.15, dict(f=-.35, u=.2), 'out'), (D, dict(f=-.1, u=.2))]
 
 def build(i, prev): reset(); return C(i, prev)
 if __name__ == '__main__':

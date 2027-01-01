@@ -38,6 +38,7 @@ class Mole:
     안전모 hat(0 맞음 → 1 눈을 덮음) htw(뱅글) hro(기울임), tear 눈물, sq 찌그러짐, sit 앉음. 이름값: mouth, happy"""
     MOUTHS = ('flat', 'grin', 'open', 'sad', 'oh', 'wave')
     def __init__(s, boss=False, hat='own', **p):
+        if isinstance(hat, (int, float)): p['hat'] = hat; hat = 'own'      # hat=.3 처럼 숫자를 주면 안전모가 눈을 덮은 정도
         s.boss = boss; F = FUR2 if boss else FUR; s.F = F; L_ = '#D9C6B8' if boss else '#F0CDA4'; V = '#2F62B5' if boss else '#F2702E'
         s.root = empty(); s.feet = []
         for x in (-.2, .2): f = empty(s.root, (x, 0, 0)); box((.3, .44, .15), PK, f, (0, -.08, .08), bev=.06); s.feet.append(f)

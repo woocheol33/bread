@@ -34,8 +34,8 @@ class Face:
 BASE = dict(x=0, y=0, z=0, turn=0, bow=0, roll=0, sq=1, s=1, **FACE)
 class Toon:
     D = {}
-    def start(s, **k): s.p = {**BASE, **s.D}; s.talk = (); s.r = None; s.pose(**k); return s
-    def pose(s, **k): s.p = {**s.p, **k}; s.apply(s.p); return s
+    def start(s, /, **k): s.p = {**BASE, **s.D}; s.talk = (); s.r = None; s.pose(**k); return s
+    def pose(s, /, **k): s.p = {**s.p, **k}; s.apply(s.p); return s
     def keys(s, ks, talk=()): s.r = track(ks, s.p); s.talk = talk; return s
     def __call__(s, t):
         p = sample(s.r, t) if s.r else dict(s.p)
@@ -52,7 +52,7 @@ class Padding(Toon):
     """패딩. 기준점 = 옷걸이 고리(위). lf lo lb / rf ro rb = 팔 앞·옆·굽힘, puff = 빵빵함, head/hroll = 모자 돌림·기울임, hand 1 = 왼 소매에 주인 손, len = 왼팔 늘이기."""
     D = dict(z=2.72, lf=0, lo=10, lb=6, rf=0, ro=10, rb=6, puff=1, head=0, hroll=0, hand=0, len=1, br=4)
     C, C2 = '#2F6FE8', '#2459C2'
-    def __init__(s, **k):
+    def __init__(s, /, **k):
         s.root = empty(); r = s.root; cyl(.02, .3, '#C9CFD8', r, (0, 0, -.08)); cyl(.022, 1.0, '#C9CFD8', r, (0, .02, -.9), (0, 90, 0))
         s.puffs = []
         for i, w in enumerate((1.02, 1.16, 1.22, 1.2)): e = empty(r, (0, 0, -1.08-.31*i)); box((w, .62, .37), s.C, e, bev=.16); s.puffs.append(e)
@@ -78,7 +78,7 @@ class Tie(Toon):
     """넥타이. 기준점 = 고리(위). la ra = 짧은 끈 팔 벌림(0 내림, 90 수평, 160 위), laf raf = 앞으로, bend = 몸통 휨, head/hroll, stain 1 = 양념 자국."""
     D = dict(z=2.72, la=12, ra=12, laf=0, raf=0, bend=0, head=0, hroll=0, stain=0, br=8)
     C, C2 = '#F5C22E', '#1F3F8F'
-    def __init__(s, **k):
+    def __init__(s, /, **k):
         r = s.root = empty(); cyl(.02, .3, '#C9CFD8', r, (0, 0, -.08)); cyl(.022, .62, '#C9CFD8', r, (0, .05, -.24), (0, 90, 0)); [box((.13, .1, .42), s.C, r, (x*.16, .02, -.34), (0, x*18, 0), bev=.03) for x in (-1, 1)]
         h = s.head = empty(r, (0, 0, -.98)); box((.82, .42, .66), s.C, h, (0, 0, .33), bev=.15); box((.66, .4, .14), s.C2, h, (0, 0, .03), bev=.05); s.face = Face(h, (0, -.235, .35), .95, .17)
         s.seg = []; par = r; z = -1.0
@@ -99,7 +99,7 @@ class Tie(Toon):
 class Sock(Toon):
     """양말 한 짝. 기준점 = 발바닥. toe = 발끝 들기, flat 1 = 납작하게 눌림, mirror -1 = 반대쪽 발."""
     D = dict(toe=0, flat=0, br=-14, es=1.05, sm=.1)
-    def __init__(s, c='#F4F1EA', c2='#E2553D', mirror=1, **k):
+    def __init__(s, /, c='#F4F1EA', c2='#E2553D', mirror=1, **k):
         r = s.root = empty(); g = s.g = empty(r); m = mirror; box((.66, .5, .86), c, g, (0, 0, .62), bev=.16); box((.7, .54, .2), c2, g, (0, 0, 1.06), bev=.08); box((.69, .53, .07), c2, g, (0, 0, .87), bev=.03)
         box((.7, .5, .4), c, g, (m*.12, 0, .21), bev=.15); t = s.toe = empty(g, (m*.36, 0, .05)); box((.4, .48, .36), c2, t, (m*.14, 0, .15), bev=.15); s.m = m
         s.face = Face(g, (0, -.27, .6), .95, .155); s.start(**k)
@@ -108,7 +108,7 @@ class Sock(Toon):
 class Owner(Toon):
     """주인. 어둠 속 눈 두 개. tear 1 = 눈물, star 1 = 반짝이는 눈."""
     D = dict(z=1.75, x=2.25, y=.35, sm=0, tear=0, star=0)
-    def __init__(s, **k):
+    def __init__(s, /, **k):
         r = s.root = empty(); s.ey = []; s.pu = []; s.st = []
         for x in (-1, 1):
             e = empty(r, (x*.24, 0, 0)); box((.34, .08, .42), '#FFFFFF', e, bev=.13, emit=1.1); p = empty(e, (0, -.05, 0)); box((.17, .05, .25), INK, p, bev=.07); box((.06, .03, .07), '#FFFFFF', p, (.035, -.03, .06), bev=.02, emit=2); s.ey.append(e); s.pu.append(p)
@@ -122,7 +122,7 @@ class Owner(Toon):
 class Hand(Toon):
     """주인 손. 기준점 = 손목, 손가락은 위(+z). curl 0 폄 ~ 1 주먹, point 1 = 검지만 폄, a b c = 회전, slen = 빨간 소매 길이."""
     D = dict(curl=.2, point=0, a=0, b=0, c=0)
-    def __init__(s, slen=1.2, **k):
+    def __init__(s, /, slen=1.2, **k):
         r = s.root = empty(); box((.3, .17, .3), SKIN, r, (0, 0, .17), bev=.07); box((.38, .3, slen), RED, r, (0, 0, -slen/2), bev=.08); box((.42, .34, .1), '#E3B23C', r, (0, 0, -.06), bev=.04); s.f = []
         for i in range(4): e = empty(r, (-.11+.075*i, 0, .3)); box((.07, .1, .17), SKIN, e, (0, 0, .07), bev=.03); q = empty(e, (0, 0, .15)); box((.066, .095, .15), SKIN, q, (0, 0, .05), bev=.03); s.f.append((e, q))
         s.th = empty(r, (.15, 0, .12)); box((.08, .1, .2), SKIN, s.th, (0, 0, .08), bev=.035); s.start(**k)
@@ -134,7 +134,7 @@ class Hand(Toon):
 class Phone(Toon):
     """휴대폰 = AI님. 화면이 로봇 얼굴. glow = 불빛 세기(W)."""
     D = dict(x=1.75, y=-.25, z=.62, glow=26, sm=.5)
-    def __init__(s, **k):
+    def __init__(s, /, **k):
         r = s.root = empty(); box((.84, .12, 1.12), '#E9EDF2', r, (0, 0, .56), bev=.13); box((.7, .05, .94), '#10151E', r, (0, -.055, .56), bev=.09, rough=.15); cyl(.018, .16, '#B9C2CE', r, (0, 0, 1.18)); ball(.065, '#F28A2E', r, (0, 0, 1.29), emit=.5); s.ey = []
         for x in (-1, 1): s.ey.append(box((.13, .03, .2), NEON, r, (x*.16, -.09, .68), bev=.04, emit=2.2))
         s.mo = box((.2, .03, .05), NEON, r, (0, -.09, .42), bev=.02, emit=2.2); l = bpy.data.lights.new("p", 'AREA'); l.size = .7; l.color = (.5, .85, 1); s.l = l; o = link(bpy.data.objects.new("p", l), r, (0, -.35, .6)); o.rotation_euler = (R(90), 0, R(180)); o.visible_camera = False
@@ -146,7 +146,7 @@ class Phone(Toon):
 class Pigeon(Toon):
     """비둘기. head = 고개 돌림, nod = 숙임, wing = 날개 펼침, card 1 = 명함 묾."""
     D = dict(head=0, nod=0, wing=0, card=0)
-    def __init__(s, **k):
+    def __init__(s, /, **k):
         e = s.root = empty(); b = box((.52, .8, .52), '#8B95A8', e, (0, .05, .46), bev=.22); box((.24, .4, .09), '#5A6478', e, (0, .55, .5), (18, 0, 0), bev=.03); box((.34, .3, .34), '#3F8F7C', e, (0, -.24, .76), bev=.12); s.w = []
         for x in (-1, 1): w = empty(e, (x*.26, 0, .6)); box((.08, .56, .34), '#6C7690', w, (x*.03, .06, -.12), bev=.035); s.w.append(w); cyl(.025, .22, '#F2602B', e, (x*.12, 0, .11)); box((.13, .2, .03), '#F2602B', e, (x*.12, -.05, .015), bev=.01)
         h = s.h = empty(e, (0, -.26, .88)); box((.4, .38, .36), '#77829A', h, (0, 0, .14), bev=.13); cyl(.07, .2, '#F2A03D', h, (0, -.26, .09), (90, 0, 0), r2=.01, seg=8)
@@ -160,7 +160,7 @@ class Pigeon(Toon):
 class Chicken(Toon):
     """치킨 상자. lid2 = 뚜껑 열림 각도, steam = 김."""
     D = dict(lid2=0, steam=0)
-    def __init__(s, **k):
+    def __init__(s, /, **k):
         e = s.root = empty(); box((.95, .74, .46), RED, e, (0, 0, .23), bev=.04); text("치킨", .27, '#FFFFFF', e, (0, -.385, .22)); s.lid = empty(e, (0, .37, .47)); box((1.0, .8, .1), '#FFFFFF', s.lid, (0, -.37, .04), bev=.03)
         s.in_ = [ball(.14, '#C77B2B', e, (-.28+.19*i, -.05+.1*(i % 2), .46)) for i in range(4)]; s.sm = [ball(.07+.02*i, '#FFFFFF', e, (-.2+.2*i, -.1, .75+.14*i), emit=.3) for i in range(3)]; s.start(**k)
     def limbs(s, p):
@@ -192,65 +192,67 @@ def world(c, e):
     w = bpy.data.worlds.new("w"); bpy.context.scene.world = w; w.use_nodes = True; b = next(n for n in w.node_tree.nodes if n.type == 'BACKGROUND'); b.inputs[0].default_value = (*c, 1); b.inputs[1].default_value = e
 LIT = {  # 문틈빛, 앞 보조빛, 주변빛
     'dark': (60, 42, .2), 'dim': (30, 24, .13), 'phone': (55, 34, .18), 'on': (70, 190, .6), 'day': (380, 120, .55), 'sunset': (330, 90, .4)}
+SET = {}
 def inside(mode='dark', gap=.1, extra=True):
     """장롱 안. 왼쪽 뒤가 문틈(gap = 폭), 오른쪽 어둠이 주인 자리."""
     wall, side, fl = ('#4A3247', '#3C2839', '#5A3D48') if mode != 'on' else ('#9A6B45', '#855A38', '#B98550')
     box((9, .1, 4.4), wall, None, (0, 1.5, 1.6), bev=0); box((9, 5, .1), fl, None, (0, -.9, -.06), bev=0); box((.1, 4, 4.4), side, None, (3.55, -.2, 1.6), bev=0); box((.1, 4, 4.4), side, None, (-3.75, -.2, 1.6), bev=0)
     for x in (-1.4, .1, 1.6, 3.0): box((.06, .05, 4.2), side, None, (x, 1.44, 1.6), bev=.01)
-    for x in (-2.72-gap/2-.34, -2.72+gap/2+.34): box((.66, .08, 4.2), WOOD if mode in ('on', 'day', 'sunset') else '#6B4A3C', None, (x, 1.4, 1.6), bev=.02)
-    warm = (1, .62, .35) if mode == 'sunset' else (1, .9, .68); box((gap, .05, 4.2), '#FFB36B' if mode == 'sunset' else '#FFEFC2', None, (-2.72, 1.42, 1.6), bev=0, emit=2.2)
+    SET.clear(); SET.update(mode=mode, gap=gap)
+    SET['doors'] = [box((.66, .08, 4.2), WOOD if mode in ('on', 'day', 'sunset') else '#6B4A3C', None, (x, 1.4, 1.6), bev=.02) for x in (-2.72-gap/2-.34, -2.72+gap/2+.34)]
+    warm = (1, .62, .35) if mode == 'sunset' else (1, .9, .68); SET['slit'] = box((gap, .05, 4.2), '#FFB36B' if mode == 'sunset' else '#FFEFC2', None, (-2.72, 1.42, 1.6), bev=0, emit=2.2)
     cyl(.035, 7.2, '#C9CFD8', None, (0, 0, 2.7), (0, 90, 0)); k, f, a = LIT[mode]
     if extra:
         for x, c in ((1.62, '#54375F'), (2.9, '#3E4A6B')): box((.34, .5, 1.5), c, None, (x, .85, 1.85), bev=.12); cyl(.015, .2, '#C9CFD8', None, (x, .6, 2.64))
-    area((-3.3, -1.6, 2.6), (.6, 0, 1.2), k, .8, warm); area((.6, -5.5, 3.2), (.2, 0, 1.3), f, 3.5, (.86, .84, 1) if mode not in ('on', 'day', 'sunset') else (1, .95, .86)); world((.55, .45, .8) if mode not in ('on', 'day', 'sunset') else (1, .9, .8), a)
+    SET['key'] = area((-3.3, -1.6, 2.6), (.6, 0, 1.2), k, .8, warm); SET['fill'] = area((.6, -5.5, 3.2), (.2, 0, 1.3), f, 3.5, (.86, .84, 1) if mode not in ('on', 'day', 'sunset') else (1, .95, .86)); world((.55, .45, .8) if mode not in ('on', 'day', 'sunset') else (1, .9, .8), a)
 def drawer(x=.98, h=.5, w=.95): box((w, .8, h), '#7A5240', None, (x, .1, h/2), bev=.05); ball(.05, '#E3B23C', None, (x, -.33, h/2))
 def trio(pad={}, tie={}, sock={}, d=True):
     """세 옷의 기본 자리."""
     if d: drawer()
     return Padding(**{**dict(x=-1.5), **pad}), Tie(**{**dict(x=-.1), **tie}), Sock(**{**dict(x=.95, y=-.02, z=.5), **sock})
 def wide(x=0, z=1.12, y=-6.5, h=1.55, lens=38): camera((x, y, h), (x*.9, 0, z), lens)
-def cu(x, z, d=2.6, h=None, dx=0, lens=40): camera((x+dx, -d, h or z), (x, 0, z-.16), lens)
+def cu(x, z, d=2.6, h=None, dx=0, lens=40): d *= 1.16; camera((x+dx, -d, h or z), (x, 0, z-.17), lens)
 def cardpile(n=150, seed=4, hi=.95, w=3.0, y0=-1.1):
     r = random.Random(seed)
     for i in range(n): x = r.uniform(-w, w); y = r.uniform(y0, .5); z = r.uniform(.02, hi)*(.45+.55*math.cos(x*.5))*(.55+.45*(y-y0)/(.5-y0)); bcard(None, (x, y, z), (r.randint(-70, 20), r.randint(-35, 35), r.randint(-50, 50)), .6)
 def cabinets(mode):
     """온 동네 장롱. mode 'type' = 같은 글을 쓰는 중, 'open' = 문틈마다 빛."""
-    box((26, .1, 14), '#1B2140', None, (0, 2.4, 3), bev=0); r = random.Random(5); cs = ('#9C5F3C', '#7E4C73', '#3F7F78', '#B5803A', '#5A6AA8')
+    SET.clear(); SET['mode'] = 'town'; box((26, .1, 14), '#1B2140', None, (0, 2.4, 3), bev=0); r = random.Random(5); cs = ('#9C5F3C', '#7E4C73', '#3F7F78', '#B5803A', '#5A6AA8')
     for j in range(3):
         for i in range(5):
             x, z = (i-2)*1.72, j*1.5-.35; e = empty(None, (x, 1, z)); c = cs[(i+j*2) % 5]; me = (i == 2 and j == 1); g = .5 if mode == 'type' else .62
             box((1.56, 1.0, 1.36), '#2A1C22' if mode == 'type' else '#FFD98A', e, (0, .55, .68), bev=.02, emit=0 if mode == 'type' else 1.0)
-            for k in (-1, 1): box((.08, 1.1, 1.42), c, e, (k*.78, .45, .7), bev=.02); d = empty(e, (k*.76, -.1, 0), (0, 0, k*(66 if mode == 'type' else 46+12*((i+j) % 3)))); box((.72, .06, 1.34), c, d, (-k*.36, 0, .7), bev=.03); ball(.04, '#E3B23C', d, (-k*.62, -.06, .7))
+            for k in (-1, 1): box((.08, 1.1, 1.42), c, e, (k*.78, .45, .7), bev=.02); d = empty(e, (k*.76, -.1, 0), (0, 0, k*(66 if mode == 'type' else 46+12*((i+j) % 3)))); SET.setdefault('dr', []).append((d, i, j)); box((.72, .06, 1.34), c, d, (-k*.36, 0, .7), bev=.03); ball(.04, '#E3B23C', d, (-k*.62, -.06, .7))
             box((1.64, 1.1, .08), c, e, (0, .45, 1.42), bev=.02); box((1.64, 1.1, .08), c, e, (0, .45, 0), bev=.02)
-            o = Owner(x=x, y=.55, z=z+.98, s=.62, px=0 if mode == 'type' else r.uniform(-1, 1), pz=-.8 if mode == 'type' else .2, es=1 if mode == 'type' else 1.15)
-            if mode == 'type': s = empty(None, (x, .12, z+.38)); box((1.0, .05, .52), '#DDE9FF', s, bev=.03, emit=.9); text("포기하지\n마세요", .17, RED, s, (0, -.035, 0), ext=.003)
-            else: bubblebox("네?" if r.random() < .5 else "저도요", x, .05, z+.36, .17, '#FFFFFF')
+            o = Owner(x=x, y=.42, z=z+.98, s=.62, px=0 if mode == 'type' else r.uniform(-1, 1), pz=-.8 if mode == 'type' else .2, es=1 if mode == 'type' else 1.15)
+            if mode == 'type': s = empty(None, (x, .12, z+.38)); SET.setdefault('sg', []).append((s, i, j)); box((1.0, .05, .52), '#DDE9FF', s, bev=.03, emit=.9); text("포기하지\n마세요", .17, RED, s, (0, -.035, 0), ext=.003)
+            else: SET.setdefault('sg', []).append((bubblebox("네?" if r.random() < .5 else "저도요", x, .05, z+.36, .17, '#FFFFFF'), i, j))
     area((0, -5, 7), (0, 0, 2), 260 if mode == 'type' else 200, 5, (.7, .8, 1)); world((.45, .55, 1), .45)
 def hall(light_='day', door=0, box_=False, note=False):
     """현관. 장롱 쪽에서 본 현관문. door = 열린 각도."""
     sun = light_ == 'sunset'; room('#F2DFC4' if not sun else '#F0BE93', '#C9A074', None, 14); box((14, .06, .18), '#FFFFFF', None, (0, 2.5, .09), bev=.01)
-    box((1.9, .06, 3.0), '#FFF6D2' if not sun else '#FFC07A', None, (0, 2.52, 1.5), bev=0, emit=2.2 if door else .1)
+    SUN = box((1.9, .06, 3.0), '#FFF6D2' if not sun else '#FFC07A', None, (0, 2.52, 1.5), bev=0, emit=2.2 if door else .1)
     for k in (-1, 1): box((.16, .3, 3.05), '#FFFFFF', None, (k*.98, 2.4, 1.52), bev=.02)
-    box((2.12, .3, .16), '#FFFFFF', None, (0, 2.4, 3.1), bev=.02); d = empty(None, (-.9, 2.32, 0), (0, 0, -door)); box((1.8, .1, 2.96), '#2F7D5B', d, (.9, 0, 1.5), bev=.03)
+    box((2.12, .3, .16), '#FFFFFF', None, (0, 2.4, 3.1), bev=.02); SET.clear(); SET['mode'] = 'hall'; d = SET['door'] = empty(None, (-.9, 2.32, 0), (0, 0, -door)); box((1.8, .1, 2.96), '#2F7D5B', d, (.9, 0, 1.5), bev=.03)
     for z in (.85, 2.1): box((1.25, .03, .85), '#256448', d, (.9, -.055, z), bev=.03)
     ball(.09, '#E3B23C', d, (1.6, -.12, 1.4)); box((1.9, .9, .05), '#7A4A3A', None, (0, 1.75, .03), bev=.01)
     for x, c in ((1.6, '#CF2127'), (1.95, '#CF2127')): box((.24, .5, .16), c, None, (x, 1.9, .08), bev=.06)
     box((.12, .1, .2), '#FFFFFF', None, (1.5, 2.5, 1.75), bev=.03); ball(.035, '#F2602B', None, (1.5, 2.43, 1.78), emit=1)
     light(330, .55, (1, .93, .82) if not sun else (1, .62, .35), (.9, .88, 1) if not sun else (1, .75, .6))
-    if door: area((.6, 2.3, 3.4), (.2, -1.5, 0), 130, 1.4, (1, .9, .65) if not sun else (1, .5, .22))
+    if door: SET['glow'] = area((.6, 2.3, 3.4), (.2, -1.5, 0), 130, 1.4, (1, .9, .65) if not sun else (1, .5, .22))
 def back_ganshin(loc, turn=180): g = Man(loc, turn, top=RED, robe=True, hair=False, mouth='flat'); return g
 def note_big(rows, z=1.45, s=1, sz=.2, c='#FFF2A0'):
     e = empty(None, (0, 0, z), (0, -3, 0)); e.scale = (s,)*3; box((3.3, .05, 1.9), c, e, bev=.02); box((.7, .03, .26), '#9BC7F0', e, (0, -.03, .95), (0, 4, 0), bev=0)
     for i, t in enumerate(rows): text(t, sz, '#2B3E66', e, (0, -.035, (len(rows)-1)*sz*.8-i*sz*1.6), ext=.003)
     return e
 def calendar(x, z, t, y=1.2, rot=0, s=1): e = empty(None, (x, y, z), (0, rot, 0)); e.scale = (s,)*3; box((.9, .06, 1.0), '#FFFFFF', e, bev=.03); box((.9, .07, .24), RED, e, (0, -.003, .4), bev=.02); text(t, .34, INK, e, (0, -.045, -.06)); return e
-def msg(me, other, typing=None, who="치킨집 사장님", c='#BFD6F5'):
-    """큰 휴대폰 문자 화면."""
-    box((12, .1, 8), '#2C2140', None, (0, 1.2, 1.5), bev=0); e = empty(None, (0, 0, -.55)); box((2.9, .16, 4.3), '#15171B', e, (0, .1, 1.9), bev=.14); box((2.66, .05, 4.05), c, e, (0, 0, 1.9), bev=.06, emit=.45); box((2.66, .06, .4), '#3C5AA0', e, (0, -.005, 3.5), bev=.02); text(who, .2, '#FFFFFF', e, (0, -.05, 3.5))
-    box((2.0, .05, .62), '#FFFFFF', e, (-.22, -.03, 2.9), bev=.09, emit=.2); text(other, .2, INK, e, (-.22, -.07, 2.9))
-    box((2.5, .05, .62), '#FFFFFF', e, (0, -.03, 1.5), bev=.06, emit=.3); box((.5, .05, .42), '#F2C230', e, (.92, -.06, 1.5), bev=.06); text("전송", .15, INK, e, (.92, -.1, 1.5))
-    if typing is not None: text(typing, .34, RED, e, (-.9, -.07, 1.5), align='LEFT'); box((.03, .02, .4), INK, e, (-.84+.33*len(typing), -.07, 1.5), bev=0)
-    area((-2, -5, 4), (0, 0, 1.5), 180, 3, (1, .96, .92)); world((.6, .6, 1), .4); camera((.35, -5.0, 1.75), (0, 0, 1.55), 40)
+def msg(other, typing=None, who="치킨집 사장님", c='#BFD6F5', pad={}, tie={}):
+    """큰 휴대폰 문자 화면. 양옆에서 패딩과 넥타이가 들여다본다."""
+    inside('dim', extra=False); e = empty(None, (0, -.1, -.55)); SET['msg'] = e; box((2.9, .16, 4.3), '#15171B', e, (0, .1, 1.5), bev=.14); box((2.66, .05, 4.05), c, e, (0, 0, 1.5), bev=.06, emit=.45); box((2.66, .06, .4), '#3C5AA0', e, (0, -.005, 3.25), bev=.02, emit=.3); text(who, .2, '#FFFFFF', e, (0, -.05, 3.25), emit=.5)
+    b = SET['other'] = empty(e, (-.2, -.03, 2.6)); box((2.1, .05, .7), '#FFFFFF', b, bev=.09, emit=.5); text(other, .22 if '\n' in other else .42, INK, b, (0, -.04, 0))
+    box((2.5, .05, .62), '#FFFFFF', e, (0, -.03, 1.62), bev=.06, emit=.5); box((.5, .05, .42), '#F2C230', e, (.92, -.06, 1.62), bev=.06, emit=.3); text("전송", .15, INK, e, (.92, -.1, 1.62))
+    if typing is not None: SET['typed'] = text(typing, .44, RED, e, (-1.1, -.07, 1.62), align='LEFT'); SET['cur'] = box((.035, .02, .44), INK, e, (-1.04+.4*len(typing), -.07, 1.62), bev=0)
+    Padding(**{**dict(x=-2.12, z=2.45, px=1, pz=-.2, head=16), **pad}); Tie(**{**dict(x=2.05, z=2.5, px=-1, pz=-.2, head=-16, stain=1), **tie}); area((-1, -5, 4), (0, 0, 1.5), 90, 3, (1, .96, .92)); camera((.15, -5.9, 1.6), (0, 0, 1.43), 40)
 
 PIC = {}
 def pic(f): PIC[f.__name__] = f; return f
@@ -273,7 +275,7 @@ def slam():
 @pic
 def sock_ask(): inside('dark'); trio(dict(px=1), dict(px=1), dict(px=.9, pz=.5, mo=.35, mw=.7, sm=.2, toe=10)); cu(.98, 1.2, 2.9, 1.35)
 @pic
-def phone_talk(): inside('phone'); trio(dict(px=1, lid=.1), dict(px=1), dict(px=1)); Owner(px=-.2, pz=-1, x=2.2, z=1.95); Phone(mo=.5, x=1.95, z=.78, turn=-8); Hand(x=2.05, y=-.1, z=.75, c=-10, curl=.7, slen=.9); cu(1.8, 1.65, 3.9, 1.7)
+def phone_talk(): inside('phone'); trio(dict(px=1, lid=.1), dict(px=1), dict(px=1)); Owner(px=-.8, pz=-.6, x=2.85, z=2.1); Phone(x=2.0, z=.78, turn=-8); Hand(x=2.1, y=-.1, z=.75, c=-10, curl=.7, slen=.9); bubblebox("치킨 왔어요", 1.45, -.5, 2.3, .22, '#8FE3FF', rot=(0, -4, 0)); cu(1.75, 1.72, 4.1, 1.72)
 @pic
 def owner_shh(): inside('phone'); Owner(x=1.8, z=1.95, es=1.12, px=-1, br=-4); Hand(x=1.8, y=-.35, z=1.0, point=1, c=180, slen=1.1); Phone(x=2.65, y=-.1, z=.75, turn=-22, lid=.3); drawer(.55); Sock(x=.55, z=.5, px=1); cu(1.8, 1.8, 3.4, 1.8)
 @pic
@@ -311,7 +313,10 @@ def article():
 @pic
 def owner_star(): inside('phone'); Owner(x=1.4, z=1.95, star=1, es=1.3, pz=.3); Hand(x=.55, y=-.2, z=1.15, b=12, curl=1, c=180); Hand(x=2.3, y=-.2, z=1.15, b=-12, curl=1, c=180); drawer(-.45); Sock(x=-.45, z=.5, px=1, sm=.9, mo=.3, **{k: v for k, v in W8.items()}); Phone(x=3.0, y=-.1, z=.75, turn=-28, glow=30); cu(1.3, 1.75, 3.9, 1.8)
 @pic
-def dark_room(): inside('phone'); Phone(x=.3, y=-.4, z=.7, s=1.25, mo=.5, glow=24); Owner(x=1.6, z=1.95, px=-1, pz=-.2, es=1.1); Padding(x=-1.25, px=1, lid=.45, br=12, sm=-.5, head=14); cu(.2, 1.75, 4.3, 1.75)
+def dark_room():
+    inside('phone'); Phone(x=-.95, y=-.3, z=.72, s=1.1, turn=10, glow=20); Owner(x=2.1, z=2.0, s=.85, px=-1, pz=-.1, es=1.1); e = SET['pic'] = empty(None, (.62, -.25, 1.72)); box((1.9, .1, 1.5), '#F2C230', e, (0, .06, 0), bev=.04, emit=.25); box((1.74, .06, 1.34), '#6F7FB8', e, bev=.01, emit=.45)
+    SET['night'] = box((1.74, .05, 1.34), '#0B0E1C', e, (0, -.03, 0), bev=.01); SET['lamp'] = ball(.1, '#FFE27A', e, (0, -.1, .5), emit=2.5); cyl(.012, .2, INK, e, (0, -.08, .62)); box((1.1, .1, .07), '#8A5A34', e, (0, -.14, -.42), bev=.01, emit=.2); box((.5, .05, .32), '#C9D2E0', e, (0, -.2, -.22), bev=.03, emit=.35)
+    SET['gl'] = box((.66, .02, .46), NEON, e, (0, -.1, -.2), bev=.05, emit=.9); SET['wr'] = Owner(x=.62, y=-.4, z=1.83, s=.55, pz=-.8); cu(.55, 1.72, 4.0, 1.75)
 @pic
 def tie_boast(): inside('dark'); trio(dict(px=1, lid=.5, sm=-.3), dict(mo=.7, sm=.9, br=14, lid=.2, la=130, ra=65, hroll=-8, pz=.4), dict(px=-1, pz=.8, **W8)); cu(-.05, 1.75, 3.7, 1.85)
 @pic
@@ -349,11 +354,12 @@ def pad_again(): inside('dark', .4); Padding(x=-1.0, hand=1, lo=42, len=1.15, li
 def street():
     box((20, .1, 10), '#9ADBFF', None, (0, 5, 3), bev=0, emit=.3); [box((1.9, .8, h), c, None, (x, 4.2, h/2-1.4), bev=.03) for x, h, c in ((-1.2, 2.6, '#F2D08A'), (.8, 3.3, '#E7A9B5'), (2.9, 2.7, '#9CC3B2'), (5, 3.5, '#8FA9D6'))]; [box((.34, .05, .4), '#FFF3C4', None, (x+d, 3.78, z), bev=.01) for x in (-1.2, .8, 2.9) for d in (-.45, .45) for z in (.0, .75)]
     box((3.2, 2, 6), '#D98B6A', None, (-2.9, 1.0, 1.5), bev=.03); [box((.9, .03, .05), '#B56F50', None, (-3.9+.95*(i % 3)+.4*((i//3) % 2), -.02, -.8+.42*(i//3)), bev=0) for i in range(27)]
-    box((1.7, .14, 1.9), '#FFFFFF', None, (-2.35, -.02, 1.65), bev=.03); box((1.45, .1, 1.65), '#2A1F33', None, (-2.35, -.07, 1.65), bev=.01); box((.72, .08, 1.65), '#8FC7E8', None, (-2.72, -.12, 1.65), bev=.02); box((2.1, .7, .12), '#FFFFFF', None, (-2.25, -.3, .66), bev=.03); light(520, .7)
+    box((1.7, .14, 1.9), '#FFFFFF', None, (-2.35, -.02, 1.65), bev=.03); box((1.45, .1, 1.65), '#2A1F33', None, (-2.35, -.07, 1.65), bev=.01); box((.72, .08, 1.65), '#8FC7E8', None, (-2.72, -.12, 1.65), bev=.02); box((.95, .07, 1.7), '#8FC7E8', None, (-2.45, -.62, 1.65), bev=.02); [box((.8, .03, .06), '#FFFFFF', None, (-2.45, -.67, 1.1+.28*i), bev=.01) for i in range(5)]; box((2.1, .8, .12), '#FFFFFF', None, (-2.25, -.3, .66), bev=.03); light(520, .7)
 def sleeve(x, z, b, y=-.3, hand=True, curl=.2):
     """창밖으로 나온 패딩 팔."""
     e = empty(None, (x, y, z), (0, b, 0)); [box((.4-.01*i, .44, .34), Padding.C, e, (0, 0, .3*i), bev=.14) for i in range(5)]; box((.34, .4, .12), Padding.C2, e, (0, 0, 1.4), bev=.05)
     if hand: box((.24, .2, .24), SKIN, e, (0, 0, 1.56), bev=.07); [box((.055, .1, .22), SKIN, e, (-.09+.06*i, 0, 1.76), (0, -14+9*i, 0), bev=.025) for i in range(4)]; box((.07, .1, .18), SKIN, e, (.16, 0, 1.58), (0, 50, 0), bev=.03)
+    return e
 @pic
 def throw():
     street(); sleeve(-2.0, 1.5, 62); r = random.Random(2); [bcard(None, (-.1+r.uniform(0, 3.2), r.uniform(-.8, .6), 2.7-r.uniform(0, 2.3)), (r.randint(-50, 50), r.randint(-60, 60), r.randint(-50, 50)), .6) for i in range(26)]; camera((0, -6.2, 1.5), (-.1, 0, 1.15), 38)
@@ -365,7 +371,7 @@ def coo(): street(); Pigeon(x=-1.55, y=-.35, z=.72, turn=14, s=1.15, head=-8); b
 def pad99(): inside('day', .5); Padding(x=-.95, px=-1, lid=.3, sm=-.2, mo=.3, br=4, head=-16, rf=30, rb=90); Tie(x=.3, stain=1, px=-1, **W8); drawer(1.35); Sock(x=1.35, z=.5, px=-1, **W8); cu(-.4, 1.9, 4.0, 1.85)
 @pic
 def returned():
-    inside('day', .9); cardpile(150, 6, .95, 2.6); [Pigeon(x=x, y=y, z=z, turn=t, s=.72, wing=w, card=c) for x, y, z, t, w, c in ((-2.5, .3, 1.85, 40, 75, 1), (-1.55, .2, 2.15, 20, 80, 0), (-.55, -.1, 1.02, 15, 0, 1), (.75, -.2, .85, -25, 0, 1))]; Owner(x=2.1, z=1.95, star=1, es=1.3, px=-.8, pz=-.3); wide(-.2, 1.15, -6.0, 1.7)
+    inside('day', .9); cardpile(150, 6, .95, 2.6); [Pigeon(x=x, y=y, z=z, turn=t, s=.72, wing=w, card=c) for x, y, z, t, w, c in ((-2.3, .3, 1.6, 40, 75, 1), (-1.35, .2, 1.85, 20, 80, 0), (-.55, -.35, .62, 15, 0, 1), (.75, -.4, .55, -25, 0, 1))]; Owner(x=2.1, z=1.95, star=1, es=1.3, px=-.8, pz=-.3); wide(-.2, 1.15, -6.0, 1.7)
 @pic
 def revisit(): inside('phone', .3); cardpile(130, 7, .8); Owner(x=.9, z=1.95, star=1, es=1.35, px=-.5); [Hand(x=x, y=-.25, z=1.25, b=b, curl=0, c=180, slen=1.1) for x, b in ((.0, -14), (1.8, 14))]; Phone(x=2.65, y=-.2, z=.72, turn=-20, lid=.3); Pigeon(x=-1.15, y=-.4, z=.62, turn=35, s=.8, head=15); cu(.7, 1.7, 4.2, 1.8)
 @pic
@@ -374,7 +380,7 @@ def noface(): inside('phone'); cardpile(80, 12, .55); Phone(x=.1, y=-.3, z=.72, 
 def typing(): inside('phone'); laptop([("포기하지", .4, 1.1, RED), ("마세요!", .4, .6, RED)], (.1, .1, .5), (-4, 0, 0), .92, glow=16); box((3.2, 1.6, .5), '#7A5240', None, (.1, -.2, .24), bev=.04); [Hand(x=x, y=-1.05, z=.72, a=40, b=b, curl=.35, slen=.9) for x, b in ((-.55, 14), (.75, -14))]; Owner(x=2.15, y=.2, z=1.95, star=1, es=1.1, px=-1, pz=-.4); camera((.3, -4.9, 2.0), (.45, 0, 1.15), 38)
 def view(n, a, b, c):
     inside('phone'); laptop([("포기하지 마세요!", .2, 1.2, INK), ("조회수  %d" % n, .44, .68, RED if n else '#5A6478')], (.15, .5, .78), (-4, 0, 0), 1.0, glow=20); box((3.2, 1.2, .78), '#7A5240', None, (.15, .3, .38), bev=.04)
-    Padding(x=-1.75, z=2.6, y=-.1, head=22, turn=12, **a); Tie(x=1.95, z=2.72, y=-.1, stain=1, head=-22, turn=-10, **b); Sock(x=1.15, y=-.75, z=.6, s=.7, turn=-20, **c); camera((.1, -5.2, 1.85), (.1, 0, 1.25), 38)
+    Padding(x=-1.75, z=2.6, y=-.1, head=22, turn=12, **a); Tie(x=1.95, z=2.72, y=-.1, stain=1, head=-22, turn=-10, **b); Sock(x=1.15, y=-.75, z=.6, s=.7, turn=-20, **c); camera((.1, -6.1, 1.85), (.1, 0, 1.38), 38)
 @pic
 def view0(): view(0, dict(px=1, pz=-.5, sm=-.3, **W8), dict(px=-1, pz=-.5, sm=-.3, **W8), dict(px=-1, sm=-.3, **W8))
 @pic
@@ -388,17 +394,17 @@ def listen(): inside('dark'); [bubblebox("타닥", x, .6, z, .15, '#FFE27A', rot
 @pic
 def town(): cabinets('type'); camera((0, -6.6, 2.1), (0, .8, 1.55), 38)
 @pic
-def same(): inside('dark'); trio(dict(px=.3, lid=.25, sm=-.2, mo=.25, br=-10), dict(px=.3, sm=-.2, stain=1, **W8), dict(px=.3, sm=-.1, **W8)); [Owner(x=x, y=1.25, z=z, s=.45, px=-.3) for x, z in ((-2.3, 2.35), (-.8, 2.5), (.75, 2.2), (2.1, 2.3), (1.9, 1.2), (3.0, 1.75))]; wide(-.2, 1.25, -5.3)
+def same(): cabinets('type'); camera((-.3, -5.2, 1.9), (0, .8, 1.62), 38)
 @pic
 def nothing(): inside('phone'); Owner(x=1.2, z=1.95, lid=.4, px=.9, pz=.3); Hand(x=2.05, y=-.25, z=1.15, b=26, curl=0, c=180, slen=1.0); Phone(x=.1, y=-.3, z=.75, turn=12, s=1.15, glow=24); drawer(-1.2); Sock(x=-1.2, z=.5, px=1, lid=.2); cu(.5, 1.7, 4.0, 1.75)
 @pic
-def msg_in(): msg(None, "내일 여섯 시 배달\n괜찮으세요?", "")
+def msg_in(): msg("내일 여섯 시 배달\n괜찮으세요?", "", pad=W8, tie=W8)
 @pic
-def msg_ne(): msg(None, "내일 여섯 시 배달\n괜찮으세요?", "네")
+def msg_ne(): msg("내일 여섯 시 배달\n괜찮으세요?", "네", pad=dict(sm=.2), tie=dict(sm=.6, la=60))
 @pic
-def msg_nep(): msg(None, "내일 여섯 시 배달\n괜찮으세요?", "넵")
+def msg_nep(): msg("내일 여섯 시 배달\n괜찮으세요?", "넵", pad=dict(sm=-.2, br=12), tie=dict(sm=-.1, **W8))
 @pic
-def msg_bang(): msg(None, "내일 여섯 시 배달\n괜찮으세요?", "넵!")
+def msg_bang(): msg("내일 여섯 시 배달\n괜찮으세요?", "넵!", pad=dict(W8, sm=.9, lo=50), tie=dict(W8, sm=1, la=150, ra=150))
 @pic
 def hush(): inside('phone'); Padding(x=-.75, px=.8, lid=.25, sm=-.1, mo=.2, mw=.6, br=8, head=12, rf=62, ro=-22, rb=70); Tie(x=.5, stain=1, px=-.8, **W8); drawer(1.5); Sock(x=1.5, z=.5, px=-1, pz=.5, **W8); cu(.05, 1.85, 4.1, 1.8)
 def crowd(a, b, c, fx=()):
@@ -412,13 +418,17 @@ def c_nep(): crowd(dict(pz=-.8, px=.3, sm=-.2, **W8), dict(pz=-.8, sm=-.2, la=70
 @pic
 def c_bang(): crowd(dict(pz=-.6, sm=.9, mo=.4, lo=60, ro=30, **W8), dict(mo=1, sm=1, ra=165, la=165, pz=-.4, **W8), dict(mo=.5, sm=.9, toe=35, **W8))
 @pic
-def c_gone(): crowd(dict(lid=.45, pz=-1, sm=-.9, mo=.15, br=-12, hroll=8), dict(lid=.5, pz=-1, sm=-1, br=-20, la=5, ra=5, bend=-5, hroll=12), dict(lid=.5, pz=-1, sm=-.9, roll=10))
+def c_gone(): msg("내일 여섯 시 배달\n괜찮으세요?", "넵!", pad=dict(lid=.45, pz=-1, sm=-.9, br=-12, hroll=8), tie=dict(lid=.5, pz=-1, sm=-1, br=-20, la=5, ra=5, bend=-5, hroll=12))
 @pic
 def hour():
     inside('phone'); Padding(x=-1.35, lid=.95, hroll=14, roll=-5, sm=0, mo=.2, mw=.6); Tie(x=-.3, lid=.95, roll=5, hroll=-18, sm=0, stain=1); drawer(.7); Sock(x=.6, z=.5, lid=.95, roll=-12, sm=0); cyl(.42, .08, '#FFFFFF', None, (2.55, .5, 2.15), (90, 0, 0)); cyl(.46, .06, RED, None, (2.55, .53, 2.15), (90, 0, 0)); box((.04, .03, .3), INK, None, (2.55, .44, 2.28), bev=.01); box((.04, .03, .2), INK, None, (2.62, .44, 2.1), (0, 120, 0), bev=.01)
     Owner(x=1.75, z=1.75, lid=.25, pz=-1, px=-.1, s=.9); Phone(x=1.8, y=-.6, z=.55, turn=175, s=.85, glow=24); Hand(x=1.8, y=-.75, z=.35, curl=.6, slen=.7); Chicken(x=2.75, y=-.3, z=.3, s=.75, lid2=60); wide(.3, 1.15, -6.0)
 @pic
-def replying(): inside('phone'); Owner(x=1.2, z=1.95, es=1.15, px=-1, br=-8, lid=.1); Phone(x=.25, y=-.3, z=.8, s=1.1, turn=14, glow=24, mo=.2); Hand(x=1.35, y=-.55, z=.75, b=-35, point=1, slen=1.0); Padding(x=-1.25, lid=.6, px=1, sm=-.3, head=14, hroll=6); cu(.35, 1.7, 4.1, 1.75)
+def replying():
+    """생각보다 더 좋아했대요: 내 짐작 막대와 실제 막대."""
+    inside('phone'); Phone(x=-1.45, y=-.25, z=.7, s=1.0, turn=12, glow=24); Owner(x=2.02, z=2.05, s=.85, es=1.1, px=-1, br=-10)
+    for k, (x, h, c, t) in enumerate(((.0, .5, '#8B95A8', "내 짐작"), (1.12, 1.1, '#FF6B7A', "실제"))): e = empty(None, (x, -.1, 1.14)); SET['bar%d' % k] = e; box((.62, .4, h), c, e, (0, 0, h/2), bev=.06, emit=.4); SET['lb%d' % k] = bubblebox(t, x, -.45, .93, .17, '#FFF1D6')
+    cu(.35, 1.62, 4.2, 1.7)
 @pic
 def ne_ai(): inside('dim'); Phone(x=.2, y=-.4, z=.65, s=1.45, mo=.25, glow=24); Owner(x=1.55, z=1.95, px=-1, pz=-.1, es=1.3); cu(.55, 1.65, 3.4, 1.65)
 @pic
@@ -462,8 +472,10 @@ def btn_shake(): upload(.12, h=.06)
 def onlyme(): inside('phone'); Owner(x=.9, z=1.95, px=-.8, pz=-.6, es=1.28, br=-14); Hand(x=.15, y=-.4, z=.85, b=-20, point=1, c=10, slen=1); Phone(x=2.1, y=-.2, z=.72, turn=-18, s=1.1, glow=26); [Owner(x=x, y=1.2, z=z, s=.34, px=p) for x, z, p in ((-.9, 2.4, 1), (-1.4, 1.7, 1), (-.4, 1.9, 1), (2.9, 2.4, -1), (2.0, 2.55, -1))]; cu(.65, 1.7, 3.9, 1.75)
 @pic
 def tshirt():
-    inside('phone'); Phone(x=-1.25, y=-.3, z=.75, s=1.1, turn=12, mo=.5, glow=26); box((1.1, .3, 1.2), '#FF8FB1', None, (.35, 0, 1.5), bev=.1); [box((.42, .28, .42), '#FF8FB1', None, (.35+k*.66, 0, 1.88), (0, k*38, 0), bev=.09) for k in (-1, 1)]; Face(empty(None, (.35, -.18, 1.55)), (0, 0, 0), 1.25, glow=.2).set({**FACE, 'sm': 1, 'mo': .4}); cyl(.02, .3, '#C9CFD8', None, (.35, 0, 2.35)); heart(.02, -.18, 1.1, .6); heart(.7, -.18, 1.1, .6)
-    o = Owner(x=1.95, z=1.95, px=-1, es=1.15, lid=.15); cu(.35, 1.7, 4.2, 1.75)
+    """민망한 티셔츠를 입은 사람(몸만)과, 둘러싼 눈들."""
+    inside('dim', extra=False); P = '#FF8FB1'; e = SET['shirt'] = empty(None, (.3, 0, 2.35)); cyl(.02, .3, '#C9CFD8', e, (0, 0, .0)); cyl(.02, .9, '#C9CFD8', e, (0, 0, -.16), (0, 90, 0)); box((1.05, .3, 1.15), P, e, (0, 0, -.75), bev=.08, emit=.15); [box((.5, .29, .36), P, e, (k*.62, 0, -.38), (0, k*34, 0), bev=.08, emit=.15) for k in (-1, 1)]; box((.34, .32, .1), '#D9628A', e, (0, -.01, -.2), bev=.04)
+    text("나만 봐", .3, RED, e, (0, -.17, -.62), emit=.3); h = heart(0, 0, 0, 1.1); h.parent = e; h.location = (0, -.16, -1.02)
+    SET['eyes'] = [Owner(x=x, y=.3, z=z, s=s, px=(1 if x < .3 else -1), pz=(.6 if z < 1.3 else -.2)) for x, z, s in ((-1.55, 2.35, .55), (-1.75, 1.6, .62), (-1.05, 1.15, .5), (-.85, 1.95, .5), (1.5, 2.45, .5), (2.15, 1.95, .6), (1.55, 1.5, .55), (2.25, 1.15, .5))]; cu(.3, 1.72, 4.1, 1.75)
 @pic
 def regret(): inside('phone'); Owner(x=.7, z=1.95, lid=.5, pz=-.8, px=.5, br=-20); Phone(x=-.6, y=-.25, z=.75, s=1.1, turn=12, lid=.3, glow=24); Padding(x=2.05, px=-1, lid=.5, br=14, sm=-.6, head=-14); cu(.7, 1.75, 4.0, 1.75)
 @pic
@@ -478,13 +490,14 @@ def hide():
 @pic
 def curse(): inside('phone'); Padding(x=-1.0, lf=95, lo=-12, lb=55, rf=20, lid=.5, px=1, sm=-.5, br=-14); Tie(x=.1, la=150, ra=20, lid=.4, px=1, sm=-.6, br=-14, stain=1); drawer(1.1); Sock(x=1.1, z=.5, lid=.3, px=.9, sm=-.5, mo=.2, mw=.6, br=-24); Phone(x=2.15, y=-.25, z=.6, turn=-14, glow=26); cu(.7, 1.45, 4.0, 1.6)
 def noti(rows, es=1):
-    inside('phone'); Phone(x=-.15, y=-.2, z=.62, s=1.2, mo=.4, glow=30); [bubblebox(t, x, -.15, z, .15, c, rot=(0, a, 0)) for t, x, z, c, a in rows]; Owner(x=1.35, z=1.95, es=es, px=-.9, pz=-.1, star=1); cu(.3, 1.65, 4.0, 1.7)
+    """깜깜한 데서 휴대폰만 번쩍인다."""
+    inside('dim', .05); Phone(x=-1.15, y=-.2, z=.66, s=1.15, turn=8, glow=34, sm=1); SET['nt'] = [bubblebox(t, x, -.35, z, .2, c, rot=(0, a, 0)) for t, x, z, c, a in rows]; Owner(x=1.55, z=1.3, es=es, px=-.9, pz=.5, star=1); cu(.35, 1.72, 4.1, 1.75)
 @pic
-def noti1(): noti([("저도 한 시간 걸려요", -1.35, 2.3, '#FFFFFF', -4)], 1.3)
+def noti1(): noti([("저도 한 시간 걸려요", .85, 2.15, '#FFFFFF', -3)], 1.3)
 @pic
-def noti2(): noti([("저도 한 시간 걸려요", -1.4, 2.35, '#FFFFFF', -4), ("넵을 네로 고치다\n잠들었어요", -1.45, 1.75, '#FFE27A', 3)], 1.25)
+def noti2(): noti([("저는 넵을 네로\n고치다 잠들었어요", .85, 2.15, '#FFE27A', 3)], 1.25)
 @pic
-def noti3(): noti([("저도요", -1.7, 2.45, '#FFFFFF', -5), ("잠들었어요", -1.55, 1.98, '#FFE27A', 3), ("저는 퇴사했어요", -1.5, 1.45, '#FF9DB0', -3), ("저도", .55, 2.5, '#FFFFFF', 4)], 1.3)
+def noti3(): noti([("저도요", -.05, 2.5, '#FFFFFF', -5), ("저는 퇴사했어요", .85, 2.02, '#FF9DB0', -3), ("저도", 1.9, 2.52, '#FFFFFF', 4)], 1.3)
 @pic
 def toofar(): inside('phone'); Owner(x=.9, z=1.95, es=1.4, px=-.9, br=-12); Hand(x=.15, y=-.3, z=1.2, b=-12, curl=0, c=180, slen=1.1); Phone(x=-.95, y=-.25, z=.75, s=1.1, turn=12, glow=28); Tie(x=2.1, stain=1, px=-1, sm=-.4, mo=.3, **W8); cu(.55, 1.75, 4.0, 1.75)
 @pic
@@ -502,7 +515,7 @@ def bigidea(): inside('on', .22); Phone(x=-.3, y=-.3, z=.72, s=1.2, mo=.5, glow=
 @pic
 def sagol(): inside('on', .22); Padding(x=-.5, lid=.45, sm=.7, mo=.25, px=.8, br=2, head=12, lf=45, rf=45, lb=65, rb=65, lo=-6, ro=-6); cyl(.2, .18, '#2A2A2E', None, (-.5, -.85, 1.5), r2=.3); cyl(.27, .02, '#F7EBD3', None, (-.5, -.85, 1.59)); [ball(.07+.02*i, '#FFFFFF', None, (-.15+.1*(i % 2), -.85, 1.8+.16*i)) for i in range(3)]; Tie(x=.85, stain=1, px=-1, lid=.3); cu(.05, 1.8, 4.0, 1.8)
 @pic
-def mom(): msg(None, "그래.", None, "엄마", '#F6D9D5')
+def mom(): msg("그래.", "", "엄마", '#F6D9D5', pad=W8, tie=W8)
 @pic
 def freeze(): inside('phone', .22); trio(dict(px=1, sm=-.7, **W8), dict(px=1, sm=-.8, stain=1, la=30, ra=30, **W8), dict(px=1, sm=-.8, **W8)); Owner(x=2.1, z=1.9, es=1.35, pz=-.9, br=-14); Phone(x=2.1, y=-.6, z=.5, turn=178, s=.8, glow=22); wide(.25, 1.25, -5.5, 1.6)
 @pic
@@ -515,7 +528,10 @@ def stack():
 @pic
 def dont_say(): inside('day', .6); Padding(x=-.95, px=.8, lid=.2, sm=.3, br=-4, mo=.15, mw=.6, head=14, rf=62, ro=-22, rb=70); Tie(x=.3, stain=1, px=-1, sm=.5, **W8); drawer(1.35); Sock(x=1.35, z=.5, px=-1, sm=.6, **W8); cu(-.25, 1.85, 4.2, 1.85)
 @pic
-def zero(): inside('on', .6); Phone(x=-1.3, y=-.3, z=.72, s=1.15, turn=10, mo=.5, glow=8); [(box((.34, .3, h), c, None, (x, .1, .45+h/2), bev=.05)) for x, h, c in ((.05, .08, '#8FD0F5'), (.5, .35, '#8FD0F5'), (.95, .75, '#58B86B'), (1.4, 1.2, '#F2C230'), (1.85, 1.75, RED))]; box((2.5, .7, .45), '#7A5240', None, (.95, .1, .22), bev=.04); text("0명", .24, INK, None, (.05, -.1, .78)); text("20만 명", .3, INK, None, (1.75, -.1, 2.42)); cu(.25, 1.55, 4.5, 1.7)
+def zero():
+    inside('on', .6); Phone(x=-1.35, y=-.3, z=.72, s=1.05, turn=10, glow=8); SET['bars'] = []
+    for x, h, c in ((.05, .06, '#8FD0F5'), (.5, .3, '#8FD0F5'), (.95, .6, '#58B86B'), (1.4, .95, '#F2C230'), (1.85, 1.35, RED)): e = empty(None, (x, .1, .45)); box((.34, .3, h), c, e, (0, 0, h/2), bev=.05); SET['bars'].append(e)
+    box((2.5, .7, .45), '#7A5240', None, (.95, .1, .22), bev=.04); SET['t0'] = text("0명", .28, INK, None, (.05, -.1, .78)); SET['t1'] = text("20만 명", .34, RED, None, (1.6, -.1, 2.08)); cu(.3, 1.6, 4.3, 1.7)
 @pic
 def day30(): inside('on', .6); calendar(-1.1, 1.65, "30일", .4, -5, 1.35); Phone(x=.2, y=-.3, z=.72, s=1.15, mo=.4, glow=8, lid=.2); Owner(x=1.6, y=-.2, z=1.9, lid=.2, star=1, px=-1); box((1.3, .4, 2.6), '#54375F', None, (1.65, .3, 1.5), bev=.15); cu(.2, 1.6, 4.1, 1.65)
 @pic
@@ -529,14 +545,14 @@ def cheer(): inside('on', .6); trio(dict(puff=1.15, lo=150, ro=150, mo=.8, sm=1,
 def fan(rows):
     inside('phone', .5); Phone(x=-1.5, y=-.25, z=.62, s=1.05, turn=10, mo=.6, glow=26, sm=1); e = empty(None, (.45, .1, 1.72), (0, -2, 0)); box((3.3, .08, 1.35), '#FFE27A', e, bev=.05, emit=.12); [text(t, s, c, e, (0, -.06, z), ext=.004) for t, s, z, c in rows]
 @pic
-def fan1(): fan([("문 앞에 두고 가세요 님", .29, .3, RED), ("사랑해요!", .36, -.28, INK)]); [heart(x, -.2, z, s, a) for x, z, s, a in ((-1.1, 2.5, 1, -10), (2.15, 2.5, 1.2, 10), (2.25, 1.15, .9, 6))]; camera((.1, -4.9, 1.75), (.1, 0, 1.3), 38)
+def fan1(): fan([("문 앞에 두고 가세요 님", .29, .3, RED), ("사랑해요!", .36, -.28, INK)]); [heart(x, -.2, z, s, a) for x, z, s, a in ((-1.1, 2.5, 1, -10), (2.15, 2.5, 1.2, 10), (2.25, 1.15, .9, 6))]; camera((.1, -5.6, 1.75), (.1, 0, 1.45), 38)
 @pic
 def request():
     inside('phone', .5); Phone(x=-1.6, y=-.25, z=.62, s=1.05, turn=10, mo=.3, es=.9, glow=24); e = empty(None, (.1, .1, 1.6)); box((2.3, .08, 1.5), '#FFFFFF', e, bev=.04, emit=.3); text("이름", .22, '#5A6478', e, (-.85, -.06, .45)); box((2.0, .04, .5), '#E3F0FF', e, (0, -.05, .02), bev=.04); text("문 앞에 두고 가세요", .22, RED, e, (0, -.08, .02)); text("이 이름으로 올렸어요", .13, '#5A6478', e, (0, -.06, -.48)); Owner(x=2.1, z=1.95, es=1.4, px=-1, pz=-.3, br=-10); cu(.35, 1.65, 4.4, 1.7)
 @pic
 def turn_head(): inside('dark', .5); trio(dict(px=1, lid=.4, sm=-.4, head=26, br=6), dict(px=1, lid=.35, sm=-.5, head=24, stain=1, br=6), dict(px=1, pz=.5, lid=.2, sm=-.3, turn=22)); Owner(x=2.2, z=1.9, lid=.2, px=-1, pz=-.5, br=-16, es=1.15); wide(.2, 1.25, -5.6, 1.6)
 @pic
-def fan2(): fan([("문 앞에 두고 가세요 님", .29, .3, RED), ("결혼했어요?", .36, -.28, INK)]); Pigeon(x=2.1, y=-.5, z=.6, turn=-25, s=.75, card=0); box((.9, .7, .6), '#7A5240', None, (2.1, -.4, .3), bev=.04); [heart(x, -.2, z, s, a) for x, z, s, a in ((-1.1, 2.5, 1, -10), (.9, 2.6, 1, 8))]; camera((.2, -5.0, 1.75), (.15, 0, 1.3), 38)
+def fan2(): fan([("문 앞에 두고 가세요 님", .29, .3, RED), ("결혼했어요?", .36, -.28, INK)]); Pigeon(x=2.1, y=-.5, z=.6, turn=-25, s=.75, card=0); box((.9, .7, .6), '#7A5240', None, (2.1, -.4, .3), bev=.04); [heart(x, -.2, z, s, a) for x, z, s, a in ((-1.1, 2.5, 1, -10), (.9, 2.6, 1, 8))]; camera((.2, -5.6, 1.75), (.15, 0, 1.45), 38)
 @pic
 def famous_door(): inside('dark', .5); Tie(x=-.1, mo=.35, lid=.4, sm=-.2, br=10, stain=1, ra=75, la=20, head=-12, px=-1); Padding(x=-1.5, px=1, lid=.35); d = empty(None, (1.35, .4, .45)); box((1.0, .1, 1.75), '#2F7D5B', d, (0, 0, .87), bev=.03); [box((.7, .03, .5), '#256448', d, (0, -.06, z), bev=.02) for z in (.5, 1.25)]; ball(.06, '#E3B23C', d, (.36, -.1, .85)); box((1.3, .1, .16), '#F2C230', d, (0, -.02, 1.9), bev=.03); [cyl(.09, .3, '#F2C230', d, (x, -.02, 2.05), r2=.01, seg=4) for x in (-.5, -.17, .17, .5)]; cu(.15, 1.8, 4.3, 1.8)
 @pic
@@ -552,25 +568,25 @@ def rename(): inside('phone', .6); laptop([("이름", .2, 1.22, '#5A6478'), ("�
 @pic
 def clap1(): inside('dark', .5); drawer(.3); Sock(x=.3, z=.5, mo=.25, mw=.7, px=-.5, pz=.3, toe=48, sm=.5, br=-16, bow=6); Tie(x=-.85, stain=1, px=1, pz=-.7, sm=.4, head=14); cu(.1, 1.35, 3.3, 1.5)
 @pic
-def wait_(): inside('day', .6); trio(dict(px=-1, lid=.0, sm=-.2, head=-18, **W8), dict(px=-1, sm=-.2, ra=150, stain=1, head=-16, **W8), dict(px=-1, sm=-.2, mo=.2, mw=.6, turn=-20, **W8)); wide(-.5, 1.25, -5.4, 1.65)
+def wait_(): inside('day', .6); trio(dict(W8, px=-1, sm=-.2, head=-18), dict(W8, px=-1, sm=-.2, ra=60, stain=1, head=-16), dict(W8, px=-1, sm=-.2, turn=-20)); Owner(x=2.2, z=1.95, es=1.15, px=-1, br=-12); wide(-.1, 1.25, -6.0, 1.6)
 @pic
 def peek():
     box((20, .1, 9), '#F2DFC4', None, (0, 1.6, 3), bev=0); box((20, 6, .1), '#C9A074', None, (0, 0, -.05), bev=0); [box((1.75, .12, 4.6), WOOD, None, (k*1.42, .3, 1.9), bev=.04) for k in (-1, 1)]; [box((1.25, .05, 3.6), '#A06C40', None, (k*1.48, .22, 1.9), bev=.03) for k in (-1, 1)]; [ball(.08, '#E3B23C', None, (k*.78, .1, 1.5)) for k in (-1, 1)]; box((1.2, .05, 4.6), '#2A1C26', None, (0, 1.3, 1.9), bev=0)
     Padding(x=-.02, y=.62, z=3.15, px=-.9, sm=0, **W8); Tie(x=.06, y=.5, z=2.62, px=-.9, sm=0, stain=1, la=20, ra=20, **W8); Sock(x=.0, y=.05, z=.28, px=-.9, pz=.3, sm=0, **W8); light(260, .55, (1, .93, .82)); camera((-.9, -4.9, 1.7), (0, 0, 1.45), 36)
 @pic
-def doorback(): hall('day', 0); g = back_ganshin((.1, .8, .02)); g.arm('l', 62, 16, 20).arm('r', 6, 8, 8).bow(4); camera((-1.6, -3.9, 1.75), (.1, 1.2, 1.2), 36)
+def doorback(): hall('day', 0); g = back_ganshin((.1, .8, .02)); g.arm('l', 62, 16, 20).arm('r', 6, 8, 8).bow(4); camera((-.95, -4.1, 1.75), (.1, 1.2, 1.25), 36)
 @pic
-def dooropen(): hall('day', 92); Chicken(x=.05, y=1.75, z=.06, s=.85); box((.5, .02, .34), '#FFF2A0', None, (.05, 1.4, .72), (-14, 4, 0), bev=0); g = back_ganshin((1.55, .1, .02), 205); g.nod(-6); camera((-.9, -3.9, 1.9), (.25, 1.2, .95), 36)
+def dooropen(): hall('day', 92); Chicken(x=.05, y=1.75, z=.06, s=.85); SET['nt'] = box((.5, .02, .34), '#FFF2A0', None, (.05, 1.4, .72), (-14, 4, 0), bev=0); g = back_ganshin((1.35, -.1, .02), 180); g.nod(-6); camera((1.45, -4.5, 1.9), (.65, 1.2, 1.15), 36)
 @pic
-def note1(): room('#F2DFC4', '#C9A074', None, 14); note_big(["'문 앞에 두고 가세요' 님 맞죠?", "글 잘 읽었어요."], 1.6, .98, .22); Hand(x=1.75, y=-.15, z=.35, b=-12, curl=.35, slen=1); light(420, .7); camera((.1, -4.9, 1.65), (.1, 0, 1.25), 38)
+def note1(): room('#F2DFC4', '#C9A074', None, 14); note_big(["'문 앞에 두고 가세요' 님 맞죠?", "글 잘 읽었어요."], 1.45, .84, .24); Hand(x=1.5, y=-.15, z=.35, b=-12, curl=.35, slen=1); light(420, .7); camera((.1, -4.9, 1.6), (.1, 0, 1.22), 38)
 @pic
-def note2(): room('#F2DFC4', '#C9A074', None, 14); note_big(["저도 내향인이라", "벨만 누르고 갑니다.", "답장은 '네', 한 글자면 돼요."], 1.6, .98, .22); Hand(x=1.75, y=-.15, z=.35, b=-12, curl=.35, slen=1); light(420, .7); camera((-.05, -4.3, 1.65), (.1, 0, 1.3), 38)
+def note2(): room('#F2DFC4', '#C9A074', None, 14); note_big(["저도 내향인이라", "벨만 누르고 갑니다.", "답장은 '네', 한 글자면 돼요."], 1.45, .84, .24); Hand(x=1.5, y=-.15, z=.35, b=-12, curl=.35, slen=1); light(420, .7); camera((-.05, -4.9, 1.6), (.1, 0, 1.22), 38)
 @pic
 def backtell(): hall('day', 92); Chicken(x=-.55, y=1.75, z=.06, s=.8); g = back_ganshin((.25, .6, .02)); g.arm('l', 50, 2, 60).arm('r', 50, 2, 60).bow(6).nod(-14); e = empty(None, (.95, .2, 1.55), (0, 0, 0)); p = Phone(x=1.15, y=.3, z=.95, s=.55, glow=4); p2 = g.arm('r', 20, 40, 70); camera((.2, -3.7, 1.75), (.15, .8, 1.15), 36)
 @pic
-def perfect(): hall('day', 92); g = back_ganshin((0, .5, .02)); g.arm('l', 30, 100, 40).arm('r', 30, 100, 40).nod(16); Chicken(x=-.95, y=1.75, z=.06, s=.75); camera((.9, -3.3, 1.2), (.0, .6, 1.25), 36)
+def perfect(): hall('day', 92); g = back_ganshin((0, .5, .02)); g.arm('l', 30, 100, 40).arm('r', 30, 100, 40).nod(16); Chicken(x=-.95, y=1.75, z=.06, s=.75); camera((.12, -3.7, 1.5), (.0, .6, 1.3), 36)
 @pic
-def crouch(): hall('sunset', 92); g = back_ganshin((.3, 1.0, -.3)); g.bow(16).nod(-20).arm('r', 50, 10, 40).arm('l', 50, 10, 40); Chicken(x=-.6, y=1.65, z=.06, s=.8); [paperball(x, y, .1, .1, i) for i, (x, y) in enumerate(((1.3, .6), (1.0, .2), (1.55, 1.1), (-.35, .3), (.75, -.1), (1.8, .4)))]; camera((-.7, -3.8, 1.9), (.1, 1, .85), 36)
+def crouch(): hall('sunset', 92); g = back_ganshin((.3, 1.0, -.3)); g.bow(16).nod(-20).arm('r', 50, 10, 40).arm('l', 50, 10, 40); Chicken(x=-.6, y=1.65, z=.06, s=.8); SET['pb'] = [ball(.1, '#FFF8E6', None, (x, y, .1)) for i, (x, y) in enumerate(((1.3, .6), (1.0, .2), (1.55, 1.1), (-.35, .3), (.75, -.1), (1.8, .4)))]; camera((.3, -4.0, 1.9), (.25, 1, .9), 36)
 @pic
 def leave(): inside('sunset', .9); Padding(x=-.6, lid=.3, px=-.7, sm=.7, mo=.25, head=-14, br=-4, rf=20); Tie(x=.6, stain=1, px=-1, lid=.15, sm=.2, head=-14, ra=60); drawer(1.65); Sock(x=1.65, z=.5, px=-1, sm=.2, **W8); cu(.1, 1.85, 4.2, 1.8)
 @pic
@@ -591,8 +607,8 @@ def mate2(): mates(dict(px=1, lid=.15, sm=-.3, mo=.25, flat=.2, br=-16, mw=.7), 
 def mate3(): mates(dict(px=1, sm=.5, br=-10, es=1.12), dict(px=-1, sm=1, mo=.45, br=-14, toe=25, es=1.1), .58); text("~", .8, '#FFF2A0', None, (1.55, -.3, 1.95), (90, -10, 0), emit=1, ext=.02); cu(.15, 1.35, 3.1, 1.5)
 @pic
 def pair():
-    inside('day', .9); drawer(.35, .5, 2.4); m = Sock(mirror=-1, x=-.02, z=.5, y=-.1, lid=.95, sm=1, roll=6, toe=20); s = Sock(x=.7, z=.5, y=-.1, lid=.95, sm=1, roll=-6, toe=20); [box((.06, .03, .3), '#FFE27A', None, (.34+.72*math.sin(R(a)), -.2, 1.55+.62*math.cos(R(a))), (0, a, 0), bev=.015, emit=1) for a in (-52, -26, 0, 26, 52)]; text("짝!", .42, RED, None, (.36, -.3, 2.42), (90, -4, 0), ext=.03, emit=.4)
-    Padding(x=-1.35, px=1, pz=-.6, sm=1, lo=18, lid=.1, head=18); Tie(x=1.95, stain=1, px=-1, pz=-.6, sm=1, lid=.1, head=-18); camera((.2, -4.8, 1.75), (.25, 0, 1.3), 38)
+    inside('day', .9); drawer(.35, .5, 2.4); m = Sock(mirror=-1, x=-.02, z=.5, y=-.1, lid=.95, sm=1, roll=6, toe=20); s = Sock(x=.7, z=.5, y=-.1, lid=.95, sm=1, roll=-6, toe=20); [box((.06, .03, .3), '#FFE27A', None, (.34+.72*math.sin(R(a)), -.2, 1.55+.62*math.cos(R(a))), (0, a, 0), bev=.015, emit=1) for a in (-52, -26, 0, 26, 52)]; text("짝!", .42, RED, None, (.36, -.35, 2.3), (90, -4, 0), ext=.03, emit=.4)
+    Padding(x=-1.35, px=1, pz=-.6, sm=1, lo=18, lid=.1, head=18); Tie(x=1.95, stain=1, px=-1, pz=-.6, sm=1, lid=.1, head=-18); camera((.2, -5.6, 1.75), (.25, 0, 1.42), 38)
 
 def render_pics(out, only=None, w=960, h=540, spp=6):
     os.makedirs(out, exist_ok=True)
