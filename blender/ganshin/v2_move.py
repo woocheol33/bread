@@ -12,8 +12,10 @@ POPS = {'드르렁', '드르렁?', '드르렁...', '쾅', '쿵', '탁', '뽁', '
 EXP = ('eo', 'ex', 'ey', 'br', 'bh', 'mc', 'mw', 'lf', 'lo', 'lb', 'rf', 'ro', 'rb', 'bow', 'roll')
 HOLD = re.compile(r'(pen|leaf|phone|mail3|scanner|panel|hand_hold)\(')
 WHO = {'계획표': ('Plan', 'Note'), '다이어리': ('Diary',), '회원권': ('Card',), '러닝머신': ('Tread',), '알람시계': ('Alarm',), '경비원': ('Guard',), '소파': ('Sofa',), '미래 계획표': ('Plan',), '동생': ('Diary',), '미래 상자': ('Crate',), '간신': ('Crate',)}
+pan_up = {40: (.06, -1.35), 42: (.1, -.75), 125: (.12, -.75), 124: (.1, 0), 81: (.24, -.5), 90: (.1, -.35), 103: (.24, -.9), 105: (.24, -.9), 108: (.2, -.6), 112: (.24, -.9), 61: (.08, -.2), 24: (.1, -.3), 58: (.05, -.3)}
 MV = {}; AFTER = {50}
 def mv(n): return lambda f: MV.__setitem__(n, f)
+INK_ = '#17181C'
 def times(x):
     """대사가 시작하는 시각과 끝나는 시각."""
     D = x['sec']; n = len([c for c in x['line'] if c.isalnum()])
@@ -38,7 +40,7 @@ class C:
     def __init__(s, i, prev):
         for k in REC: REC[k] = []
         s.x = B[i-1]; s.i = i; s.name = E.NAMES[i-1]; s.D = s.x['sec']; s.a, s.z = times(s.x); E.crate_state(s.name); E.FNS[s.name]()
-        s.P, s.B, s.M, s.conf = REC['p'], REC['b'], REC['m'], REC['conf']; s.fs, s.ov, s.skip, s.delay, s.bot, s.sfx, s.hits, s.pan, s.popt = [], {}, set(), {}, {}, [], [], None, {}
+        s.P, s.B, s.M, s.conf = REC['p'], REC['b'], REC['m'], REC['conf']; s.fs, s.ov, s.skip, s.delay, s.bot, s.sfx, s.hits, s.pan, s.popt, s.expk = [], {}, set(), {}, {}, [], [], None, {}, None
         s.tops = [o for o in bpy.data.objects if o.parent is None and o.type != 'CAMERA']; s.hold = bool(HOLD.search(inspect.getsource(E.FNS[s.name]))); s.prev = prev
         w = s.x['who']; names = WHO.get(w, ()); c = [p for p in s.P if type(p).__name__ in names]
         if w in ('미래 계획표', '동생'): c = [p for p in c if p.dusty]
@@ -47,7 +49,7 @@ class C:
         elif w == '간신': c = [] if s.M else [p for p in c if not p.old]
         s.say = set(s.P) if w == '전부' else {c[1] if w == '동생' and len(c) > 1 and i != 69 else c[-1]} if c else set()
         if w == '동생' and i == 67: s.say = set(c)
-        s.posed = {id(p): dict(p.p) for p in s.P}
+        s.posed = {id(p): dict(p.p) for p in s.P}; s.pin = {p: p.root.location-Vector((p.p['x'], p.p['y'], p.p['z'])) for p in s.P if p.root.parent}
         if s.name in MV: MV[s.name](s)
         s.auto()
     def one(s, n, k=0): return [p for p in s.P if type(p).__name__ == n][k]
@@ -68,7 +70,7 @@ class C:
             n = type(p).__name__+('o' if getattr(p, 'dusty', False) or getattr(p, 'old', False) else ''); k = cnt.get(n, 0); cnt[n] = k+1
             if p in s.skip: continue
             T = s.posed[id(p)]; say = p in s.say; q = (s.prev.get(n) or [None])[min(k, len(s.prev.get(n) or [0])-1)]
-            S = {**T, **{e: (q[e] if q else E.D0.get(e, 0)) for e in EXP if e in T}}
+            S = {**T, **({} if not q and n.endswith('o') else {e: (q[e] if q else E.D0.get(e, 0)) for e in EXP if e in T})}
             if s.hold or T['gl']: S.update({e: T[e] for e in ('lf', 'lo', 'lb', 'rf', 'ro', 'rb', 'bow', 'roll')})
             d = s.delay.get(p, .05+.09*(j % 4)) if not say else min(s.delay.get(p, .05), max(.0, a-.3)); mid = d+.42
             keys = [(0, S), (d, S), (d+.13, {'sq': T['sq']*.93, 'bow': S['bow']+4}), (mid, {**{e: T[e] for e in EXP if e in T}, 'sq': T['sq']*1.03}, 'back'), (mid+.16, {'sq': T['sq']})]
@@ -84,10 +86,10 @@ class C:
                 t0 = s.popt.get(o.data.body, .35 if o.data.body != 'Z' else .7); s.off(o, [(0, {'k': 0}), (t0, {'k': 0}), (t0+.2, {'k': 1}, 'back'), (D, {'dz': .08, 'k': 1.05})])
         for o in s.conf: u = random.Random(o.name).random(); s.off(o, [(0, {'dz': 1.5+u, 'db': -400*u}), (D, {'dz': -.7-u, 'db': 400*u}, 'lin')])
         cam = bpy.context.scene.camera; L, e0 = cam.location.copy(), cam.rotation_euler.copy(); fw = cam.matrix_world.to_3x3() if 0 else e0.to_matrix(); v, rt = fw@Vector((0, 0, -1)), fw@Vector((1, 0, 0)); st = s.i % 3; g = L.length*.045
-        pan = s.pan or [(0, [dict(f=-g), dict(f=-g*.3, r=-.14), dict(f=g*.7)][st]), (D, [dict(f=g), dict(f=g*.4, r=.14), dict(f=-g*.5)][st], 'io')]; r = track(pan, dict(f=0, r=0, u=0))
+        pan = s.pan or [(0, [dict(f=-g), dict(f=-g*.3, r=-.14), dict(f=g*.7)][st]), (D, [dict(f=g), dict(f=g*.4, r=.14), dict(f=-g*.5)][st], 'io')]; uu, ff = pan_up.get(s.i, (0, 0)); r = track(pan, dict(f=0, r=0, u=0))
         def cf(t):
-            p = sample(r, t); k = sum(w*math.exp(-(t-h)*7)*math.sin((t-h)*55) for h, w in s.hits if h <= t < h+.6); cam.location = L+v*p['f']+rt*p['r']+Vector((0, 0, p['u']+k)); cam.rotation_euler = (e0.x+k*.12, e0.y, e0.z)
-        s.fs.append(cf)
+            p = sample(r, t); k = sum(w*math.exp(-(t-h)*7)*math.sin((t-h)*55) for h, w in s.hits if h <= t < h+.6); cam.location = L+v*(p['f']+ff)+rt*p['r']+Vector((0, 0, p['u']+uu+k)); cam.rotation_euler = (e0.x+k*.12, e0.y, e0.z)
+        s.fs.append(cf); nm = s.i; ex = 1.2 if 65 <= nm <= 71 or nm == 75 else .75 if 64 <= nm <= 77 else .3 if 78 <= nm <= 123 else .25 if 34 <= nm <= 51 else 0; ek = track(s.expk or [(0, {})], dict(e=ex)); vs = bpy.context.scene.view_settings; s.fs.append(lambda t: setattr(vs, 'exposure', sample(ek, t)['e']))
     def prop(s, p, T, keys, say, walk, shake, j):
         r = track(keys, T); a, z = s.a, s.z; big = type(p).__name__ in ('Crate', 'Sofa'); ph = j*.83+s.i*.37
         def f(t):
@@ -98,20 +100,21 @@ class C:
                 if big: q['sq'] *= 1+.022*math.sin(t*16)
                 if type(p).__name__ == 'Sofa': q['mo'] = max(0, .5+.5*math.sin(t*21))
             q['sq'] *= 1+.007*math.sin(t*3.4+ph); q['bow'] += .7*math.sin(t*2.2+ph)
-            if q['eo'] > .3 and (t+ph) % 2.9 < .11: q['eo'] = 0
+            if t > .5 and q['eo'] > .3 and (t+ph) % 2.9 < .11: q['eo'] = 0
             if any(u <= t < w for u, w in walk): q['st'] = math.sin(t*15+ph); q['z'] += .05*abs(math.cos(t*15+ph)); q['roll'] += 4*math.sin(t*15+ph)
             if any(u <= t < w for u, w in shake): q['x'] += .025*math.sin(t*75)
             p.pose(**q)
+            if p in s.pin: p.root.location += s.pin[p]      # 남의 몸에 꽂힌 쪽지
             if hasattr(p, 'cl'): p.cl.rotation_euler.y = R(3*math.sin(t*4))
         return f
     def botf(s, b, say, sp, j):
         L, r0, h0, hz = b.root.location.copy(), b.root.rotation_euler.copy(), b.head.rotation_euler.copy(), b.head.location.z; A = {k: o.rotation_euler.copy() for k, (o, x) in b.arms.items()}; eyes = [(o, o.scale.copy()) for o in b.head.children if abs(abs(o.location.x)-.16) < .01 and o.location.y < -.3]; a, z = s.a, s.z; hold = s.hold; mth = [(o, o.scale.copy()) for o in b.head.children if abs(o.location.x) < .01 and abs(o.location.z-.2) < .01]
         def f(t):
             on = say and a <= t < z; u = bk((t-.08)/.4); w = .25+.75*u; q = sp(t) if sp else {}
-            b.head.rotation_euler = (h0.x*w+R((4*math.sin(t*12) if on else 0)+q.get('hu', 0)), h0.y*w+R(2.5*math.sin(t*8) if on else 1.2*math.sin(t*2)), h0.z*w+R(q.get('ht', 0))); b.head.location.z = hz+(.03*abs(math.sin(t*12)) if on else .012*math.sin(t*3)); b.root.location = L+Vector((q.get('dx', 0), q.get('dy', 0), q.get('dz', 0)))
+            b.head.rotation_euler = (h0.x*w+R((4*math.sin(t*12) if on else 0)+q.get('hu', 0)), h0.y*w+R(2.5*math.sin(t*8) if on else 1.2*math.sin(t*2)), h0.z*w+R(q.get('ht', 0))); b.head.location.z = hz+(.03*abs(math.sin(t*12)) if on else .012*math.sin(t*3)); b.root.location = L+Vector((q.get('dx', 0), q.get('dy', 0), q.get('dz', 0))); b.root.rotation_euler = (r0.x, r0.y, r0.z+R(q.get('tr', 0)))
             v = 1 if hold else w; g = R((2 if hold else 6)*math.sin(t*9)) if on else 0
             for k, (o, x) in b.arms.items(): e = A[k]; c = 1 if k == 'l' else -1; o.rotation_euler = (e.x*v+g*c+R(q.get(k+'f', 0)), e.y*v, e.z)
-            bl = .1 if (t+1.1+s.i*.4) % 3.1 < .11 else 1
+            bl = .1 if t > .5 and (t+1.1+s.i*.4) % 3.1 < .11 else 1
             for o, c in eyes: o.scale = (c.x, c.y, c.z*bl)
             for o, c in mth: v = max(0, .5+.5*math.sin(t*23)+.3*math.sin(t*37)) if on else 0; o.scale = (c.x*(1-.15*v), c.y, c.z*(1+3.2*v))      # 말할 때 입이 열린다
         return f
@@ -126,6 +129,23 @@ class C:
         return f
 
 # ───────────── 특별한 컷 ─────────────
+def card_(c, w, x, z, t, bg, fg='#FFFFFF', size=.2, wd=1.0, rot=0):
+    """말에 맞춰 튀어나오는 글자판."""
+    e = sign(w, size, wd, .42, bg, fg, None, (x, -.25, z), (0, rot, 0)); c.off(e, [(0, {'k': 0}), (t, {'k': 0}), (t+.25, {'k': 1}, 'back'), (c.D, {'dz': .05})]); c.snd(t, 'p'); return e
+@mv('lab_near')
+def _(c): d = c.z-c.a; card_(c, "끝까지 했는데", -1.2, 1.9, c.a, '#2E6FB7', size=.15, wd=1.05, rot=-4); card_(c, "별로면?", -1.15, 1.38, c.a+d*.32, '#F2C230', INK_, .2, .95, 3); card_(c, "진짜 못하는 사람", 1.22, 1.66, c.a+d*.55, '#D8322F', size=.145, wd=1.16, rot=4)
+@mv('shrug')
+def _(c): d = c.z-c.a; card_(c, "안 해서 그렇지", -1.3, 1.9, c.a, '#2E6FB7', size=.17, wd=1.2, rot=-5); card_(c, "하면 잘해", 1.3, 1.9, c.a+d*.55, '#2FA45A', size=.21, wd=1.15, rot=5)
+@mv('perfect')
+def _(c):
+    d = c.z-c.a
+    for w, u in (("5:00 기상", .42), ("5:01 명상", .6), ("5:02 깨달음", .82)):
+        o = [o for o in c.tops if o.type == 'FONT' and o.data.body == w][0]; o.data.materials[0] = mat('#D8322F'); o.data.size = .27; c.off(o, [(0, {'k': 0}), (c.a+d*u, {'k': 0}), (c.a+d*u+.2, {'k': 1}, 'back')]); c.snd(c.a+d*u, 'p')
+@mv('call1')
+def _(c):
+    c.expk = [(0, {'e': -4}), (1.1, {}), (2.2, {'e': -.6}), (3.0, {'e': 0})]; q = [o for o in c.tops if abs(o.location.x+1.5) < .01 and abs(o.location.y+1) < .01 and o.location.z > 2]
+    for i, o in enumerate(sorted(q, key=lambda o: -o.location.z)): c.off(o, [(0, {'dz': -.45*i}), (1.2, {}), (2.6, {'dz': 0})])
+    [c.snd(1.2+.14*k, 'r') for k in range(10)]; c.snd(.3, 't'); c.snd(c.a-.2, 'd')
 def pulse(t, ts, w=.28, g=20): return sum(g*math.sin(math.pi*(t-a)/w) for a in ts if a <= t < a+w)
 def snore(c, p, k=.04, upto=None, extra=()):
     n = max(1, int(c.D/1.1)); ks = [(0, {'sq': 1-k})]
@@ -223,7 +243,7 @@ def _(c):
 @mv('crate_eyes')
 def _(c): c.key(c.one('Crate'), [(0, {'k_eye': 0, 'sq': 1.03}), (c.a-.3, {'sq': 1}), (c.a-.25, {'k_eye': 1, 'eo': .3}), (c.a, {'eo': 1.25}, 'back')]); c.snd(c.a-.3, 'p')
 @mv('feet')
-def _(c): c.key(c.one('Crate'), [(0, {'legs': 0, 'k_eye': 0, 'x': .9, 'st': 0}), (.6, {}), (.85, {'legs': 1, 'k_eye': 1}, 'back'), (1.2, {'st': .8}), (1.5, {'x': 1.2, 'st': -.8}), (1.8, {}), (2.1, {'x': 1.55, 'st': .8}), (2.35, {}), (2.65, {'x': 1.95, 'st': -.8})]); [c.snd(t, 'p') for t in (.7, 1.45, 2.05, 2.6)]
+def _(c): c.key(c.one('Crate'), [(0, {'legs': 0, 'k_eye': 0, 'x': .9, 'st': 0}), (.6, {}), (.85, {'legs': 1, 'k_eye': 1}, 'back'), (1.2, {'st': .8}), (1.5, {'x': 1.2, 'st': -.8}), (1.8, {}), (2.1, {'x': 1.55, 'st': .8}), (2.35, {}), (2.65, {'x': 1.75, 'st': -.8})]); [c.snd(t, 'p') for t in (.7, 1.45, 2.05, 2.6)]
 def laundry(c, pts, v=2.2):
     for i, q in enumerate(pts): c.off(c.near(*q), [(0, {'dx': 1.6-q[0]*.6, 'dz': -1.0, 'k': .5}), (.35+.1*i, {'dz': 0, 'dx': 0, 'k': 1}, 'out'), (c.D, {'dx': -1.3-.2*i, 'dz': .7-.5*(i % 3), 'da': 200, 'dc': 260}, 'lin')])
 @mv('run')
@@ -241,6 +261,7 @@ def _(c):
     laundry(c, ((.9, .1, 2.05),)); c.snd(.1, 'w')
 @mv('fly')
 def _(c):
+    c.bot[c.B[0]] = lambda t: dict(tr=-92*bk((t-c.a+.45)/.4))
     p = c.one('Crate'); c.skip.add(p); c.off(p.root, [(0, {'dx': -3.3, 'dy': -.4, 'dz': -.5, 'k': 1.35}), (.6, {'dx': -3.3}), (1.1, {'dx': -.3, 'dy': .4, 'dz': .3, 'k': 1, 'db': 200}, 'lin'), (1.35, {'dx': .1, 'dy': 1.45, 'dz': -.2, 'k': .25, 'db': 330}, 'lin'), (1.37, {'k': 0})]); c.snd(.6, 'w'); c.hit(1.35, 't', .12)
     for i in range(4): c.off(c.near(1.5+.12*i, .6, 1.2+.28*i), [(0, {'k': 0}), (.75, {'k': 0}), (.85, {'k': 1}), (1.3, {'dx': .8, 'k': 0})])
 @mv('storage_wide')
@@ -309,11 +330,11 @@ def _(c): c.key(c.one('Plan'), [(0, {'ex': 0, 'ey': -1, 'bow': 8}), (.7, {}), (.
 @mv('fold2')
 def _(c): c.key(c.one('Plan'), [(0, {'sq': 1.7}), (.25, {'sq': 1.75}), (.5, {'sq': .75}, 'out'), (.75, {'sq': 1}, 'back'), (1.1, {'sq': 1.1}), (1.25, {'sq': .85}, 'out'), (1.5, {'sq': 1}, 'back')]); c.popt['착'] = .5; c.hit(.5, 'p', .03); c.snd(1.25, 'p')
 @mv('note_')
-def _(c): c.key(c.one('Note'), [(0, {'sq': 1.7, 'turn': -360, 'z': 0}), (.35, {'sq': .7, 'z': .3}, 'out'), (.95, {'turn': 0, 'sq': 1.05, 'z': .25}), (1.15, {'z': 0, 'sq': .85}), (1.4, {'sq': 1}, 'back')]); c.hit(.35, 'p', .03); c.snd(1.3, 'd')
+def _(c): c.key(c.one('Note'), [(0, {'sq': 1.3, 'turn': -360, 'z': 0}), (.35, {'sq': .7, 'z': .12}, 'out'), (.95, {'turn': 0, 'sq': 1.05, 'z': .15}), (1.15, {'z': 0, 'sq': .85}), (1.4, {'sq': 1}, 'back')]); c.hit(.35, 'p', .03); c.snd(1.3, 'd')
 @mv('waitpro')
 def _(c): p = c.one('Card'); fall(c, p, .15, p.p)
 def rise(c, t=.5, z=-.9):
-    m = c.M[0]; c.off(m.root, [(0, {'dz': z}), (t, {}), (t+.45, {'dz': .06}, 'out'), (t+.6, {'dz': 0})]); c.off(c.near(.64, -.5, 1.84), [(0, {'dz': -1.3}), (t+.3, {}), (t+.8, {'dz': 0}, 'out')])
+    m = c.M[0]; c.off(m.root, [(0, {'dz': z}), (t, {}), (t+.45, {'dz': .06}, 'out'), (t+.6, {'dz': 0})]); c.off(c.near(.64, -.5, 1.84), [(0, {'dz': -.5, 'k': 0}), (t+.3, {}), (t+.7, {'dz': 0, 'k': 1}, 'back')])
 @mv('pop')
 def _(c): rise(c); c.snd(.5, 'w'); g = c.one('Guard'); c.key(g, [(0, {'eo': .3}), (2.8, {}), (3.0, {'eo': 1.3, 'z': .2}, 'out'), (3.2, {'z': 0})])
 @mv('guard_alarm')
@@ -321,7 +342,7 @@ def _(c): c.popt['망신 감지!'] = .1; c.key(c.one('Guard'), [(0, {'z': 0, 'sq
 @mv('tomorrow')
 def _(c): c.M[0].hk = [(0, {'h': 0}), (1.0, {'h': -42}), (1.6, {}), (1.75, {'h': 8}, 'back'), (2, {'h': 0})]; c.snd(1.6, 'd')
 @mv('crack')
-def _(c): c.off(c.near(-.7, 2.2, 0), [(0, {'dc': 55}), (.15, {}), (1.0, {'dc': 0}, 'out')]); c.popt['내일부터...'] = c.a
+def _(c): c.off(c.near(-.7, 2.2, 0), [(0, {'dc': 55}), (.15, {}), (1.0, {'dc': 0}, 'out')]); c.popt['내일부터...'] = c.a; c.key(c.one('Crate'), [(0, {'k': .01}), (.45, {}), (.8, {'k': 1, 'sq': 1}), (1.1, {'sq': .95}), (1.6, {'sq': 1.04}), (2, {'sq': .97})])
 @mv('note_help')
 def _(c):
     t = c.D-.55; c.key(c.one('Note'), [(0, {'x': -1.9}), (.3, {}), (1.1, {'x': -.62}, 'lin'), (1.3, {'sq': .9}), (1.5, {'sq': 1}, 'back')], walk=[(.3, 1.1)]); o = c.near(.5, -.3, .74); k = [(0, {'dx': .3})]+[(.4+.07*i, {'dx': .3+(.025 if i % 2 else -.025)}, 'lin') for i in range(int((t-1.1)/.07))]+[(t-.5, {'dx': .3}), (t, {'dx': -.02, 'dy': .06}), (t+.15, {}), (t+.4, {'dx': .12})]; c.off(o, k); c.hit(t, 'c', .02)
