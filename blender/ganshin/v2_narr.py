@@ -144,7 +144,7 @@ CUT = {
 def subs(t):
     from comp import chunks
     for k, v in CUT.items():
-        if k in t: f = lambda q: ''.join(c for c in q if c.isalnum()); assert f(''.join(v)) == f(t), (k, t); return v
+        if k in t: f = lambda q: ''.join(c for c in q if c.isalnum()); assert f(''.join(v)) == f(t), (k, t); return [x.replace("…", "...") for x in v]
     return chunks(t)
 def spans(t, total):
     """자막 조각마다 (시작, 글). 소리 길이에 비례해서 나눈다."""
