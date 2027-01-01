@@ -533,6 +533,70 @@ def _(c):
     for i in range(3): t = .7+.65*i; X = x+2.4-1.2*i; wave(c, (X, .2, .04), t, '#FFFFFF', 3.4); puff(c, (X, -.1, .02), t, 22, 2.3, '#F4EBDA', .24, seed=i); boom_(c, (X, -.5, .1), t, ('#E9DCC6', '#CDBB9C', '#FFFFFF'), 22, 3.6, .11, 1.1, seed=i)
     c.pan = [(0, dict(f=-.3, u=-.5)), (2.1, dict(f=.1, u=-.7, r=.5), 'lin'), (2.4, dict(f=.8, u=-.5, r=.8, w=-3), 'out'), (c.D, dict(f=1.0))]; c.hits = [(h, .26) for h, _ in c.hits]
 
+# ───── 내레이션판: 말하는 내용이 그대로 보이게 ─────
+def fist(c, x, y, z):
+    """주인 손(빨간 소매)."""
+    e = empty(None, (x, y, z)); box((.34, .36, .7), '#CF2127', e, (0, 0, .62), bev=.06); box((.42, .46, .34), E.SKIN, e, (0, 0, .12), bev=.1); return e
+@mv('stopped')
+def _(c):
+    D = c.D; p = c.one('Plan'); k = [(0, {'mc': .9, 'eo': 1.1, 'br': -6, 'lo': 60, 'ro': 20})]; t = .1
+    for i in range(3): k += [(t+.14, {'z': .22, 'lo': 20+60*(i % 2), 'ro': 80-60*(i % 2), 'sq': 1.06}, 'out'), (t+.3, {'z': 0, 'sq': .93})]; c.snd(t+.3, 'd'); t += (D*.5-.1)/3
+    u = D*.6; c.key(p, k+[(u-.05, {'sq': 1}), (u+.1, {'eo': .45, 'mc': -.3, 'lo': 4, 'ro': 4, 'lb': 0, 'rb': 0}), (u+.5, {'bow': 24, 'eo': 0, 'sq': .93}, 'bounce'), (D, {'bow': 26})]); puff(c, (0, -.1, 1.75), u+.15, 12, .7, '#9AA3B5', .13, d=1.1, up=.9); c.snd(u, 'n'); c.hit(u+.45, 't', .05)
+@mv('alarm_cu')
+def _(c):
+    D = c.D; p = c.one('Alarm'); k = [(0, {'tear': 0, 'mo': .5, 'br': 10})]; a = D*.42; n = 5
+    for i in range(n): t = .05+(a-.05)*i/n; k += [(t+.1, {'z': .16, 'roll': 9*(-1)**i}, 'out'), (t+.22, {'z': 0, 'roll': -6*(-1)**i})]; c.snd(t, 'd')
+    w = (D-a-.35)/n; f = fist(c, 0, -.02, 1.25); h = [(0, {'dz': 2.2}), (a, {})]
+    for i in range(n):
+        t = a+.12+w*i; h += [(t, {'dz': 0 if i == 0 else 0}), (t+.06, {'dz': -.28}), (t+w*.6, {'dz': .55}, 'out')]; k += [(t, {'sq': 1, 'tear': 0 if i < 2 else 1, 'mo': .2}), (t+.06, {'sq': .62, 'roll': 5*(-1)**i, 'eo': .2}), (t+w*.65, {'sq': 1.06, 'eo': 1.1, 'br': -24, 'mc': -.8}, 'back')]; c.hit(t+.05, 't', .1); boom_(c, (0, -.2, 1.05), t+.05, GOLD, 9, 2.6, .06, .8, seed=i, life=.5)
+    c.pan = [(0, dict(f=-.3, u=.05)), (a, dict(f=-.9, u=.3), 'io'), (D, dict(f=-.7, u=.28))]; c.off(f, h+[(D-.1, {'dz': 2.2})]); c.key(p, k, shake=[(.05, a)])
+@mv('tread_cu')
+def _(c):
+    D = c.D; r = random.Random(4); T = [E.shirt(None, (0, -.3, 1.3), '#58B86B'), E.towel(None, (-.3, -.5, 1.25), '#FFD24A'), E.sock(None, (.3, -.5, 1.3), '#D8322F'), E.shirt(None, (.1, -.35, 1.75), '#F28A2E'), E.sock(None, (-.2, -.2, 2.05), '#4FA3E0')]
+    for i, o in enumerate(T): t = .1+(D-.5)*i/len(T); c.off(o, [(0, {'dz': 2.4, 'db': 80}), (t, {}), (t+.25, {'dz': 0, 'db': r.uniform(-25, 25)}), (t+.33, {'dz': .08}), (t+.42, {'dz': 0})]); c.snd(t+.25, 'p')
+    c.key(c.one('Tread'), [(0, {'hn': 0})]+[q for i in range(len(T)) for q in ((.3+(D-.5)*i/len(T), {'hn': 3*i, 'sq': 1}), (.38+(D-.5)*i/len(T), {'sq': .94, 'hn': 3*i+5}), (.5+(D-.5)*i/len(T), {'sq': 1}))])
+@mv('xray_cu')
+def _(c): D = c.D; c.pan = [(0, dict(f=-.2)), (D*.45, dict(f=0)), (D*.62, dict(f=1.9, r=.22, u=.22), 'out'), (D, dict(f=2.5, r=.25, u=.24))]; c.snd(D*.45, 'w'); c.key(c.one('Card'), [(0, {'ro': 20}), (.2, {}), (.45, {'ro': 120, 'z': .12}, 'back'), (.6, {'z': 0})])
+@mv('lab_plan')
+def _(c): D = c.D; c.key(c.one('Plan'), [(0, {'eo': .8, 'lo': 10, 'ro': 10}), (.15, {'sq': .85}), (.35, {'z': .4, 'sq': 1.12, 'eo': 1.45, 'lo': 95, 'ro': 95}, 'out'), (.55, {'z': 0, 'sq': .88}), (.75, {'sq': 1}, 'back'), (D, {'roll': 5})], shake=[(.8, D)]); c.hit(.55, 't', .06); c.pan = [(0, dict(f=-.3)), (.2, dict(f=-.2)), (.5, dict(f=.35, u=.1), 'out'), (D, dict(f=.5, u=.1, w=5))]
+@more('oh_my')
+def _(c): D = c.D; c.pan = [(0, dict(f=-.3)), (D*.6, dict(f=0)), (D*.72, dict(f=1.5, r=-.62, u=-.12), 'out'), (D, dict(f=1.7, r=-.64, u=-.12))]; c.hit(D*.7, 't', .05)
+@mv('card_sad')
+def _(c):
+    D = c.D; n = 12
+    for i in range(n): a = math.pi*(1.08-1.16*i/(n-1)); t = .1+D*.62*i/n; e = sign(f"{i+1}월", .17, .46, .32, ('#D8322F', '#F2C230', '#2E6FB7')[i % 3], '#FFFFFF' if i % 3 != 1 else INK_, None, (1.28*math.cos(a), .15, .72+1.02*math.sin(a)), (0, 8*(-1)**i, 0)); c.off(e, [(0, {'k': 0, 'dz': .5}), (t, {}), (t+.2, {'k': 1, 'dz': 0}, 'back')]); c.snd(t, 'p')
+    c.key(c.one('Card'), [(0, {'eo': 1, 'mc': .3}), (D*.3, {'ex': -.8}), (D*.65, {'ex': .8, 'eo': 1.35}), (D*.75, {'sq': .9, 'mc': -.8, 'br': -24, 'ex': 0}), (D, {'sq': .86})]); c.pan = [(0, dict(f=-.2, u=.15)), (D*.4, dict(f=-1.3, u=.3)), (D, dict(f=-1.2, u=.3))]
+@more('gymstat')
+def _(c):
+    D = c.D
+    for i in range(4): o = text(str(i+1), .5, '#FFE27A', None, (-1.35+.9*i, -.3, .32), emit=.6); t = D*(.4+.055*i); c.off(o, [(0, {'k': 0}), (t, {'k': 0}), (t+.2, {'k': 1}, 'back')]); c.snd(t, 'p')
+    c.pan = [(0, dict(f=1.4)), (D*.36, dict(f=1.0)), (D*.42, dict(f=0), 'out'), (D*.66, dict(f=.1)), (D*.71, dict(f=.55, r=.3), 'out'), (D, dict(f=.3, r=.2, w=4))]
+@mv('stock1')
+def _(c): D = c.D; c.pan = [(0, dict(f=-.2)), (.4, dict(f=1.9, r=.85, u=.5), 'io'), (D*.48, dict(f=2.0, r=.86, u=.5)), (D*.6, dict(f=.1, r=.1, u=0), 'io'), (D, dict(f=.5))]; c.snd(.35, 'w'); c.snd(.5, 'd'); c.key(c.one('Crate'), [(0, {}), (D*.66, {}), (D*.7, {'z': .15, 'sq': 1.06}, 'out'), (D*.76, {'z': 0, 'sq': .92}), (D*.82, {'sq': 1}, 'back')])
+@more('card_point')
+def _(c): D = c.D; c.pan = [(0, dict(f=.5, r=-.45)), (D*.55, dict(f=.6, r=-.4)), (D*.7, dict(f=1.7, r=.75, u=-.12), 'io'), (D, dict(f=2.1, r=.8, u=-.14))]; c.snd(D*.58, 'w')
+@more('pat')
+def _(c): D = c.D; card_(c, "단, 하루!", -.1, 2.05, D*.55, '#D8322F', size=.28, wd=1.5, rot=-4); rays(c, -.1, 1.9, 1.3, D*.55, '#FFE27A', 14, 5, .7); c.hit(D*.55, 't', .08); c.pan = [(0, dict(f=.3)), (D*.5, dict(f=.5)), (D*.6, dict(f=-.8, u=.35), 'out'), (D, dict(f=-.6, u=.35))]
+@mv('crate_ask')
+def _(c):
+    D = c.D; r = random.Random(3)
+    for i in range(7): x = -1.25+.42*i; t = .1+D*.5*i/7; o = text("?", r.uniform(.3, .5), ('#FFD24A', '#FF8A3D', '#8FE3FF')[i % 3], None, (x, .3, 1.95+.14*(i % 2)), emit=.6); c.off(o, [(0, {'k': 0, 'dz': -.5}), (t, {}), (t+.25, {'k': 1, 'dz': 0}, 'back'), (D*.68, {'db': r.uniform(-20, 20)}), (D*.78, {'k': 0, 'dz': .5})]); c.snd(t, 'p')
+    c.key(c.one('Crate'), [(0, {'ex': -.8, 'ey': .8}), (D*.2, {'ex': .8, 'roll': 4}), (D*.4, {'ex': -.8, 'roll': -4}), (D*.6, {'ex': .3, 'sq': .9, 'eo': .8, 'roll': 0}), (D*.74, {'sq': 1.1, 'eo': 1.35, 'ey': .9, 'z': .66}, 'out'), (D*.82, {'z': .52, 'sq': .95}), (D, {'sq': 1})]); c.pan = [(0, dict(f=-1.3, u=.35)), (D*.7, dict(f=-1.0, u=.35)), (D, dict(f=-.2, u=.1), 'io')]
+@mv('too_small')
+def _(c): D = c.D; c.key(c.one('Plan'), [(0, {'eo': .9, 'mo': .1}), (.2, {'sq': .9}), (.4, {'sq': 1.08, 'eo': 1.45, 'mo': .9, 'bow': 10}, 'back'), (D, {'bow': 14, 'roll': 5})]); c.pan = [(0, dict(f=-.4)), (.2, dict(f=-.3)), (.45, dict(f=1.1, u=.15), 'out'), (D, dict(f=1.35, u=.16, w=-5))]; c.snd(.2, 'w')
+@more('tomorrow')
+def _(c): D = c.D; c.expk = [(0, {'e': .3}), (D*.2, {'e': -1.2}), (D*.34, {'e': .1}), (D*.48, {'e': -1.8}), (D*.6, {'e': -.4}), (D, {'e': .3})]; c.pan = [(0, dict(f=.3)), (D*.5, dict(f=1.5, r=.15, u=.25, w=-9)), (D, dict(f=1.9, r=.2, u=.3, w=6))]
+@more('reply')
+def _(c): D = c.D; c.pan = [(0, dict(f=-.2)), (D*.45, dict(f=0)), (D*.58, dict(f=1.45, r=.5, u=.0), 'out'), (D, dict(f=1.65, r=.52))]; c.hit(D*.55, 't', .07)
+@more('again')
+def _(c): D = c.D; c.pan = [(0, dict(f=.9, u=.3)), (D*.55, dict(f=1.1, u=.3)), (D*.72, dict(f=2.0, r=.35, u=.3), 'out'), (D, dict(f=2.1, r=.36, u=.3))]; boom_(c, (.7, -.7, 1.9), D-.3, GOLD, 18, 2.6, .06, 1, seed=3)
+@mv('offwork')
+def _(c): D = c.D; boom_(c, (-.3, -.6, 1.6), D*.35, CONF, 36, 3.6, .08, 1.1, 6, 3, 2); c.snd(D*.35, 'd'); c.pan = [(0, dict(f=-.3)), (D, dict(f=.5, r=-.2))]; c.key(c.one('Guard'), [(0, {'lo': 8, 'ro': 8}), (D*.4, {}), (D*.55, {'ro': 150, 'eo': 1.35}, 'back')])
+@more('honest')
+def _(c): D = c.D; c.pan = [(0, dict(f=-.2)), (D*.5, dict(f=.1)), (D*.66, dict(f=.75, r=-.1), 'out'), (D, dict(f=.95, r=-.1))]
+@more('pocket')
+def _(c): boom_(c, (-.9, .4, .3), .15, CONF, 30, 5, .08, 1.2, 6, 3, 2); boom_(c, (.9, .4, .3), .4, CONF, 30, 5, .08, 1.2, 6, 4, 2)
+
 def build(i, prev): reset(); return C(i, prev)
 if __name__ == '__main__':
     if sys.argv[1] == 'info':
