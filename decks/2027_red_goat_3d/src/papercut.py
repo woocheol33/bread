@@ -125,17 +125,21 @@ def CY(p,of): e=33; play('C','horse',CYN,p,of,lambda t:(960,615-18*abs(math.sin(
 XN=30
 XK=[(0,960,615,.95,0,-6,0),(4,900,668,.93,0,9,-12),(9,960,560,1.12,0,-16,8),(14,985,505,1.62,4,-12,150),(18,985,500,1.72,0,-6,330),(23,975,520,1.45,-3,-6,520),(29,960,545,1.15,0,-4,720)]
 def XB(p,of): X(p,of,True)
+def XD(p,of): X(p,of,'two')          # the turns seen from behind, with a second sculpture on the back
 def X(p,of,only=False):
     'spin: 0-11 horse, 12-20 the sheets themselves change outline, 21-29 goat'
     from scipy.interpolate import PchipInterpolator as PI
     f=PI([q[0] for q in XK],[q[1:] for q in XK]); at=lambda t:f(min(max(t,0),XN-1)); TU=dict(hb=46,hf=34,fb=-52,ff=-34,hbk=10,hfk=20,fbk=60,ffk=70); CR=dict(hb=-24,hf=-30,fb=14,ff=6,hbk=26,hfk=26,fbk=6,ffk=8)
     fr=[i for i in range(p,XN,of)]; a=[i for i in fr if i<12]; b=[i for i in fr if 12<=i<=20]; c=[i for i in fr if i>20]
-    if only: a=[]; c=[]
+    if only=='two': a=[i for i in a if i>=10]; b=[]; c=[i for i in c if i<=27]
+    elif only: a=[]; c=[]
     def run(kind,idx,leg):
         if not idx: return
-        s,L=setup(); root,J=rig(kind); root.scale=(SC,)*3
+        s,L=setup(); root,J=rig(kind); root.scale=(SC,)*3; back=[]
+        if only=='two': r2,J2=rig(kind); r2.scale=(SC,-SC,SC); back=[(r2,J2)]
         for i in np.arange(-1,XN+.01,.5):
             x,y,z,rx,ry,rz=at(i); root.location=L.location=spot(x,y,z); root.rotation_euler=[math.radians(q) for q in (rx,ry,rz)]; leg(J,i); [o.keyframe_insert(q,frame=i+10) for o,q in [(root,'location'),(root,'rotation_euler'),(L,'location')]+[(e,'rotation_euler') for k,e in J.items() if k!='body']]
+            for r_,j_ in back: r_.location=root.location; r_.rotation_euler=root.rotation_euler; leg(j_,i); [o.keyframe_insert(q,frame=i+10) for o,q in [(r_,'location'),(r_,'rotation_euler')]+[(e,'rotation_euler') for k,e in j_.items() if k!='body']]
         for i in idx: s.frame_set(i+10); R.save(f'fl/X{i:02d}')
     G0={k:v*1. for k,v in LEAP.items()}
     run('horse',a,lambda J,t:pose(J,mix(mix(STAND,CR,min(max(t/4,0),1)),TU,min(max((t-4)/5,0),1)),'horse')); run('goat',c,lambda J,t:pose(J,G0))

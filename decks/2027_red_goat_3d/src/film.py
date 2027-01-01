@@ -38,8 +38,10 @@ def film():
         for r in range(rep):
             for j,o in enumerate(objs):
                 if o is not None:
-                    if st['cur'] is not None: f.hide(st['cur'],t)
-                    f.show(o,t); st['cur']=o
+                    if st['cur'] is not None: f.hide(st['cur'],t); st['cur']=None
+                    end=r==rep-1 and j==len(objs)-1 and k in 'XK'              # only the last picture of a flight stays
+                    if end: f.show(o,t); st['cur']=o
+                    else: f.blink(o,t,(dts[j] if dts else DT)+.004)
                 t+=(dts[j] if dts else DT)
         return objs,t
     def layer(i,mood): return f.pic(f'm{mood}{i}',f'{"밤" if mood=="n" else "새벽"} 산 {i+1}',1920+30-LAY[i],LY[i]-LH[i]*.55,LAY[i])
@@ -73,8 +75,8 @@ def film():
     for i in range(70): s=44+rs.rand()*90; th=rs.rand()*6.28; v=np.array([math.cos(th),math.sin(th)*.8])*(900+rs.rand()*500); nr=np.array([-v[1],v[0]])*.75; q=mid+rs.randn(2)*30; o=f.pic(f'bit{i%5}','빨려드는 종이',q[0]-s/2,q[1]-s/2,s); t=TX-.15+rs.rand()*.55; f.show(o,t); f.path(o,t,max(.25,TF-t-.02),[v,v*.7+nr,v*.28+nr*.55,(0,0)],.45,0); f.hide(o,TF)
     for j,o in enumerate(D6): f.path(o,XT[9]+j*.03,.42,[(0,0),(0,-70),(0,-70),(0,900)],.1,0)
     # ======================================================== dawn: every sheet is replaced under the flash
-    sk=f.pic('sky_d.jpg','새벽하늘',0,0,W); f.show(sk,TF); ry=f.pic('rays','햇살',-340,-830,2600); f.show(ry,TF+.1,.5); f.rot(ry,TF,70,360)
-    sun=f.pic('sun','해',520,20,880); f.show(sun,TF); f.path(sun,TF,1.5,[(0,760),(0,-40),(0,-30),(0,0)],0,.75)
+    sk=f.pic('sky_d.jpg','새벽하늘',0,0,W); f.show(sk,TF); ry=f.pic('rays','햇살',-340,-830,2600); f.show(ry,TF,.6); f.rot(ry,TF,70,360)
+    sun=f.pic('sun','해',520,20,880); f.show(sun,TF); f.path(sun,TF,.26,[(0,620),(0,120),(0,20),(0,0)],0,.8)
     for i,(x,y,w) in enumerate(((40,130,470),(1420,70,440),(1340,330,330))): o=f.pic(f'cloud_d{i}','구름',x,y,w); f.show(o,TF+.25,.3); f.path(o,TF+.25,8,[((-1)**(i+1)*260,0),(0,0)],0,.6)
     D=[]; D7=[]
     for i in range(6):
@@ -98,6 +100,7 @@ def film():
     f.path(goat,tq+.35+.21,.42,hop(36),.1,.1); bits(tq+.5,960,420,46,size=(50,140)); shake(tq+.9,10)
     for i in range(44):                                                # gold leaf keeps falling
         near=i%8==0; s=150 if near else 26+rs.rand()*52; o=f.pic(f'bit{[1,3,0][i%3]}' if i%2 else f'gold{i%3}','금박',rs.randint(0,1900),-180,s); d=1.9 if near else 3.6+rs.rand()*3; f.path(o,TF+.8+rs.rand()*3,d,[(0,0),(130,420),(-140,840),(40,1420)],0,0,'inf')
+    f.cue=dict(TC=TC,TX=TX,TF=TF,digits=[XT[19]+j*.11+.25 for j in range(4)],lands=[k(i) for i in (16,32,47,62)],letters=[k(34)+i*.13+.44 for i in range(9)])        # for the sound
     return f,tq+3.0
 NOTE='슬라이드 쇼(F5)를 시작하면 처음부터 끝까지 자동으로 재생됩니다. 영상 파일이 아니라 그림마다 PowerPoint 애니메이션을 건 것입니다.'
 if __name__=='__main__':

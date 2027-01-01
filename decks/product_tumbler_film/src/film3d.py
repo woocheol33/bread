@@ -18,8 +18,7 @@ def film():
         n=sum(1 for q in FLM if q.startswith('fl_'+k)); last=None
         if f.cur: f.hide(f.cur,t)
         for i in range(n):
-            q=f'fl_{k}{i:02d}.png'; x,y,w=FLM[q]; o=f.pic(q,f'비행 {k}-{i+1:02d}',x,y,w,'온기 텀블러'); f.show(o,t+i*dt); 
-            if i<n-1: f.hide(o,t+(i+1)*dt)
+            q=f'fl_{k}{i:02d}.png'; x,y,w=FLM[q]; o=f.pic(q,f'비행 {k}-{i+1:02d}',x,y,w,'온기 텀블러'); f.blink(o,t+i*dt,dt+.004) if i<n-1 else f.show(o,t+i*dt)
             last=o
         f.cur=last; return last,t+(n-1)*dt
     def say(t,o,dx=-70,dy=0,d=.45): f.show(o,t,d*.7); f.path(o,t,d,[(dx,dy),(0,0)],0,.85)

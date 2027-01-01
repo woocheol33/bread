@@ -18,6 +18,7 @@ class Film:
         for x in (o if isinstance(o,(list,tuple)) else [o]): s.fx.append(dict(o=x,kind=kind,t=t,d=d,**q))
     def show(s,o,t,d=0): s._a(o,'in',t,d)
     def hide(s,o,t,d=0): s._a(o,'out',t,d)
+    def blink(s,o,t,d): s._a(o,'blink',t,d)      # Flash Once: visible for d seconds, then gone by itself
     def pop(s,o,t,d=.35,over=1.15,start=0): s._a(o,'pop',t,d,over=over,start=start)
     def scale(s,o,t,d,k,acc=0,dec=0): s._a(o,'scale',t,d,k=k,acc=acc,dec=dec)
     def rot(s,o,t,d,deg,rev=False,n=1): s._a(o,'rot',t,d,deg=deg,rev=rev,n=n)
@@ -48,14 +49,15 @@ class Film:
         c=[2]
         def nid(): c[0]+=1; return c[0]
         f=lambda v:f'{v:.5f}'.rstrip('0').rstrip('.') if abs(v)>5e-6 else '0'; ms=lambda v:max(1,int(round(v*1000))); X=[]
-        for e in sorted(s.fx,key=lambda e:e['t']):
-            tg=f'<p:tgtEl><p:spTgt spid="{ids[e["o"]]}"/></p:tgtEl>'; k=e['kind']; d=ms(e['d']); pid,cls,sub={'in':(10,'entr',0),'out':(10,'exit',0),'pop':(23,'entr',16),'scale':(6,'emph',0),'rot':(8,'emph',0),'path':(0,'path',0)}[k]
+        for e in sorted(s.fx,key=lambda e:(e['t'],e['kind'] not in('in','pop','blink'))):        # an entrance always comes first
+            tg=f'<p:tgtEl><p:spTgt spid="{ids[e["o"]]}"/></p:tgtEl>'; k=e['kind']; d=ms(e['d']); pid,cls,sub={'in':(10,'entr',0),'out':(10,'exit',0),'pop':(23,'entr',16),'blink':(11,'entr',0),'scale':(6,'emph',0),'rot':(8,'emph',0),'path':(0,'path',0)}[k]
             if k in('in','out') and not e['d']: pid=1                     # Appear / Disappear: a clean cut
             at=''.join(f' {a}="{int(e[b]*100000)}"' for a,b in (('accel','acc'),('decel','dec')) if e.get(b)); n=e.get('n',1)
             if n!=1: at=f' repeatCount="{"indefinite" if n=="inf" else int(n*1000)}"'+at
             vis=lambda v,dl:f'<p:set><p:cBhvr><p:cTn id="{nid()}" dur="1" fill="hold"><p:stCondLst><p:cond delay="{dl}"/></p:stCondLst></p:cTn>{tg}<p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr><p:to><p:strVal val="{v}"/></p:to></p:set>'
             X.append(f'<p:par><p:cTn id="{nid()}" presetID="{pid}" presetClass="{cls}" presetSubtype="{sub}"{at} fill="hold"{' grpId="0"' if isinstance(e["o"],Text) else ''} nodeType="withEffect"><p:stCondLst><p:cond delay="{int(round(e["t"]*1000))}"/></p:stCondLst><p:childTnLst>')
-            if pid==1: X.append(vis('visible' if k=='in' else 'hidden',0))
+            if k=='blink': X.append(f'<p:set><p:cBhvr><p:cTn id="{nid()}" dur="{d}"><p:stCondLst><p:cond delay="0"/></p:stCondLst></p:cTn>{tg}<p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr><p:to><p:strVal val="visible"/></p:to></p:set>')
+            elif pid==1: X.append(vis('visible' if k=='in' else 'hidden',0))
             elif k=='in': X.append(vis('visible',0)+(f'<p:animEffect transition="in" filter="fade"><p:cBhvr><p:cTn id="{nid()}" dur="{d}"/>{tg}</p:cBhvr></p:animEffect>'))
             elif k=='out': X.append(f'<p:animEffect transition="out" filter="fade"><p:cBhvr><p:cTn id="{nid()}" dur="{d}"/>{tg}</p:cBhvr></p:animEffect>'+vis('hidden',d-1))
             elif k=='pop':
@@ -88,7 +90,7 @@ class Player:
     def frame(s,t):
         F=Image.new('RGBA',(s.w,s.h),(227,230,218,255))
         for o in s.f.o:
-            E=s.ev[o]; v=next((e['kind']=='out' for e in E if e['kind'] in('in','out','pop')),True); al=1.; z=1.; r=0.; x=y=0.
+            E=s.ev[o]; v=next((e['kind']=='out' for e in E if e['kind'] in('in','out','pop','blink')),True); al=1.; z=1.; r=0.; x=y=0.
             for e in E:
                 if t<e['t']: break
                 n=e.get('n',1); per=e['d']*(2 if e.get('rev') else 1); u=(t-e['t'])/per if per else 1
@@ -100,6 +102,7 @@ class Player:
                 elif k=='out':
                     al=1-u
                     if u>=1: v=False
+                elif k=='blink': v=u<1; al=1.
                 elif k=='pop': v=True; al=1; zp=np.interp(u,[0,.6,.82,1],[e['start'],e['over'],.96,1]); z=zp
                 elif k=='scale': z*=1+(e['k']-1)*ease(u,e['acc'],e['dec'])
                 elif k=='rot': r+=e['deg']*u
