@@ -23,10 +23,13 @@ def seg(j):
     lays = [textlayer(c, 66 if len(c) < 13 else 58, hot(c)) for c in cs]; tag = None; L = n/24; big = BIGN.get(name) if EP == '1' else None; big = None if big is None else (big/m['sp'] if big > 0 else m['D']+big)*L/m['D']
     if EP != '1': b_ = [t for t, c in m['sfx'] if c == 'B']; big = b_[0]*L/m['D'] if b_ else None
     if src: s = '출처 | '+plain(src); f = font(20); w = int(f.getlength(s))+26; tag = Image.new('RGBA', (w, 32), (0, 0, 0, 0)); d = ImageDraw.Draw(tag); d.rounded_rectangle([0, 0, w-1, 31], 8, fill=(15, 17, 23, 200)); d.text((13, 4), s, font=f, fill='#E6E9F0')
+    g = getattr(Q, 'LIFT', 1); lut = None
+    if g < 1:      # 컷마다 밝기를 한 번만 재서(깜빡임 방지) 어두우면 밝힌다
+        l = np.mean([np.asarray(Image.open(fs[int(q*(len(fs)-1))]).convert('L').resize((64, 36))).mean() for q in (.2, .5, .8)]); g = 1-(1-g)*min(1, max(0, (90-l)/30)); lut = [round(255*(i/255)**g) for i in range(256)]*3
     pr = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W2}x{H2}', '-r', '24', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-threads', '1', out], stdin=subprocess.PIPE); last = None
     for q in range(n):
         i = min(len(fs)-1, int(q/n*len(fs)))
-        if last != i: base = Image.open(fs[i]).convert('RGB').resize((W2, H2), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.2, 70, 2)); last = i
+        if last != i: base = Image.open(fs[i]).convert('RGB').resize((W2, H2), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.2, 70, 2)); base = base.point(lut) if lut else base; last = i
         im = base.copy(); t = q/24
         if big is not None:
             h = t-big
