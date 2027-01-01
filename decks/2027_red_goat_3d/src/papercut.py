@@ -124,11 +124,13 @@ def H1(p,of): n=34; play('H',"horse",n,p,of,lambda t:(lambda u,b:(-260+1220*u**1
 def CY(p,of): e=33; play('C','horse',CYN,p,of,lambda t:(960,615-18*abs(math.sin(math.pi*(t+e)/CYN)),.95,0,-8+5*math.sin(2*math.pi*(t+e)/CYN),0),lambda J,t:gallop(J,(t+e)/CYN))
 XN=30
 XK=[(0,960,615,.95,0,-6,0),(4,900,668,.93,0,9,-12),(9,960,560,1.12,0,-16,8),(14,985,505,1.62,4,-12,150),(18,985,500,1.72,0,-6,330),(23,975,520,1.45,-3,-6,520),(29,960,545,1.15,0,-4,720)]
-def X(p,of):
+def XB(p,of): X(p,of,True)
+def X(p,of,only=False):
     'spin: 0-11 horse, 12-20 the sheets themselves change outline, 21-29 goat'
     from scipy.interpolate import PchipInterpolator as PI
     f=PI([q[0] for q in XK],[q[1:] for q in XK]); at=lambda t:f(min(max(t,0),XN-1)); TU=dict(hb=46,hf=34,fb=-52,ff=-34,hbk=10,hfk=20,fbk=60,ffk=70); CR=dict(hb=-24,hf=-30,fb=14,ff=6,hbk=26,hfk=26,fbk=6,ffk=8)
     fr=[i for i in range(p,XN,of)]; a=[i for i in fr if i<12]; b=[i for i in fr if 12<=i<=20]; c=[i for i in fr if i>20]
+    if only: a=[]; c=[]
     def run(kind,idx,leg):
         if not idx: return
         s,L=setup(); root,J=rig(kind); root.scale=(SC,)*3
@@ -145,7 +147,7 @@ def X(p,of):
         sd=[ndi.distance_transform_edt(m>.5)-ndi.distance_transform_edt(m<=.5) for m in masks]
         for i in b:
             t=(i-11)/10; d=(1-t)*sd[0]+t*sd[1]+22*t*(1-t); d=np.maximum(d,np.maximum(sd[0]-26*(t/.6)**2,sd[1]-26*((1-t)/.6)**2)); m=1/(1+np.exp(-ndi.gaussian_filter(d,3)/1.5)); m=np.pad(m,40)
-            s,L=setup(); mats={}; E=stack(m,['8E0F16','B81A17','E2401C','F58A2A','FFC648','FFF0B8'],1.,(960,540),0,.16,mats=mats); q=bpy.data.objects.new('q',None); bpy.context.collection.objects.link(q); E.parent=q; x0=at(i)[2]/1.2; q.scale=(x0*30/30,)*3
+            s,L=setup(); mats={}; E=stack(m,['8E0F16','B81A17','E2401C','F58A2A','FFC648','FFF0B8'],1.,(960,540),0,.16,mats=mats); q=bpy.data.objects.new('q',None); bpy.context.collection.objects.link(q); E.parent=q; E2=stack(np.fliplr(m),['8E0F16','B81A17','E2401C','F58A2A','FFC648','FFF0B8'],1.,(m.shape[1]-80-960,540),0.04,.16,mats=mats); E2.parent=q; E2.rotation_euler=(0,0,math.pi); x0=at(i)[2]/1.2; q.scale=(x0*30/30,)*3
             q.scale=(1/1.2,)*3
             for j in (i-.5,i,i+.5): x,y,z,rx,ry,rz=at(j); q.location=L.location=spot(x,y,z); q.rotation_euler=[math.radians(v) for v in (rx,ry,rz)]; [o.keyframe_insert(k,frame=j+10) for o,k in ((q,'location'),(q,'rotation_euler'),(L,'location'))]
             s.frame_set(i+10); R.save(f'fl/X{i:02d}')

@@ -71,9 +71,10 @@ def film():
         L=i%9; s,dd=((230,.75),(120,1.3))[L] if L<2 else (14+rs.rand()*26,2.2+rs.rand()*1.3); o=f.pic(f'flake{2 if L<2 else rs.randint(2)}','눈송이',rs.randint(0,2200),-240,s); f.path(o,t+.1+rs.rand()*2.6,dd,[(0,0),(-dd*60,420),(-dd*130,860),(-dd*190,1420)],0,0)
     TX=1330; ck=[f.pic(n,l,1560,350,330) for n,l in (('clock','시계'),('hand_h','시침'),('hand_m','분침'))]; [f.pop(o,t+.5,.36,1.2) for o in ck]; f.rot(ck[1],t+.95,1.8,330); f.rot(ck[2],t+.95,1.8,360*11)
     sh=shadow(t+.75,TX,CY+314*S,480); w4,te=fly('B',t); shake(te-.15,14); dust(te-.12,TX,CY+310*S,200,7); steam(te-.05,TX,140,5,1.05,.42)
+    vs=f.pic('shadow','글자 뒤 그늘',-260,330,1300); f.show(vs,t+.4,.4)
     c1=f.text('아침에 담아\n저녁까지 따뜻하게',150,410,800,272,50,'FFFFFF',name='보온 문구'); say(t+.5,c1); c2=f.text('밖이 추울수록 더 고마운 온기',150,700,800,64,26,'FFE3BC'); say(t+.7,c2); f.path(w4,t+2.0,.38,hop(54),.1,.1); dust(t+2.28,TX,CY+310*S,150,5)
     # ======================================================== 5. upside down above a laptop
-    t=t+3.0; plate('aqua',t,'down','청록 스튜디오',3.3,1.07); UX=540; w5,te=fly('C',t); shake(te-.2,16); sl=shadow(t+.5,UX,985,900); lp=f.pic('laptop','노트북',UX-330,650,660,'노트북'); f.show(lp,t+.32); f.path(lp,t+.32,.34,[(-1100,0),(0,0)],.1,.3); f.path(lp,t+.66,.2,[(0,0),(22,0),(22,0),(0,0)])
+    t=t+3.0; plate('aqua',t,'down','청록 스튜디오',3.3,1.07); UX=540; w5,te=fly('C',t); shake(te-.2,16); sl=shadow(t+.5,UX,1050,900); lp=f.pic('laptop','노트북',UX-290,742,580,'노트북'); f.show(lp,t+.32); f.path(lp,t+.32,.34,[(-1100,0),(0,0)],.1,.3); f.path(lp,t+.66,.2,[(0,0),(22,0),(22,0),(0,0)])
     f.o.remove(lp); f.o.insert(f.o.index(f.pic('drop','물방울 자리',-200,-200,10)),lp); f.o.pop()
     for k in range(6): f.path(w5,te+.14+k*.14,.14,[(0,0),(0,52),(0,52),(0,52),(0,-8),(0,-8),(0,0)],.2,.2)
     c1=f.text('거꾸로 흔들어도\n한 방울도',980,252,840,272,50,'FFFFFF',name='밀폐 문구'); say(t+.55,c1,70); c2=f.text('0',980,545,210,300,140,'FFD45A'); f.pop(c2,t+1.45,.4,1.5); shake(t+1.65,12); c3=f.text('가방 속 노트북도 안심',1195,672,660,64,28,'E2F8F4'); say(t+1.75,c3,70); dr=f.pic('drop','물방울',1130,-130,90); f.path(dr,t+1.15,.34,[(0,0),(-85,690)],.5,0); f.hide(dr,t+1.47,.04)
@@ -84,18 +85,18 @@ def film():
     f.rot(pl,TF,.12,16); f.show(pr,TF+.12); f.hide(pl,TF+.13); f.path(ft,TF,.12,[(0,-76),(0,8)]); w7,te=fly('E',TF); shake(TF+.38,24); dust(te-.12,LX,PY-45,140,6); burst(TF+.02,LX,PY-60,14,size=(30,90)); f.path(ft,te-.1,.34,[(0,8),(0,-50),(0,-50),(0,8)])
     c1=f.text('깃털만큼\n가볍게',150,270,640,300,56,INK,name='무게 문구'); say(t+.5,c1); c2=f.text('들고 있는 걸 잊을 정도로',150,590,700,64,26,'5E3A08'); say(t+.7,c2)
     # ======================================================== 7. the whole family
-    t=te+.5; plate('coral',t,'up','산호색 스튜디오',6.0,1.05); X=[360,660,960,1260,1560]; K=['navy','forest','terra','mustard','cream']; s7=.66; BY=930; cy=719; nm=[f.pic(f'name{i}',c,x,0,330,c) for i,(c,x) in enumerate((('온',665),('기',925)))]; fam={}
+    t=te+.5; plate('coral',t,'up','하늘색 스튜디오',6.0,1.05); X=[360,660,960,1260,1560]; K=['navy','forest','terra','mustard','cream']; s7=.66; BY=930; cy=719; nm=[f.pic(f'name{i}',c,x,0,330,c) for i,(c,x) in enumerate((('온',665),('기',925)))]; fam={}
     for i,x in enumerate(X): shadow(t+.5+abs(i-2)*.12,x,BY+2,300,.2)
     for i in (1,3,0,4):
         o=fam[i]=still('t_'+K[i],f'온기 {K[i]}',X[i],cy,s7); q=t+.16+abs(i-2)*.14+(i>2)*.06; sd=-1 if i<2 else 1; f.show(o,q); f.path(o,q,.46,[(sd*1000,-80),(sd*600,-560),(sd*130,-560),(0,0)],.05,.0); f.path(o,q+.46,.24,squash(18)); dust(q+.44,X[i],BY,130,5); shake(q+.45,7)
     w8,te=fly('F',t); f.path(w8,te+.02,.2,squash(14)); dust(te-.05,CX,BY,150,6)
     for i,o in enumerate(nm): q=t+1.0+i*.13; f.show(o,q,.05); f.path(o,q,.22,[(0,-420),(0,0)],.3,0); f.path(o,q+.22,.26,[(0,0),(0,-30),(0,-30),(0,0)]); shake(q+.2,8)
-    c1=f.text('당신의 하루에, 온기 한 잔',360,322,1200,90,40,'FFFFFF','c'); say(t+1.4,c1,0,46); c2=f.text('다섯 가지 색으로 만나보세요',460,972,1000,70,28,'FFF0DC','c'); say(t+1.65,c2,0,46); tw=t+2.1
+    c1=f.text('당신의 하루에, 온기 한 잔',360,322,1200,90,40,INK,'c'); say(t+1.4,c1,0,46); c2=f.text('다섯 가지 색으로 만나보세요',460,972,1000,70,28,'24507A','c'); say(t+1.65,c2,0,46); tw=t+2.1
     for i in (0,1,2,3,4): f.path(w8 if i==2 else fam[i],tw+i*.09,.40,hop(70),.1,.1)
     w9,te=fly('G',tw+.85); f.path(w9,te+.02,.2,squash(14)); dust(te-.05,CX,BY,150,6)
     for i in (0,1,3,4): f.path(fam[i],te+.0+abs(i-2)*.08,.36,hop(40),.1,.1)
     for i in range(46):
-        s=34+rs.rand()*46; near=i%9==0; s=170 if near else s; dd=1.6 if near else 3.2+rs.rand()*2.6; o=f.pic(f'conf{i%6}','색종이',rs.randint(0,1900),-200,s); f.path(o,t+1.0+rs.rand()*2.6,dd,[(0,0),(110,420),(-110,840),(50,1420)],0,0,'inf')
+        s=34+rs.rand()*46; near=i%15==0; s=120 if near else s; dd=1.6 if near else 3.2+rs.rand()*2.6; o=f.pic(f'conf{i%6}','색종이',rs.randint(0,1900),-200,s); f.path(o,t+1.0+rs.rand()*2.6,dd,[(0,0),(110,420),(-110,840),(50,1420)],0,0,'inf')
     return f,te+2.3
 NOTE='슬라이드 쇼(F5)를 시작하면 처음부터 끝까지 자동으로 재생됩니다. 온기는 가상의 제품이고 문구는 예시입니다. 큰 글자 "온기"와 제품에 인쇄된 로고를 뺀 문구는 글상자라 바로 고쳐 쓸 수 있습니다.'
 if __name__=='__main__':

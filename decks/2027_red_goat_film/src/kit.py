@@ -16,8 +16,8 @@ class Film:
     def text(s,t,x,y,w,h,size,color='1C2340',align='l',name=None): o=Text(t,name or t.split('\n')[0],x,y,w,h,size,color,align); s.o.append(o); return o
     def _a(s,o,kind,t,d,**q):
         for x in (o if isinstance(o,(list,tuple)) else [o]): s.fx.append(dict(o=x,kind=kind,t=t,d=d,**q))
-    def show(s,o,t,d=.01): s._a(o,'in',t,d)
-    def hide(s,o,t,d=.01): s._a(o,'out',t,d)
+    def show(s,o,t,d=0): s._a(o,'in',t,d)
+    def hide(s,o,t,d=0): s._a(o,'out',t,d)
     def pop(s,o,t,d=.35,over=1.15,start=0): s._a(o,'pop',t,d,over=over,start=start)
     def scale(s,o,t,d,k,acc=0,dec=0): s._a(o,'scale',t,d,k=k,acc=acc,dec=dec)
     def rot(s,o,t,d,deg,rev=False,n=1): s._a(o,'rot',t,d,deg=deg,rev=rev,n=n)
@@ -50,11 +50,13 @@ class Film:
         f=lambda v:f'{v:.5f}'.rstrip('0').rstrip('.') if abs(v)>5e-6 else '0'; ms=lambda v:max(1,int(round(v*1000))); X=[]
         for e in sorted(s.fx,key=lambda e:e['t']):
             tg=f'<p:tgtEl><p:spTgt spid="{ids[e["o"]]}"/></p:tgtEl>'; k=e['kind']; d=ms(e['d']); pid,cls,sub={'in':(10,'entr',0),'out':(10,'exit',0),'pop':(23,'entr',16),'scale':(6,'emph',0),'rot':(8,'emph',0),'path':(0,'path',0)}[k]
+            if k in('in','out') and not e['d']: pid=1                     # Appear / Disappear: a clean cut
             at=''.join(f' {a}="{int(e[b]*100000)}"' for a,b in (('accel','acc'),('decel','dec')) if e.get(b)); n=e.get('n',1)
             if n!=1: at=f' repeatCount="{"indefinite" if n=="inf" else int(n*1000)}"'+at
             vis=lambda v,dl:f'<p:set><p:cBhvr><p:cTn id="{nid()}" dur="1" fill="hold"><p:stCondLst><p:cond delay="{dl}"/></p:stCondLst></p:cTn>{tg}<p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr><p:to><p:strVal val="{v}"/></p:to></p:set>'
             X.append(f'<p:par><p:cTn id="{nid()}" presetID="{pid}" presetClass="{cls}" presetSubtype="{sub}"{at} fill="hold"{' grpId="0"' if isinstance(e["o"],Text) else ''} nodeType="withEffect"><p:stCondLst><p:cond delay="{int(round(e["t"]*1000))}"/></p:stCondLst><p:childTnLst>')
-            if k=='in': X.append(vis('visible',0)+(f'<p:animEffect transition="in" filter="fade"><p:cBhvr><p:cTn id="{nid()}" dur="{d}"/>{tg}</p:cBhvr></p:animEffect>'))
+            if pid==1: X.append(vis('visible' if k=='in' else 'hidden',0))
+            elif k=='in': X.append(vis('visible',0)+(f'<p:animEffect transition="in" filter="fade"><p:cBhvr><p:cTn id="{nid()}" dur="{d}"/>{tg}</p:cBhvr></p:animEffect>'))
             elif k=='out': X.append(f'<p:animEffect transition="out" filter="fade"><p:cBhvr><p:cTn id="{nid()}" dur="{d}"/>{tg}</p:cBhvr></p:animEffect>'+vis('hidden',d-1))
             elif k=='pop':
                 X.append(vis('visible',0))
@@ -89,7 +91,7 @@ class Player:
             E=s.ev[o]; v=next((e['kind']=='out' for e in E if e['kind'] in('in','out','pop')),True); al=1.; z=1.; r=0.; x=y=0.
             for e in E:
                 if t<e['t']: break
-                n=e.get('n',1); per=e['d']*(2 if e.get('rev') else 1); u=(t-e['t'])/per
+                n=e.get('n',1); per=e['d']*(2 if e.get('rev') else 1); u=(t-e['t'])/per if per else 1
                 if n=='inf' or u<n: u%=1
                 else: u=1
                 if e.get('rev'): u=1-abs(2*u-1)

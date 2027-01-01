@@ -29,9 +29,9 @@ def crops():
     import json; M={}
     for f in sorted(glob.glob(f'{A}/fl/*.png')):
         i=Image.open(f); b=i.getchannel('A').point(lambda v:255 if v>3 else 0).getbbox(); b=(b[0]//2*2,b[1]//2*2,b[2],b[3]); n='fl_'+os.path.basename(f); c=i.crop(b)
-        big=c.width*c.height>700000
-        if big: c=c.resize((int(c.width*.7),int(c.height*.7)),Image.LANCZOS)     # blurred close-ups do not need the pixels
-        c.save(f'{A}/{n}'); M[n]=[b[0],b[1],b[2]-b[0]]
+        k,num=os.path.basename(f)[0],int(os.path.basename(f)[1:3]); last=dict(A=21,B=19,C=21,D=19,E=29,F=19,G=17)[k]
+        if 1<=num<last-2: q=.62 if c.width*c.height>260000 else .8; c=c.resize((max(1,int(c.width*q)),max(1,int(c.height*q))),Image.LANCZOS)     # motion-blurred: fewer pixels lose nothing
+        c.save(f'{A}/{n}',optimize=True); M[n]=[b[0],b[1],b[2]-b[0]]
     json.dump(M,open(f'{A}/flights.json','w'))
 if __name__=='__main__':
     import sys; {'main':main,'planks':planks,'crops':crops}[sys.argv[1]]()
