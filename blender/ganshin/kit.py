@@ -83,7 +83,7 @@ class Man:
             sh = empty(s.body, (x*.43*wide, 0, .62)); box((.2*wide, .24, .4), top, sh, (0, 0, -.16), bev=.05)
             el = empty(sh, (0, 0, -.34)); box((.19*wide, .23, .3), top, el, (0, 0, -.12), bev=.05); box((.17, .19, .17), skin, el, (0, 0, -.33), bev=.05)
             s.arms[k] = (sh, el, x)
-        s.head = empty(s.body, (0, 0, .78)); h = s.head
+        s.head = empty(s.body, (0, 0, .73)); h = s.head; box((.2, .2, .2), skin, s.body, (0, 0, .7), bev=.03)
         box((.52, .46, .5), skin, h, (0, 0, .27), bev=.05)
         if hair:
             box((.57, .5, .18), '#17181C', h, (0, .01, .5), bev=.05); box((.57, .2, .34), '#17181C', h, (0, .17, .38), bev=.05)
@@ -113,14 +113,21 @@ class Man:
         sh, el, x = s.arms[k]
         sh.rotation_euler = (R(-fwd), R(-x*out), 0); el.rotation_euler = (R(-bend), 0, 0); return s
     def clasp(s, gap=0):
+        """박수/손 모으기. gap 0 = 맞닿음, 30 = 벌림."""
         for k in 'lr':
-            sh, el, x = s.arms[k]; sh.rotation_euler = (R(-38), R(x*(4-gap)), R(0)); el.rotation_euler = (R(-62), 0, R(x*(42-gap)))
+            sh, el, x = s.arms[k]; sh.rotation_euler = (R(-42), R(x*(12-gap*.5)), 0); el.rotation_euler = (R(-62), 0, R(-x*(58-gap*1.3)))
+        return s
+    def lie(s, loc, turn=90):
+        """등을 대고 눕힘. turn 90 = 머리가 화면 왼쪽."""
+        s.root.rotation_euler = (R(-90), 0, R(turn)); s.root.location = loc; return s
+    def beard(s, n, c='#3A3430'):
+        for i in range(n): box((.3-.03*i, .05, .12), c, s.head, (0, -.25, .03-.11*i), bev=.03)
         return s
     def bow(s, a): s.body.rotation_euler.x = R(a); return s
     def nod(s, up=0, turn=0, roll=0): s.head.rotation_euler = (R(-up), R(roll), R(turn)); return s
 
-def ganshin(loc=(0, 0, 0), turn=0, mouth='grin'):
-    return Man(loc, turn, top='#CF2127', robe=True, hair=False, mouth=mouth)
+def ganshin(loc=(0, 0, 0), turn=0, mouth='grin', top='#CF2127', **k):
+    return Man(loc, turn, top=top, robe=True, hair=False, mouth=mouth, **k)
 
 class Bot:
     def __init__(s, loc=(0, 0, 0), turn=0, eyes='happy', scale=1):
