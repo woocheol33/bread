@@ -14,7 +14,7 @@ def font(s, n='DoHyeon'):
 Y, R_, B_, K, WH = '#FFD83D', '#E2352B', '#1E5BD6', '#15171B', '#FFFFFF'
 def ease(x): x = min(1, max(0, x)); return 1-(1-x)**3
 def back(x): x = min(1, max(0, x)); return 1+2.7*(x-1)**3+1.7*(x-1)**2
-PAL = [('#1E5BD6', '#FFD83D'), ('#E2352B', '#FFFFFF'), ('#1F7A55', '#FFD83D'), ('#7B4FC9', '#FFFFFF'), ('#E8622C', '#15171B')]
+PAL = [('#1E5BD6', '#FFD83D'), ('#E2352B', '#FFFFFF'), ('#1F7A55', '#FFD83D'), ('#7B4FC9', '#FFFFFF'), ('#E8622C', '#FFFFFF')]
 
 def chunks(t):
     out = []
