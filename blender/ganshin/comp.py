@@ -106,7 +106,7 @@ def frames(job):
         if tag and t < 1.9: q = ease(t/.3)*(1-ease((t-1.6)/.3)); im.paste(tag, (int(-tag.width+(tag.width+34)*q), 34), tag)
         if c['new'] and c['i'] > 1 and k < 9:
             ca, cb = PAL[c['sec'] % len(PAL)]; u = k/9; d = ImageDraw.Draw(im)
-            for j, col in enumerate((ca, cb, K)): x = -500+2500*(u*1.15-.0)+j*-230; d.polygon([(x, 0), (x+2400, 0), (x+2200, HH), (x-200, HH)], fill=col) if j < 2 or True and x < WW+300 else None
+            for j, col in enumerate((ca, cb)): x = -500+2500*(u*1.15-.0)+j*-230; d.polygon([(x, 0), (x+2400, 0), (x+2200, HH), (x-200, HH)], fill=col) if j < 2 or True and x < WW+300 else None
         pr.stdin.write(im.convert('RGB').tobytes())
     pr.stdin.close(); pr.wait(); return out
 
