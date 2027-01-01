@@ -256,7 +256,7 @@ def _(c):
     c.snd(D-.25, 'd'); g = T.glow((0, -1.6, 2), 60, (1, .8, .55)); c.fs.append(lambda u: setattr(g.location, 'x', X(u))); sight(c, (0, dict(f=0, r=-.4)), (D, dict(f=.3, r=.2)))
 @mv('d10')
 def _(c):
-    n, D = c.N, c.D; t = c.at('발자국'); c.walk(n, (0, .55), hz=12); c.key(n, [(0, {'x': -2.6, 'bow': 6}), (.55, {'x': -1.3}, 'lin'), (t, {}), (t+.3, {'bow': 7, 'hu': 17, 'eo': 1.15, 'x': -1.15}, 'back'), (c.at('깎여'), {}), (c.at('깎여')+.25, {'bow': 11, 'hu': 17, 'rf': 85})]); mark(c, '!', -1.0, -1.1, 2.0, t+.1, size=.5); c.snd(t+.1, 'd'); g = c.r('glow'); c.fs.append(lambda u: setattr(g.data, 'energy', 110+170*eio((u-t)/.3)))
+    n, D = c.N, c.D; t = c.at('발자국'); c.walk(n, (0, .55), hz=12); c.key(n, [(0, {'x': -2.6, 'bow': 6}), (.55, {'x': -1.3}, 'lin'), (t, {}), (t+.3, {'bow': 7, 'hu': 17, 'eo': 1.15, 'x': -1.15}, 'back'), (c.at('깎여'), {}), (c.at('깎여')+.25, {'bow': 11, 'hu': 17, 'rf': 85})]); mark(c, '!', -.25, -.5, 1.55, t+.1, size=.5); c.snd(t+.1, 'd'); g = c.r('glow'); c.fs.append(lambda u: setattr(g.data, 'energy', 110+170*eio((u-t)/.3)))
     e = c.r('footprint'); [setattr(o.data, 'materials', o.data.materials) for o in ()]; rim = T.footprint(.3, .7, .95, 0, '#FFE9B8'); rim.location.z = -.004; [setattr(o, 'hide_render', True) for o in rim.children if o.scale.x == 1]; c.off(rim, [(0, {'k': 0}), (t, {}), (t+.25, {'k': 1}, 'back')]); k = c.at('깎여'); boom_(c, (.3, .5, .15), k, ('#7CC96B', '#8FD67C', '#58B85A'), 26, 2, .05, 1.2, 4, life=1); c.snd(k, 'r'); sight(c, (0, dict(f=-.2, r=-.3)), (t, dict(f=0)), (D, dict(f=1.0, r=.15, u=-.15)))
 @mv('d12')
 def _(c):
@@ -570,7 +570,7 @@ def _(c):
 def _(c):
     D = c.D; c.swa = .07; dig(c, c.N, 0, per=.62); dig(c, c.B, 0, per=.75, off=.2, snd=False); [dig(c, a, 0, per=.6, off=.12*i, snd=False, dirt=False) for i, a in enumerate(c.A)]; L = []
     for i in range(3): e = empty(None); w = [box((.16, .2, .01), ('#FFE27A', '#FF9DB5', '#FFFFFF')[i], e, (k*.08, 0, 0), bev=0, emit=.3) for k in (-1, 1)]; c.fs.append(lambda t, e=e, w=w, i=i: (setattr(e, 'location', (-2+1.8*i+.9*t, -.4+.5*i, 1.4+.3*math.sin(t*2.5+i*2))), setattr(w[0], 'rotation_euler', (0, .9*math.sin(t*22+i), 0)), setattr(w[1], 'rotation_euler', (0, -.9*math.sin(t*22+i), 0))))
-    sight(c, (0, dict(f=-.3, u=.4)), (D, dict(f=.5, u=0)))
+    sight(c, (0, dict(f=-.4, u=.4)), (D, dict(f=.05, u=.1)))
 @mv('j2')
 def _(c):
     m, D = c.men[0], c.D; t = .45; c.spv = 0; [setattr(o, 'hide_render', True) for q in c.R.get('speed', ()) for o in q['new']]; st = [o for o in c.tops if o.type == 'MESH' and abs(o.location.y-.2) < .01 and 1.6 < o.location.x < 2.2]; [c.off(o, [(0, {'dx': 1.5}), (t, {'dx': .3}), (t+.2, {'k': .01})]) for o in st]; manmove(c, m, [(0, {'x': 2.6, 'turn': -70}), (t, {'x': .25}, 'lin'), (t+.1, {'x': .1, 'roll': -9}, 'out'), (t+.35, {'roll': 0, 'turn': -32}), (t+.6, {}), (t+.8, {'turn': 30}), (t+1.15, {}), (t+1.35, {'turn': -4})], [(0, t)]); m.hk = [(0, {'t': -22}), (t+.5, {}), (t+.7, {'t': 30}, 'out'), (t+1.0, {}), (t+1.15, {'t': -50}, 'out'), (D, {'t': -20, 'h': -6})]; c.hit(t, 'c', .06); mark(c, '?', -.95, -.2, 2.0, t+.35, size=.6, rot=-10); mark(c, '!', 1.0, -.2, 2.05, t+1.1, size=.6, rot=10); c.snd(.05, 'w'); sight(c, (0, dict(f=-.5, r=.3)), (t+.9, dict(f=-.3)), (t+1.15, dict(f=.3, u=.1), 'out'), (D, dict(f=.35, u=.1)))
