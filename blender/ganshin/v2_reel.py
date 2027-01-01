@@ -3,6 +3,7 @@
 import sys, os, glob, json, subprocess, tempfile, wave, re
 from concurrent.futures import ProcessPoolExecutor
 from comp import *
+from PIL import ImageFilter
 B = json.load(open(f'{HERE}/../../ganshin/v2/ep1_board.json')); I = json.load(open(f'{HERE}/../../ganshin/v2/ep1_move.json')); A = 12
 W2, H2 = 1280, 720
 COL = {'A': ('AI님', '#9BE4FF', 205), '계획표': ('계획표', '#FFB3A8', 330), '다이어리': ('다이어리', '#F0A8C0', 290), '회원권': ('회원권', '#FFD24A', 250), '러닝머신': ('러닝머신', '#BFE8D4', 150), '알람시계': ('알람시계', '#FF9C90', 430), '간신': ('간신', '#FFFFFF', 170), '경비원': ('경비원', '#9DB8FF', 360), '소파': ('소파', '#8FB8FF', 105), '동생': ('미래 다이어리', '#D9C0C8', 350), '미래 계획표': ('미래 계획표', '#D9D2C0', 190), '미래 상자': ('5년 뒤 간신', '#C9D6EE', 135), '전부': ('전부', '#FFFFFF', 300)}
@@ -17,7 +18,7 @@ def seg(j):
     pr = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W2}x{H2}', '-r', '24', '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-threads', '1', out], stdin=subprocess.PIPE); last = None
     for k in range(n):
         q = min(len(fs)-1, int(k/n*len(fs)))
-        if last != q: base = Image.open(fs[q]).convert('RGB').resize((W2, H2), Image.LANCZOS); last = q
+        if last != q: base = Image.open(fs[q]).convert('RGB').resize((W2, H2), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.2, 70, 2)); last = q
         im = base.copy(); t = k/24
         if tag: im.paste(tag, (W2-tag.width-18, 16), tag)
         if cs and t >= st[0]:
