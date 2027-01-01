@@ -7,9 +7,23 @@ A=os.path.join(HERE,'..','assets'); OUT=os.path.join(HERE,'..','2027_red_goat_3d
 def crops():
     M={}
     for f in sorted(glob.glob(f'{A}/fl/*.png')):
-        i=Image.open(f); b=i.getchannel('A').point(lambda v:255 if v>3 else 0).getbbox(); c=i.crop(b); n='fl_'+os.path.basename(f); c.save(f'{A}/{n}'); M[n]=[b[0],b[1],b[2]-b[0]]
+        i=Image.open(f); b=i.getchannel('A').point(lambda v:255 if v>3 else 0).getbbox()
+        if not b: continue                                            # still outside the picture
+        c=i.crop(b); n='fl_'+os.path.basename(f); num=int(n[4:6])
+        if n[3]=='X' and num>20:                                       # the bare back of the sculpture: lift it from near-black to lacquer red
+            a=np.asarray(c).astype(float); w=a[...,3]>200; l=a[...,:3][w].mean() if w.any() else 99
+            if l<58: k=min(3.0,92/max(l,1)); q=a[...,:3]*k; q[...,0]*=1.18; a[...,:3]=255*(1-np.exp(-q/190)); c=Image.fromarray(a.clip(0,255).astype('uint8'))
+        if n[3:6] not in ('X29','K66') and c.width>500: c=c.resize((int(c.width*.82),int(c.height*.82)),Image.LANCZOS)
+        c.save(f'{A}/{n}'); M[n]=[b[0],b[1],b[2]-b[0]]
     for f in glob.glob(f'{A}/n[67]_*.png')+glob.glob(f'{A}/w[0-9].png'):
-        i=Image.open(f); b=i.getchannel('A').point(lambda v:255 if v>8 else 0).getbbox(); i.crop(b).save(f)
+        raw=f'{A}/raw/'+os.path.basename(f); os.makedirs(f'{A}/raw',exist_ok=True)
+        if not os.path.exists(raw): Image.open(f).save(raw)
+        i=Image.open(raw); b=i.getchannel('A').point(lambda v:255 if v>8 else 0).getbbox(); a=np.asarray(i.crop(b)).astype(float); n=os.path.basename(f); R_,G_,B_=a[...,0],a[...,1],a[...,2]; l=(R_*.3+G_*.59+B_*.11)/255
+        if n[0]=='n' and n[1]=='7':                                    # real gold: remap the metallic sheets by brightness
+            m=np.clip((G_/np.maximum(R_,1)-.46)*7,0,1)[...,None]; t=np.clip((l-.22)/.58,0,1); C=np.array([(96,42,4),(196,112,14),(246,178,38),(255,222,104),(255,250,214)]); g=np.stack([np.interp(t,[0,.3,.58,.82,1],C[:,k]) for k in range(3)],-1); a[...,:3]=a[...,:3]*(1-m)+g*m
+        elif n[0]=='w': m=np.clip((G_/np.maximum(R_,1)-.55)*6,0,1)[...,None]; q=np.clip(l/np.percentile(l[m[...,0]>.8],70),0,1.15)[...,None]; a[...,:3]=a[...,:3]*(1-m)+np.array([255,246,222])*q*m
+        else: a[...,:3]=a[...,:3]*1.18
+        Image.fromarray(a.clip(0,255).astype('uint8')).save(f)
     json.dump(M,open(f'{A}/flights.json','w')); print(len(M),'frames')
 hop=lambda h:[(0,0),(0,-h),(0,-h),(0,-h),(0,-h*.25),(0,h*.14),(0,0)]; squash=lambda d:[(0,0),(0,d),(0,d),(0,d),(0,-d*.35),(0,-d*.35),(0,0)]
 LAY=[2150,2350,2600,2900,3300,3800]; LY=[700,760,830,900,965,1030]; LH=[560,520,480,430,370,290]
@@ -17,11 +31,16 @@ def film():
     rs=np.random.RandomState(9); FLM=json.load(open(f'{A}/flights.json')); f=Film(A); st=dict(cur=None)
     def frames(k,idx,t,dts=None,rep=1):
         objs=[]
-        for i in idx: q=f'fl_{k}{i:02d}.png'; x,y,w=FLM[q]; objs.append(f.pic(q,f'{dict(H="적마 질주",C="적마 달리기",X="적마에서 적양으로",K="적양 도약")[k]} {i+1:02d}',x,y,w,'붉은 말' if k in 'HC' else '붉은 산양'))
+        for i in idx:
+            q=f'fl_{k}{i:02d}.png'
+            if q not in FLM: objs.append(None); continue
+            x,y,w=FLM[q]; y+=250*(1-min(1,i/33)**.8) if k=='H' else 0; objs.append(f.pic(q,f'{dict(H="적마 질주",C="적마 달리기",X="적마에서 적양으로",K="적양 도약")[k]} {i+1:02d}',x,y,w,'붉은 말' if k in 'HC' else '붉은 산양'))
         for r in range(rep):
             for j,o in enumerate(objs):
-                if st['cur'] is not None: f.hide(st['cur'],t)
-                f.show(o,t); st['cur']=o; t+=(dts[j] if dts else DT)
+                if o is not None:
+                    if st['cur'] is not None: f.hide(st['cur'],t)
+                    f.show(o,t); st['cur']=o
+                t+=(dts[j] if dts else DT)
         return objs,t
     def layer(i,mood): return f.pic(f'm{mood}{i}',f'{"밤" if mood=="n" else "새벽"} 산 {i+1}',1920+30-LAY[i],LY[i]-LH[i]*.55,LAY[i])
     def bits(t,cx,cy,n,r=1250,kinds=('bit',5),size=(50,150),d0=.7):
@@ -69,10 +88,10 @@ def film():
     for j,i in enumerate((16,32,47,62)): f.path(D7[j],k(i)-.02,.36,squash(30),0,.2); shake(k(i),16); spark(k(i),CX[j],TOP+10,13,330,300)
     for o in K[16:19]: pass
     # ======================================================== greeting
-    txt='새해 복 많이 받으세요'; adv=122; gap=56; tot=9*adv+3*gap; x=960-tot/2; i=0; L=[]
+    txt='새해 복 많이 받으세요'; adv=146; gap=58; tot=9*adv+3*gap; x=960-tot/2; i=0; L=[]
     for ch in txt:
         if ch==' ': x+=gap; continue
-        im=Image.open(f'{A}/w{i}.png'); s=.27; w=im.width*s; h=im.height*s; o=f.pic(f'w{i}',f'글자 {ch}',x+adv/2-w/2,932-h/2,w,ch); q=k(34)+i*.13; f.show(o,q); f.path(o,q,.44,[(0,-1000),(0,-400),(0,-60),(0,0)],.55,0); f.path(o,q+.44,.26,[(0,0),(0,-44),(0,-44),(0,0)]); spark(q+.44,x+adv/2,960,4,120,130); L.append(o); x+=adv; i+=1
+        im=Image.open(f'{A}/w{i}.png'); s=.335; w=im.width*s; h=im.height*s; o=f.pic(f'w{i}',f'글자 {ch}',x+adv/2-w/2,946-h/2,w,ch); q=k(34)+i*.13; f.show(o,q); f.path(o,q,.44,[(0,-1000),(0,-400),(0,-60),(0,0)],.55,0); f.path(o,q+.44,.26,[(0,0),(0,-44),(0,-44),(0,0)]); spark(q+.44,x+adv/2,960,4,120,130); L.append(o); x+=adv; i+=1
     tq=k(67)+.35
     for j,o in enumerate(L): f.path(o,tq+j*.05,.40,hop(40),.1,.1)
     for j,o in enumerate(D7): f.path(o,tq+.35+j*.07,.42,hop(36),.1,.1)
