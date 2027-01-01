@@ -7,6 +7,9 @@ EP = os.environ.get('EP', '1'); Q = importlib.import_module('v2_narr' + ('' if E
 I = json.load(open(f'{HERE}/../../ganshin/v2/ep{EP}_narr_move.json')); N = Q.N
 BIGN = {'lever_': -.28, 'stamp_': .8, 'fly': 1.35, 'storage_wide': .9, 'hand_pen': 2.2, 'booth_boom': .5, 'note_help': -.55}
 HL = '''반품당했습니다 계획표한테요 접니다 주인 멈췄대요 울렸다가 맞았다고 골거든요 침이고요 등록하러 매일 빨래 불만이 갓생이죠 정상 저네요 5억이 방지 재워요 철컥 못하는 잘하는 잘함 망할 겁 불량 하나뿐이래요 일곱 똑같아요 저였던 하루면 하루요 도망쳤습니다 위로요 도망가는 뒷문으로 화요일입니다 화요일이에요 먼지 내일부터 저였어요 미래를 살고 콘센트에 안목이 소원이잖아 작아져요 너희가 직접 준다 별로라고 하나만 누르기 정하면 어디서 착 칸만 보내기 난리가 내일 눌렀습니다 날아갑니다 조용하네요 답장 안 발생 터졌습니다 다시 끝이냐고 퇴근하세요 퇴근이 채워졌습니다 윤년도 그대로예요 시작은 칸 누르세요 취소됐습니다 쿵 소파가요 눕는답니다'''.split()
+HL = getattr(Q, 'HL', HL)
+import unicodedata
+plain = lambda s: ''.join(c if '가' <= c <= '힣' else unicodedata.normalize('NFD', c)[0] for c in s)      # 글꼴에 없는 악센트 글자
 def hot(c):
     """이 조각에서 노란색으로 칠할 말(딱 맞는 것만, 둘까지)."""
     return [w for w in c.split(' ') if w.strip('.,?!') in HL][:2]
@@ -19,7 +22,7 @@ def seg(j):
     k, folder, out, n, sp = j; name, line, src = N[k]; fs = sorted(f for f in glob.glob(f'{folder}/{k+1:03d}_*.jpg') if 'part' not in f); m = I[k]; z = Q.spans(line, sp) if line else []; cs = [b for _, b in z]; st = [a+Q.LEAD.get(name, 0) for a, _ in z]
     lays = [textlayer(c, 66 if len(c) < 13 else 58, hot(c)) for c in cs]; tag = None; L = n/24; big = BIGN.get(name) if EP == '1' else None; big = None if big is None else (big/m['sp'] if big > 0 else m['D']+big)*L/m['D']
     if EP != '1': b_ = [t for t, c in m['sfx'] if c == 'B']; big = b_[0]*L/m['D'] if b_ else None
-    if src: s = '출처 | '+src; f = font(20); w = int(f.getlength(s))+26; tag = Image.new('RGBA', (w, 32), (0, 0, 0, 0)); d = ImageDraw.Draw(tag); d.rounded_rectangle([0, 0, w-1, 31], 8, fill=(15, 17, 23, 200)); d.text((13, 4), s, font=f, fill='#E6E9F0')
+    if src: s = '출처 | '+plain(src); f = font(20); w = int(f.getlength(s))+26; tag = Image.new('RGBA', (w, 32), (0, 0, 0, 0)); d = ImageDraw.Draw(tag); d.rounded_rectangle([0, 0, w-1, 31], 8, fill=(15, 17, 23, 200)); d.text((13, 4), s, font=f, fill='#E6E9F0')
     pr = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W2}x{H2}', '-r', '24', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-threads', '1', out], stdin=subprocess.PIPE); last = None
     for q in range(n):
         i = min(len(fs)-1, int(q/n*len(fs)))
