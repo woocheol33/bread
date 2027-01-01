@@ -7,11 +7,11 @@ import cast as C, herd as H
 from deck import Deck, W, HH
 HERE=os.path.dirname(os.path.abspath(__file__)); OUT=os.path.join(HERE,'..','2027_shapes.pptx'); CY=C.CYC; ss=C.ss
 TA=CY*5; TM=CY*9; TG=CY*13; TJ=CY*15; TL=TJ+.98; TS=TL+.50; END=TS+5.2; GROUND=942; S0=93; S1=60; TOP=488
-def glyph(ch,px):
+def glyph(ch,px,font='Montserrat-ExtraBold.ttf'):
     'outline of a letter as rings of points in 0..1, and its size'
     from skimage import measure
-    f=ImageFont.truetype(HERE+'/Montserrat-ExtraBold.ttf',1400); b=f.getbbox(ch); m=Image.new('L',(b[2]-b[0]+40,b[3]-b[1]+40)); ImageDraw.Draw(m).text((20-b[0],20-b[1]),ch,font=f,fill=255); m=np.array(m)/255.; w,h=b[2]-b[0],b[3]-b[1]
-    R=[measure.approximate_polygon(c,1.1)[:-1,::-1] for c in measure.find_contours(m,.5) if len(c)>200]; R.sort(key=len,reverse=True); R.sort(key=lambda r:-np.ptp(r[:,0])); k=px/1000*1.0; return [((r+.5-20)/[w,h]).tolist() for r in R],w*k,h*k
+    f=ImageFont.truetype(HERE+'/'+font,1400); b=f.getbbox(ch); m=Image.new('L',(b[2]-b[0]+40,b[3]-b[1]+40)); ImageDraw.Draw(m).text((20-b[0],20-b[1]),ch,font=f,fill=255); m=np.array(m)/255.; w,h=b[2]-b[0],b[3]-b[1]
+    R=[measure.approximate_polygon(c,1.1)[:-1,::-1] for c in measure.find_contours(m,.5) if len(c)>120]; R.sort(key=lambda r:-np.ptp(r[:,0])*np.ptp(r[:,1])); k=px/1000*1.0; return [((r+.5-20)/[w,h]).tolist() for r in R],w*k,h*k
 def ridge(rs,w,n,lo,hi,peaks=()):
     'peaks and valleys, 0..1 in the box'
     n=n|1; x=np.linspace(0,1,n)+np.r_[0,(rs.rand(n-2)-.5)*.55/(n-1),0]; y=np.where(np.arange(n)%2==1,lo+(hi-lo)*.62*rs.rand(n)**1.3,hi-(hi-lo)*.30*rs.rand(n)); return x,y
@@ -22,7 +22,7 @@ def build():
     for i in range(70): s=3+rs.rand()**3*7; o=d.shape('별',(rs.rand()*W,rs.rand()*620,s,s,0),prst='ellipse',fill=(255,240,210) if i%3 else (190,200,255)); d.out(o,TM+.1+rs.rand()*1.2,.8)
     mg=d.shape('달무리',(1510,215,430,430,0),prst='ellipse',grad=[(0,(255,236,180),34),(32,(220,190,255),12),(68,(200,170,255),0),(100,(200,170,255),0)],radial=1); d.out(mg,TM+.3,1.4)
     R1,R2,dd=.5,.41,.25; co=(dd*dd+R1*R1-R2*R2)/(2*dd); al=math.acos(co/R1); be=math.atan2(math.sin(al)*R1,co-dd); out=[(.5+R1*math.cos(q),.5-R1*math.sin(q)) for q in np.linspace(al,2*math.pi-al,34)]; inn=[(.5+dd+R2*math.cos(q),.5-R2*math.sin(q)) for q in np.linspace(-be,-2*math.pi+be,30)]
-    mn=d.shape('초승달',(1510,215,150,150,0),pts=[(x,y) for x,y in out+inn],grad=[(0,(255,250,225),100),(100,(255,212,120),100)]); d.path(mn,0,TG,[(0,0),(-40,10)]); d.path(mn,TM+.2,2.2,[(-40,10),(-60,60),(-70,300),(-80,760)],.5,0); d.out(mn,TM+1.3,.7)
+    mn=d.shape('초승달',(1510,-215,150,150,0),pts=[(x,y) for x,y in out+inn],grad=[(0,(255,250,225),100),(100,(255,212,120),100)]); d.path(mn,0,TG,[(0,430),(-40,440)]); d.path(mn,TM+.2,2.2,[(-40,440),(-60,490),(-70,730),(-80,1190)],.5,0); d.out(mn,TM+1.3,.7)
     gl=d.shape('햇무리',(960,560,1500,1500,0),prst='ellipse',grad=[(0,(255,250,210),90),(22,(255,214,130),55),(68,(255,170,90),0),(100,(255,170,90),0)],radial=1); d.fade(gl,TM+1.0,2.4)
     su=d.shape('해',(960,520,560,560,0),prst='ellipse',grad=[(0,(255,255,236),100),(100,(255,222,130),100)]); d.fade(su,TM+.5,.4); d.path(su,TM+.5,3.3,[(0,660),(0,300),(0,40),(0,0)],0,.7)
     def cloud(x,y,w,v,c,t0=None,t1=None):
@@ -64,7 +64,7 @@ def build():
         x=300+k*430+rs.rand()*120; h=250+rs.rand()*130; near=k%3==0; yb=985; w=h*.56; L=[]
         for j in range(3): a=j/3; ww=w*(.50+.25*j); y=yb-h*(1-.28*j)+h*.22; L.append((x,y,ww,h*.46,[(.5,0),(.82,.62),(1,1),(.5,.86),(0,1),(.18,.62)]))
         for q in L[::-1]:
-            c=(52+k%3*8,46,140); o=d.shape('소나무',(q[0],q[1],q[2],q[3],0),pts=q[4],grad=[(0,mix(c,(120,120,230),.25),100),(100,mix(c,(16,10,60),.45),100)]); d.path(o,0,TG+.8,[(0,0),(-4300,0)])
+            c=(52+k%3*8,46,140); o=d.shape('소나무',(q[0]+2400,q[1],q[2],q[3],0),pts=q[4],grad=[(0,mix(c,(120,120,230),.25),100),(100,mix(c,(16,10,60),.45),100)]); d.path(o,0,TG+.8,[(-2400,0),(-6700,0)])
     fl=[]
     for k,(c,t) in enumerate((((26,16,74),None),((112,20,62),TM+.2))):
         xx=np.linspace(0,1,40); yy=.30+.10*np.sin(xx*21)+.07*np.sin(xx*47+1); o=d.shape(f'땅 {"밤" if k==0 else "새벽"}',(1900,1000,3820,220,0),pts=[(0,1)]+list(zip(xx.tolist(),yy.tolist()))+[(1,1)],grad=[(0,mix(c,(255,140,120),.18),100),(100,c,100)]); 
@@ -122,7 +122,7 @@ def build():
     txt='새해 복 많이 받으세요'; f=ImageFont.truetype(HERE+'/NotoSansKR-Bold.ttf',124); ws=[124*.30 if c==' ' else f.getlength(c) for c in txt]; x=960-(sum(ws)+6*len(txt))/2
     for i,(c,w) in enumerate(zip(txt,ws)):
         if c!=' ':
-            cx,cy=x+w/2,972; o=d.shape(f'글자 {c}',(cx,cy,w+20,170,0),text=c,size=124,fill=(255,250,236),shadow=(10,6,(90,10,40),60)); tt=TL+.45+i*.065; d.fade(o,tt,.28); d.path(o,tt,.62,[(0,90),(0,10),(0,-16),(0,0)],0,.5)
+            b=f.getbbox(c,anchor='ls'); R,gw,gh=glyph(c,124,'NotoSansKR-Bold.ttf'); cx,cy=x+(b[0]+b[2])/2,1016+(b[1]+b[3])/2; o=d.shape(f'글자 {c}',(cx,cy,b[2]-b[0],b[3]-b[1],0),pts=R,fill=(255,250,236)); tt=TL+.45+i*.065; d.fade(o,tt,.28); d.path(o,tt,.62,[(0,90),(0,10),(0,-16),(0,0)],0,.5)
         x+=w+6
     return d
 def mix(a,b,u): return tuple(int(a[i]*(1-u)+b[i]*u) for i in range(3))
@@ -133,4 +133,4 @@ if __name__=='__main__':
         T=[float(x) for x in sys.argv[3].split(',')]; im=Image.new('RGB',(2400,450*((len(T)+2)//3)))
         for i,t in enumerate(T): im.paste(d.frame(t,1.).resize((800,450),Image.LANCZOS),(i%3*800,i//3*450))
         im.save(sys.argv[2],quality=93); print('end',END,dict(TA=TA,TM=TM,TG=TG,TJ=TJ,TL=TL,TS=TS))
-    else: n,e=d.save(OUT,'2027 적마에서 적양으로','F5를 누르면 처음부터 끝까지 자동으로 재생됩니다. 그림 파일 없이 전부 도형과 글자입니다.'); print(n,'objects',e,'effects',d.nk,'keyframes',os.path.getsize(OUT)//1024,'KB')
+    else: n,e=d.save(OUT,'2027 적마에서 적양으로','윈도우는 F5, 맥은 Command+Shift+Return을 누르면 처음부터 끝까지 자동으로 재생됩니다. 그림 파일 없이 전부 도형과 글자입니다.'); print(n,'objects',e,'effects',d.nk,'keyframes',os.path.getsize(OUT)//1024,'KB')
