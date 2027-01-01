@@ -3,7 +3,7 @@ import math, numpy as np
 from pptx import Presentation
 from pptx.util import Emu, Pt
 from lxml import etree
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageChops
 W,HH=1920,1080; E=6350; NS='xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"'
 hx=lambda c:'%02X%02X%02X'%tuple(c[:3])
 def esc(s): return s.replace('&','&amp;').replace('<','&lt;').replace('"','&quot;')
@@ -39,7 +39,7 @@ class Deck:
                     else: pa+=f'<a:moveTo>{f(q[0])}</a:moveTo>'+''.join(f'<a:lnTo>{f(v)}</a:lnTo>' for v in q[1:])
                     pa+='<a:close/>'
                 geo=f'<a:custGeom><a:avLst/><a:gdLst/><a:ahLst/><a:cxnLst/><a:rect l="0" t="0" r="r" b="b"/><a:pathLst><a:path w="{N}" h="{N}">{pa}</a:path></a:pathLst></a:custGeom>'
-            else: geo=f'<a:prstGeom prst="{o.prst or "rect"}"><a:avLst/></a:prstGeom>'
+            else: geo=f'<a:prstGeom prst="{o.prst or "rect"}">{"<a:avLst><a:gd name=%sadj%s fmla=%sval 1400%s/></a:avLst>"%((chr(34),)*4) if o.prst=="donut" else "<a:avLst/>"}</a:prstGeom>'
             ln=f'<a:ln w="{int(o.lw*E)}"><a:solidFill><a:srgbClr val="{hx(o.line)}"/></a:solidFill><a:round/></a:ln>' if o.line is not None else '<a:ln><a:noFill/></a:ln>'; ef=''
             if o.shadow: bl,dy,c,al=o.shadow; ef=f'<a:effectLst><a:outerShdw blurRad="{int(bl*E)}" dist="{int(dy*E)}" dir="5400000" algn="ctr" rotWithShape="0"><a:srgbClr val="{hx(c)}"><a:alpha val="{int(al*1000)}"/></a:srgbClr></a:outerShdw></a:effectLst>'
             if o.text: tx=f'<p:txBody><a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="0" anchor="ctr"><a:noAutofit/></a:bodyPr><a:lstStyle/><a:p><a:pPr algn="ctr"/><a:r><a:rPr lang="ko-KR" altLang="en-US" sz="{int(o.size*75*96/144/1)}" b="1" dirty="0">{s.fillx(o)}{ef}<a:latin typeface="맑은 고딕"/><a:ea typeface="맑은 고딕"/></a:rPr><a:t>{esc(o.text)}</a:t></a:r></a:p></p:txBody>'; fi='<a:noFill/>'; ef=''
@@ -108,6 +108,7 @@ class Deck:
             else:
                 if o.pts is not None: rings=o.pts if isinstance(o.pts[0][0],(list,tuple,np.ndarray)) else [o.pts]
                 elif o.prst=='ellipse': rings=[[(.5+.5*math.cos(q),.5+.5*math.sin(q)) for q in np.linspace(0,6.283,40)[:-1]]]
+                elif o.prst=='donut': rings=[[(.5+q_*math.cos(q),.5+q_*math.sin(q)) for q in np.linspace(0,6.283,60)[:-1]] for q_ in (.5,.486)]
                 else: rings=[[(0,0),(1,0),(1,1),(0,1)]]
                 P=[[(cx+((p[0]-.5)*bw)*c-((p[1]-.5)*bh)*sn,cy+((p[0]-.5)*bw)*sn+((p[1]-.5)*bh)*c) for p in q] for q in rings]
                 if not o.grad and al>.99 and o.alpha>99 and len(P)==1:
@@ -115,7 +116,8 @@ class Deck:
                     if o.line is not None: d.line(P[0]+[P[0][0]],fill=tuple(o.line)+(255,),width=max(1,int(round(o.lw*sc))),joint='curve')
                     continue
                 L=Image.new('L',(w,h)); d=ImageDraw.Draw(L)
-                for i,q in enumerate(P): d.polygon(q,fill=255 if i==0 else 0)
+                d.polygon(P[0],fill=255)
+                for q in P[1:]: z=Image.new('L',(w,h)); ImageDraw.Draw(z).polygon(q,fill=255); L=ImageChops.difference(L,z)
             if o.grad:
                 b=L.getbbox()
                 if not b: continue
