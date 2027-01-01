@@ -655,6 +655,59 @@ def sofa_cry(): center(no="1", day="5"); Sofa(x=0, y=0, turn=-5, sq=.96, br=-28,
 @im
 def look(): desk_set(no="1", day="5", turn=8, eyes='happy', hr=2); Sofa(x=.1, y=.6, turn=-50, br=-20, mc=-.8, ex=-.3); cam((-2.45, -1.9, 1.85), (-2.6, 1.1, 1.72), 40)
 
+# ───────────── 덧붙인 큰 장면 (131, 132) ─────────────
+def torus_(r, th, c, par=None, loc=(0, 0, 0), rot=(0, 0, 0), emit=2, n=48):
+    """빛나는 고리."""
+    v, f = [], []; m = 8
+    for i in range(n):
+        a = 2*math.pi*i/n
+        for j in range(m): b = 2*math.pi*j/m; q = r+th*math.cos(b); v.append((q*math.cos(a), th*math.sin(b), q*math.sin(a))); f.append((i*m+j, ((i+1) % n)*m+j, ((i+1) % n)*m+(j+1) % m, i*m+(j+1) % m))
+    me = bpy.data.meshes.new('ring'); me.from_pydata(v, [], f); me.materials.append(mat(c, emit=emit)); return link(bpy.data.objects.new('ring', me), par, loc, rot)
+@im
+def tunnel():
+    """5년을 건너뛰는 시간 터널. 고리와 연도가 카메라로 쏟아진다."""
+    box((200, .1, 200), '#0B0D24', None, (0, 46, 0), bev=0); light(200, .5, (.9, .9, 1), (.5, .5, 1))
+    for i in range(15): torus_(2.5, .06, ('#35E0FF', '#FF4FA3', '#FFD24A')[i % 3], None, (0, i*3.0, 1.3), emit=3)
+    for i, y in enumerate(range(2027, 2033)): text(str(y), .95, '#FFFFFF', None, ((-1.25, 1.25)[i % 2], 6+i*5.0, 1.75 if i % 3 else .75), emit=2)
+    Crate(x=0, y=1.2, z=.7, legs=1, k_eye=1, eo=1.3, scale=.8); cam((0, -4.4, 1.3), (0, 1, 1.3), 30, 0)
+@im
+def skymail():
+    """보낸 메일이 종이비행기가 되어 밤 도시 위를 난다."""
+    box((80, .1, 50), '#141B45', None, (0, 30, 6), bev=0); light(260, .5, (.8, .86, 1), (.45, .5, 1)); r = random.Random(7)
+    for i in range(60): ball(r.uniform(.03, .07), '#FFFFFF', None, (r.uniform(-16, 16), 26, r.uniform(1, 13)), emit=4)
+    ball(1.5, '#FFF1B8', None, (6.0, 25, 7.6), emit=1.6)
+    for i in range(34):
+        x, y, h = -16+i*.98, r.uniform(7, 17), r.uniform(1.6, 5.2); box((.95, .9, h), r.choice(['#26306B', '#2F3A7D', '#1F2858']), None, (x, y, h/2-3), bev=.03)
+        for k in range(int(h*2)):
+            for q in (-.25, 0, .25):
+                if r.random() < .5: box((.13, .02, .18), '#FFD97A', None, (x+q, y-.47, k*.45-2.6), bev=0, emit=2)
+    p = empty(None, (0, 0, 1.5)); p.name = 'plane'
+    for k in (-1, 1): me = bpy.data.meshes.new('w'); me.from_pydata([(1.25, 0, 0), (-.9, k*.85, .16), (-.9, 0, 0), (-.9, 0, -.34)], [], [(0, 1, 2), (0, 2, 3)]); me.materials.append(mat('#FFFFFF' if k > 0 else '#E8EEFF', emit=.25)); link(bpy.data.objects.new('w', me), p)
+    box((.5, .02, .2), '#F2B705', p, (-.35, -.05, -.02), bev=0); cam((-.4, -6.0, 1.5), (0, 0, 1.6), 34, -.03)
+
+# 내레이션판에서 새로 쓰는 장면 (133~137)
+@im
+def article():
+    dark('#1C2450', '#0E1330'); light(240, .45, (.85, .92, 1)); p = mailphone(None, (0, .6, 1.75), (-4, 0, 0), 1.75, "", ("", "", ""), None)
+    for w, s_, c_, z in (("조회수", .13, '#5A6072', .42), ("5억+", .4, '#D8322F', .13), ("하루 만에", .165, INK, -.22), ("인생 전체를", .165, INK, -.43), ("고치는 법", .165, '#1E5BD6', -.64)): text(w, s_, c_, p, (0, -.08, z))
+    q = dict(ey=.9, eo=1.25, bh=.5, mo=.4, mc=.2); Plan(x=-1.9, y=.1, turn=30, ex=.6, scale=.8, **q); Alarm(x=1.75, y=.0, turn=-30, ex=-.6, scale=.9, **q); cam((.1, -5.8, 1.5), (0, 0, 1.65), 36)
+@im
+def tuesdays():
+    dark('#2A3670', '#1A2250'); light(300, .5, (1, .96, .88))
+    for j in range(4):
+        for i in range(7):
+            e = empty(None, (-3.6+1.2*i, .8, 3.35-.98*j), (0, ((i*7+j*5) % 5-2)*1.6, 0)); e.name = 'cal'; box((1.0, .07, .82), '#FFFFFF', e, bev=.02); box((1.0, .08, .22), '#D8322F', e, (0, 0, .3), bev=.01); text("화요일", .135, '#FFFFFF', e, (0, -.05, .3)); text("화", .4, INK, e, (0, -.05, -.1))
+    cam((.0, -6.4, 1.9), (0, .8, 1.75), 34)
+@im
+def gymstat(): burst('#1F7A55', '#2B9468'); light(); Card(x=0, y=0, lo=30, ro=30, lb=40, rb=40, scale=1.15); cam((0, -5.0, 1.5), (0, 0, 1.35), 36)
+@im
+def whenstat():
+    burst('#7B4FC9', '#8C62D6'); light(); [cyl(1.0, .06, '#FFFFFF', None, (x, .3, .0)) for x in (-1.15, 1.15)]
+    for x, h, c_ in ((-1.15, .55, '#AAB2C0'), (1.15, 1.95, '#37C871')): e = empty(None, (x, .3, .0)); box((.95, .7, h), c_, e, (0, 0, h/2), bev=.04)
+    Alarm(x=-2.75, y=-.1, turn=28, ex=.7, eo=.7, mc=-.3, scale=.9); Plan(x=2.85, y=.0, turn=-28, ex=-.7, ey=.7, eo=1.2, mc=1, mo=.4, scale=.85, lo=110, ro=110); cam((0, -6.3, 1.7), (0, 0, 1.55), 36)
+@im
+def patcard(): storage(); Crate(x=0, y=0, legs=.6, k_eye=1, eo=1.1); cam((.1, -4.9, 1.55), (0, 0, 1.35), 36)
+
 def main():
     if sys.argv[1:2] == ['list']:
         for i, n in enumerate(NAMES, 1): print(f'{i:03d}', n)
