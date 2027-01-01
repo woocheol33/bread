@@ -9,7 +9,7 @@ def film():
     f=Film(A); CX,CY=960,500; f.cur=None
     def still(n,name,cx,cy,s): return f.pic(n,name,cx-180*s,cy-380*s,360*s,'온기 텀블러')
     def plate(n,t,d,name,dur,k=1.07):
-        o=f.pic('bg_'+n,name,-60,-34,2040); v={'up':(0,1160),'left':(2060,0),'down':(0,-1160),'right':(-2060,0),None:None}[d]
+        o=f.pic('bg_'+n+'.jpg',name,-60,-34,2040); v={'up':(0,1160),'left':(2060,0),'down':(0,-1160),'right':(-2060,0),None:None}[d]
         if v: f.show(o,t); f.path(o,t,.40,[v,(0,0)],.35,.5); sp=f.pic('speed','속도선',-340,90,2600) if v[0] else None
         if v and sp: f.show(sp,t); f.path(sp,t,.42,[(v[0]*1.3,0),(-v[0]*1.5,0)],.2,.1); f.hide(sp,t+.40)
         f.scale(o,t+.45 if v else 0,dur,k); f.bg=o; return o
@@ -66,7 +66,7 @@ def film():
         shake(q+.24,7)
     f.hide(ti,t5+.3,.2); t6=t5+5*.13+.36; f2=f.pic('flash','섬광',CX-600,CY-600,1200); f.pop(f2,t6-.02,.16,1.2); f.hide(f2,t6+.12,.3); burst(t6,CX,CY,20)
     # ======================================================== 4. warm from morning to night
-    t=t6+.36; plate('day',t,'left','눈 덮인 숲, 아침',3.1,1.09); day=f.bg; ng=f.pic('bg_night','눈 덮인 숲, 밤',-60,-34,2040); f.show(ng,t+1.25,1.3); f.scale(ng,t+.45,3.1,1.09); [f.hide(o,t) for o in ob.values()]
+    t=t6+.36; plate('day',t,'left','눈 덮인 숲, 아침',3.1,1.09); day=f.bg; ng=f.pic('bg_night.jpg','눈 덮인 숲, 밤',-60,-34,2040); f.show(ng,t+1.25,1.3); f.scale(ng,t+.45,3.1,1.09); [f.hide(o,t) for o in ob.values()]
     for i in range(54):
         L=i%9; s,dd=((230,.75),(120,1.3))[L] if L<2 else (14+rs.rand()*26,2.2+rs.rand()*1.3); o=f.pic(f'flake{2 if L<2 else rs.randint(2)}','눈송이',rs.randint(0,2200),-240,s); f.path(o,t+.1+rs.rand()*2.6,dd,[(0,0),(-dd*60,420),(-dd*130,860),(-dd*190,1420)],0,0)
     TX=1330; ck=[f.pic(n,l,1560,350,330) for n,l in (('clock','시계'),('hand_h','시침'),('hand_m','분침'))]; [f.pop(o,t+.5,.36,1.2) for o in ck]; f.rot(ck[1],t+.95,1.8,330); f.rot(ck[2],t+.95,1.8,360*11)
